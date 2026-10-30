@@ -60,7 +60,7 @@ export function TierCard({ tierKey, front, tier, getMember, ids, canDrag, onSave
   const color = TIER_COLOR[tierKey];
   const isPrimary = tierKey === 'primary';
   const tierName = t(TIER_I18N_KEY[tierKey]);
-  const sessionStart = frontSessionStart(front);
+  const sessionStart = frontSessionStart(front, id => !!getMember(id)?.name);
 
   const rowParts = (id: string, m: Member) => (
     <>

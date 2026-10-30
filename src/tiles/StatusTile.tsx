@@ -31,7 +31,7 @@ export default function StatusTile({ selfId, onClick, onUpdateStatus }: Props) {
             <span style={{ fontSize: 11, color: 'var(--muted)', fontStyle: 'italic' }}>{t('status.noStatuses')}</span>
           )}
           {tier?.mood && <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 4 }}>{translateMood(tier.mood, t)}</div>}
-          {front && <div style={{ fontSize: 11, color: 'var(--dim)', marginTop: 4 }}>{fmtDur(frontSessionStart(front))}</div>}
+          {front && <div style={{ fontSize: 11, color: 'var(--dim)', marginTop: 4 }}>{fmtDur(frontSessionStart(front, id => !!members.find(m => m.id === id)?.name))}</div>}
         </>
       )}
     </Tile>

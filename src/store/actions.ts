@@ -1,5 +1,5 @@
 import { store, KEYS } from '../storage';
-import { Member, FrontState, FrontTier, FrontTierKey, AppSettings, HistoryEntry, isFrontEmpty, isOpenFrontEntry, frontToHistoryEntry, frontTiersWith, frontTiersWithout, pruneFrontOfGone, computeFrontUpdate, fontChoiceOf, mergeTags, findSelfMember, newSelfMember, upsertById } from '../utils';
+import { Member, FrontState, FrontTier, FrontTierKey, AppSettings, HistoryEntry, isFrontEmpty, isOpenFrontEntry, frontToHistoryEntry, frontTiersWith, frontTiersWithout, pruneFrontOfGone, frontOfKnown, tierOfKnown, computeFrontUpdate, fontChoiceOf, mergeTags, findSelfMember, newSelfMember, upsertById } from '../utils';
 import { CustomPalette, ThemeColors, deriveTheme, applyThemeToDOM, applyTextScale, applyFontChoice, DARK_PALETTE, BUILTIN_PALETTES } from '../theme';
 import { changeLanguage } from '../i18n/i18n';
 import { setTerminologyOverrides, setTierNameOverrides } from '../i18n/terminology';
@@ -103,8 +103,10 @@ const withOpenEntry = (history: HistoryEntry[], front: FrontState | null): Histo
     : history;
 
 export const updateFront = async (primary: Partial<FrontTier>, coFront: Partial<FrontTier>, coConscious: Partial<FrontTier>): Promise<FrontState | null> => {
-  const { front, history } = useAppStore.getState();
-  const next = computeFrontUpdate(front, withOpenEntry(history, front), asTier(primary), asTier(coFront), asTier(coConscious));
+  const { front, history, members } = useAppStore.getState();
+  const known = new Set(members.map(m => m.id));
+  const prev = frontOfKnown(front, known);
+  const next = computeFrontUpdate(prev, withOpenEntry(history, prev), tierOfKnown(asTier(primary), known), tierOfKnown(asTier(coFront), known), tierOfKnown(asTier(coConscious), known));
   await saveBatch({ history: next.history, front: next.front });
   return next.front;
 };

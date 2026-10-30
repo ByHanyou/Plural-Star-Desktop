@@ -1,10 +1,11 @@
 import { store, KEYS } from '../storage';
 import { importNameKey } from './importNames';
-import { Member, JournalEntry, ChatChannel, CustomFieldDef, CustomFieldType, MemberGroup, MemberPoll, withFieldValue, pushTo, uid, findOpenFrontInHistory } from '../utils';
+import { Member, JournalEntry, ChatChannel, CustomFieldDef, CustomFieldType, MemberGroup, MemberPoll, Relationship, RelationshipTypeDef, withFieldValue, pushTo, uid, findOpenFrontInHistory } from '../utils';
+import { allRelationshipTypes, findDuplicateRelationship, upsertRelationshipType } from '../utils/relationships';
 import i18n from '../i18n/i18n';
 import { asArray } from './formats';
 import { msOf, normHex, convertPluralSpaceFronts, finalizeMemberReplace, mergeHistoryEntries, isOpenPluralSystem, isPluralSpaceExport, normalizeOpenPlural, journalSig } from './convert';
-import type { PsExport, PsMember, PsFront, PsFieldDef, PsFieldValue, PsGroup, PsJournalEntry, PsChannel, PsMessage, PsPoll, PsPollOption, PsRef } from './formats';
+import type { PsExport, PsMember, PsFront, PsFieldDef, PsFieldValue, PsGroup, PsJournalEntry, PsChannel, PsMessage, PsPoll, PsPollOption, PsRef, PsRelationship, PsRelationshipType } from './formats';
 import { ConvertedImport, httpUrl, unnamed, fieldName } from './converted';
 import { unzipSync, strFromU8 } from 'fflate';
 import { bytesToDataUri, inlineRemoteAvatars, zipEntry } from './importMedia';
@@ -16,6 +17,8 @@ interface PluralSpaceImport extends ConvertedImport {
   journal: { title: string; body: string; authorIds: string[]; timestamp: number }[];
   chatChannels: { name: string; createdAt: number; messages: { authorId: string; content: string; timestamp: number }[] }[];
   polls: { question: string; createdBy: string; createdAt: number; closedAt?: number; options: { text: string; votes: string[] }[] }[];
+  relationshipTypes: { key: string; name: string; directional: boolean; inverseName?: string; color?: string }[];
+  relationships: { fromId: string; toId: string; typeKey: string; note: string }[];
   avatarMediaPaths: Record<string, string>;
 }
 
@@ -73,9 +76,13 @@ export const convertPluralSpace = (d: PsExport): PluralSpaceImport => {
     });
     const mediaPath = String(m.avatar_media_path || '');
     if (mediaPath) avatarMediaPaths[id] = mediaPath;
+    const name = unnamed(String(m.name || '').trim() || m.display_name);
+    const displayName = typeof m.display_name === 'string' ? m.display_name.trim() : '';
     return {
       id, sourceId: 'ps:' + String(m.id),
-      name: unnamed(String(m.name || '').trim() || m.display_name),
+      name,
+      ...(displayName && displayName !== name ? { nickname: displayName } : {}),
+      ...(typeof m.private === 'boolean' ? { private: m.private } : {}),
       pronouns: String(m.pronouns || ''),
       role: Array.isArray(m.role) ? m.role.join(', ') : String(m.role || ''),
       color: normHex(m.color), description: String(m.description || ''),
@@ -95,7 +102,10 @@ export const convertPluralSpace = (d: PsExport): PluralSpaceImport => {
   const journal = asArray<PsJournalEntry>(d.journal_entries).map(j => ({
     title: String(j?.title || '').trim(),
     body: String(j?.content || ''),
-    authorIds: asArray<PsRef>(j?.members).map(localOf).filter(Boolean),
+    authorIds: [...new Set([
+      ...asArray<PsRef>(j?.members).map(localOf),
+      ...asArray<unknown>(j?.author_member_ids).map(id => idMap.get(String(id)) || ''),
+    ].filter(Boolean))],
     timestamp: msOf(j?.date) || msOf(j?.created_at) || Date.now(),
   }));
 
@@ -103,7 +113,7 @@ export const convertPluralSpace = (d: PsExport): PluralSpaceImport => {
     name: String(ch?.name || '').trim() || i18n.t('chat.importedChannel'),
     createdAt: msOf(ch?.created_at) || Date.now(),
     messages: asArray<PsMessage>(ch?.messages).map(msg => ({
-      authorId: byName(msg?.member_name),
+      authorId: idMap.get(String(msg?.member_id)) || byName(msg?.member_name),
       content: String(msg?.content || ''),
       timestamp: msOf(msg?.created_at) || Date.now(),
     })),
@@ -113,20 +123,38 @@ export const convertPluralSpace = (d: PsExport): PluralSpaceImport => {
     const desc = String(p?.description || '').trim();
     return {
       question: [String(p?.title || '').trim(), desc].filter(Boolean).join(' - ') || '?',
-      createdBy: localOf(p?.created_by_member),
+      createdBy: idMap.get(String(p?.created_by_member_id)) || localOf(p?.created_by_member),
       createdAt: msOf(p?.created_at) || Date.now(),
-      closedAt: p?.status && p.status !== 'open' ? (msOf(p?.closes_at) || Date.now()) : undefined,
+      closedAt: p?.closed === true || (p?.status && p.status !== 'open') ? (msOf(p?.closes_at) || Date.now()) : undefined,
       options: asArray<PsPollOption>(p?.options).map(o => ({
         text: String(o?.text || ''),
-        votes: [...new Set(asArray<{member_name?: string}>(o?.votes).map(v => byName(v?.member_name)).filter(Boolean))],
+        votes: [...new Set(asArray<{member_id?: unknown; member_name?: string}>(o?.votes).map(v => idMap.get(String(v?.member_id)) || byName(v?.member_name)).filter(Boolean))],
       })),
     };
+  });
+
+  const relationshipTypes = asArray<PsRelationshipType>(d.relationship_types).flatMap(rt => {
+    const name = String(rt?.name || '').trim();
+    if (!name) return [];
+    const directional = rt?.symmetric !== true;
+    const inverseName = String(rt?.inverse_name || '').trim();
+    return [{
+      key: String(rt?.id), name, directional,
+      ...(directional && inverseName ? { inverseName } : {}),
+      ...(rt?.color ? { color: normHex(rt.color) } : {}),
+    }];
+  });
+
+  const relationships = asArray<PsRelationship>(d.relationships).flatMap(e => {
+    const fromId = idMap.get(String(e?.from_member_id));
+    const toId = idMap.get(String(e?.to_member_id));
+    return fromId && toId && fromId !== toId ? [{ fromId, toId, typeKey: String(e?.type_id), note: String(e?.note || '').trim() }] : [];
   });
 
   return {
     sourceLabel: 'PluralSpace', members, history, groups, customFieldDefs: cfDefs,
     systemName: sys.name, systemDesc: sys.description || undefined,
-    journal, chatChannels, polls, avatarMediaPaths,
+    journal, chatChannels, polls, relationshipTypes, relationships, avatarMediaPaths,
   };
 };
 
@@ -197,6 +225,8 @@ export const handleImportPluralSpace = async (ctx: ImportCtx) => {
         merged[di] = {
           ...dup, name: fixed.name, pronouns: fixed.pronouns, role: fixed.role, color: fixed.color,
           description: fixed.description, archived: fixed.archived,
+          ...(fixed.nickname ? { nickname: fixed.nickname } : {}),
+          ...(typeof fixed.private === 'boolean' ? { private: fixed.private } : {}),
           isCustomFront: dup.isCustomFront, isFacet: dup.isFacet,
           sourceId: nm.sourceId, customFields: mergedCF,
           groupIds: [...new Set([...(dup.groupIds || []), ...(fixed.groupIds || [])])],
@@ -277,6 +307,41 @@ export const handleImportPluralSpace = async (ctx: ImportCtx) => {
         };
       });
       batch[KEYS.polls] = [...existingPolls, ...newPolls.filter(p => !seenP.has(pollSig(p)))];
+    }
+
+    if (conv.relationships.length > 0) {
+      const storedTypes = await store.getStrict<RelationshipTypeDef[]>(KEYS.relationshipTypes, []) || [];
+      let customTypes = storedTypes;
+      const typeIdMap = new Map<string, string>();
+      conv.relationshipTypes.forEach(rt => {
+        const match = allRelationshipTypes(customTypes).find(k => importNameKey(k.name) === importNameKey(rt.name) && !!k.directional === rt.directional);
+        if (match) { typeIdMap.set(rt.key, match.id); return; }
+        const id = uid();
+        const { key: _key, ...fields } = rt;
+        customTypes = upsertRelationshipType(customTypes, id, fields);
+        typeIdMap.set(rt.key, id);
+      });
+      if (customTypes !== storedTypes) batch[KEYS.relationshipTypes] = customTypes;
+      const types = allRelationshipTypes(customTypes);
+      const existingRels = await store.getStrict<Relationship[]>(KEYS.relationships, []) || [];
+      const rels = [...existingRels];
+      conv.relationships.forEach(r => {
+        const fromId = idRemap.get(r.fromId) || r.fromId;
+        const toId = idRemap.get(r.toId) || r.toId;
+        const typeId = typeIdMap.get(r.typeKey);
+        if (!typeId || fromId === toId) return;
+        if (findDuplicateRelationship(rels, types.find(x => x.id === typeId), typeId, fromId, toId)) return;
+        rels.push({ id: uid(), fromId, toId, typeId, ...(r.note ? { note: r.note } : {}), createdAt: Date.now() });
+      });
+      const added = rels.slice(existingRels.length);
+      if (added.length > 0) {
+        batch[KEYS.relationships] = rels;
+        const mapIds = await store.getStrict<string[] | null>(KEYS.systemMapMembers, null);
+        if (mapIds) {
+          const missing = [...new Set(added.flatMap(r => [r.fromId, r.toId]))].filter(id => !mapIds.includes(id));
+          if (missing.length > 0) batch[KEYS.systemMapMembers] = [...mapIds, ...missing];
+        }
+      }
     }
 
     const sys = importedSystem(system, conv);

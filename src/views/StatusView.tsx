@@ -40,7 +40,7 @@ export default function StatusView({ statuses, selfId, onSaveStatus, onEnsureSel
 
   const empty = isFrontEmpty(front);
   const tier = front?.primary;
-  const sinceAt = front ? frontSessionStart(front) : null;
+  const sinceAt = front ? frontSessionStart(front, id => !!members.find(m => m.id === id)?.name) : null;
   const activeStatuses = membersByIds(statusIdsOf(front, selfId), id => members.find(m => m.id === id));
 
   return (
