@@ -1,23 +1,26 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Member, frontersFirst } from '../../utils';
+import { ChatMessage, Member, chattersFirst } from '../../utils';
 import { useAppStore } from '../../store/appStore';
 import { useEscapeKey } from '../../components/ui';
 import { MemberAvatar } from '../../components/MemberAvatar';
 import { MemberSelect } from '../../components/MemberSelect';
 import { memberFacetPools } from '../../picker/memberPicker';
-import type { PickerPool } from '../../picker/memberPicker';
+import { useRecentChatters } from './useRecentChatters';
 
-export function SpeakerPicker({ speaker, onChange }: { speaker: Member | undefined; onChange: (id: string) => void }) {
+export function SpeakerPicker({ speaker, onChange, channelId, messages }: { speaker: Member | undefined; onChange: (id: string) => void; channelId: string | null; messages: ChatMessage[] }) {
   const { t } = useTranslation();
   const members = useAppStore(s => s.members);
+  const channels = useAppStore(s => s.channels);
   const front = useAppStore(s => s.front);
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState('');
   const triggerRef = useRef<HTMLButtonElement>(null);
   useEscapeKey(open, () => { setOpen(false); triggerRef.current?.focus(); });
   const pools = useMemo(() => memberFacetPools(members, t), [members, t]);
-  const order = useCallback((rows: Member[], pool: PickerPool) => pool.kind === 'members' ? frontersFirst(rows, front) : rows, [front]);
+  const speakers = useMemo(() => pools.flatMap(p => p.members), [pools]);
+  const recentIds = useRecentChatters(open, channels, channelId, messages, speakers, front);
+  const order = useCallback((rows: Member[]) => chattersFirst(rows, front, recentIds), [front, recentIds]);
 
   return (
     <>

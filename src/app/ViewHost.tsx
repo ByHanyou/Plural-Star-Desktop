@@ -24,6 +24,7 @@ import NetworkView from '../views/NetworkView';
 import MailboxView from '../views/MailboxView';
 import WhiteboardView from '../views/WhiteboardView';
 import ColorsView from '../views/ColorsView';
+import ModManagerView from '../views/ModManagerView';
 
 export function ViewHost({ view, isSinglet, selfMember, selfId, statuses, memberFocus, mapFocus, onOpen, onOpenMember, onShowOnMap, onMemberFocusHandled, onQuickFront, onRemoveFromFront, onSaveStatus, onEnsureSelf }: {
   view: ViewId;
@@ -76,6 +77,7 @@ export function ViewHost({ view, isSinglet, selfMember, selfId, statuses, member
     case 'mailbox': return <MailboxView />;
     case 'whiteboard': return <WhiteboardView />;
     case 'colors': return <ColorsView />;
+    case 'mod-manager': return <ModManagerView />;
     default: return null;
   }
 }

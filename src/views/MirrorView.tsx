@@ -43,6 +43,7 @@ export function MirrorView({ open, peerId, displayName, feature, online, onClose
   const groupsOf = (id: string) => (groupCache ? groupCache.groups.filter(g => (groupCache.membership.get(g.id) || []).some(x => x.id === id)) : []);
 
   const openJournalEntry = (e: JournalEntry) => {
+    if (e.locked) return;
     setPwInput('');
     setPwError(false);
     setOpenEntry(e);

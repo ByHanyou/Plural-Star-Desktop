@@ -18,7 +18,7 @@ export default function MailboxTile({ onClick }: Props) {
     .map(([id, count]) => ({ id, name: members.find(m => m.id === id)?.name || '?', count }));
 
   return (
-    <Tile glyph="✉" title={t('mailbox.title')} onClick={onClick}>
+    <Tile glyph={'✉︎'}title={t('mailbox.title')} onClick={onClick}>
       {notes.length === 0 ? (
         <span className="tile__empty">{t('mailbox.empty')}</span>
       ) : (
@@ -29,7 +29,7 @@ export default function MailboxTile({ onClick }: Props) {
           </div>
           {preview.map(p => (
             <div key={p.id} style={{ fontSize: 12, color: 'var(--muted)', marginTop: 4, display: 'flex', gap: 6 }}>
-              <span aria-hidden>✉</span>
+              <span aria-hidden>{'✉︎'}</span>
               <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.name}</span>
               <span>{fmtNum(p.count, 0)}</span>
             </div>

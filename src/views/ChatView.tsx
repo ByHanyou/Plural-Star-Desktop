@@ -136,7 +136,7 @@ export default function ChatView() {
         onNewChannel={() => setDialog({ kind: 'newChannel' })} onNewCategory={() => setDialog({ kind: 'newCategory' })}
         onEditCategory={category => setDialog({ kind: 'editCategory', category })}
         onDeleteCategory={category => setDialog({ kind: 'deleteCategory', category })}>
-        <SpeakerPicker speaker={activeMember} onChange={setActiveMemberId} />
+        <SpeakerPicker speaker={activeMember} onChange={setActiveMemberId} channelId={loadedChannelId} messages={messages} />
       </ChannelSidebar>
 
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>

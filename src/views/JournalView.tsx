@@ -12,6 +12,8 @@ import { EntryCard, clampStyle, previewText } from './journal/EntryCard';
 import { TagChips } from '../components/TagChips';
 import { EntryModal } from './journal/EntryModal';
 import { TemplateModal } from './journal/TemplateModal';
+import { checkSecret } from '../utils/secrets';
+import { entryLocked, secretSet } from '../utils/locks';
 
 type TabId = 'entries' | 'templates';
 
@@ -52,9 +54,12 @@ export default function JournalView() {
   const journal = useAppStore(s => s.journal);
   const templates = useAppStore(s => s.journalTemplates);
   const members = useAppStore(s => s.members);
-  const journalPassword = useAppStore(s => s.system.journalPassword);
+  const journalHash = useAppStore(s => s.system.journalPasswordHash);
+  const journalLegacy = useAppStore(s => s.system.journalPassword);
+  const journalLockOn = secretSet(journalHash, journalLegacy);
   const [tab, setTab] = useState<TabId>('entries');
-  const [journalUnlocked, setJournalUnlocked] = useState(!journalPassword);
+  const [journalUnlocked, setJournalUnlocked] = useState(!journalLockOn);
+  const [checking, setChecking] = useState(false);
   const [globalPw, setGlobalPw] = useState('');
   const [globalPwError, setGlobalPwError] = useState(false);
   const [unlockedEntries, setUnlockedEntries] = useState<Set<string>>(new Set());
@@ -70,7 +75,7 @@ export default function JournalView() {
   const [saveError, run, clearSaveError] = useSaveGuard();
   const jid = useId();
 
-  useEffect(() => { if (!journalPassword) setJournalUnlocked(true); }, [journalPassword]);
+  useEffect(() => { if (!journalLockOn) setJournalUnlocked(true); }, [journalLockOn]);
 
   const allTags = useMemo(() => uniqueTags(journal.flatMap(e => e.hashtags || [])), [journal]);
   const tagFilterKey = tagFilter ? tagKey(tagFilter) : '';
@@ -89,24 +94,31 @@ export default function JournalView() {
   const saveJournal = (next: JournalEntry[]) => run(() => saveData('journal', next));
   const saveTemplates = (next: JournalTemplate[]) => run(() => saveData('journalTemplates', next));
 
-  const isLocked = (e: JournalEntry) => !!e.password && !unlockedEntries.has(e.id);
+  const isLocked = (e: JournalEntry) => entryLocked(e) && !unlockedEntries.has(e.id);
 
   const openEntry = (e: JournalEntry) => {
     if (isLocked(e)) { setEntryPw(''); setEntryPwError(false); setEntryPwFor(e); return; }
     setEditing({ entry: e, isNew: false });
   };
 
-  const confirmEntryPw = () => {
-    if (!entryPwFor) return;
-    if (entryPw !== entryPwFor.password) { setEntryPwError(true); return; }
+  const confirmEntryPw = async () => {
+    if (!entryPwFor || checking) return;
     const e = entryPwFor;
+    setChecking(true);
+    const ok = await checkSecret(entryPw, e.passwordHash, e.password);
+    setChecking(false);
+    if (!ok) { setEntryPwError(true); return; }
     setUnlockedEntries(prev => new Set([...prev, e.id]));
     setEntryPwFor(null); setEntryPw(''); setEntryPwError(false);
     setEditing({ entry: e, isNew: false });
   };
 
-  const unlockJournal = () => {
-    if (globalPw === journalPassword) { setJournalUnlocked(true); setGlobalPw(''); setGlobalPwError(false); }
+  const unlockJournal = async () => {
+    if (checking) return;
+    setChecking(true);
+    const ok = await checkSecret(globalPw, journalHash, journalLegacy);
+    setChecking(false);
+    if (ok) { setJournalUnlocked(true); setGlobalPw(''); setGlobalPwError(false); }
     else setGlobalPwError(true);
   };
 

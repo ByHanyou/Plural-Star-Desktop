@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-export type ViewId = 'dashboard' | 'front' | 'members' | 'history' | 'journal' | 'chat' | 'stats' | 'import-export' | 'settings' | 'system-profile' | 'custom-fields' | 'polls' | 'credits' | 'system-manager' | 'system-map' | 'medical' | 'archive' | 'retro-history' | 'network' | 'mailbox' | 'whiteboard' | 'colors' | 'planner';
+export type ViewId = 'dashboard' | 'front' | 'members' | 'history' | 'journal' | 'chat' | 'stats' | 'import-export' | 'settings' | 'system-profile' | 'custom-fields' | 'polls' | 'credits' | 'system-manager' | 'system-map' | 'medical' | 'archive' | 'retro-history' | 'network' | 'mailbox' | 'whiteboard' | 'colors' | 'planner' | 'mod-manager';
 
 const TITLE_KEY: Record<string, string> = {
   'front': 'tabs.front',
@@ -27,6 +27,7 @@ const TITLE_KEY: Record<string, string> = {
   'colors': 'colors.title',
   'discord': 'hub.discord',
   'support': 'hub.supportPS',
+  'mod-manager': 'hub.modManager',
 };
 
 const SINGLET_TITLE_KEY: Record<string, string> = {

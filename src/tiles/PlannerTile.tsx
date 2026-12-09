@@ -19,7 +19,7 @@ export default function PlannerTile({ onClick }: Props) {
   }
 
   return (
-    <Tile glyph="🗓" title={t('planner.title')} onClick={onClick}>
+    <Tile glyph={'🗓︎'}title={t('planner.title')} onClick={onClick}>
       {todayCount === 0 && !nextTitle ? (
         <span className="tile__empty">{t('planner.emptyDay')}</span>
       ) : (

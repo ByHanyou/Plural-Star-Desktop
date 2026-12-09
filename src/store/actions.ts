@@ -1,10 +1,11 @@
 import { store, KEYS } from '../storage';
-import { Member, FrontState, FrontTier, FrontTierKey, AppSettings, HistoryEntry, isFrontEmpty, isOpenFrontEntry, frontToHistoryEntry, frontTiersWith, frontTiersWithout, pruneFrontOfGone, frontOfKnown, tierOfKnown, computeFrontUpdate, fontChoiceOf, mergeTags, findSelfMember, newSelfMember, upsertById } from '../utils';
+import { Member, FrontState, FrontTier, FrontTierKey, AppSettings, HistoryEntry, isFrontEmpty, isOpenFrontEntry, frontToHistoryEntry, frontTiersWith, frontTiersWithout, pruneFrontOfGone, frontOfKnown, tierOfKnown, frontGpsPlaces, frontWithoutGpsPlaces, withGpsMark, withoutGpsPlace, computeFrontUpdate, fontChoiceOf, mergeTags, findSelfMember, newSelfMember, upsertById, namesWithEmojiSigns } from '../utils';
 import { CustomPalette, ThemeColors, deriveTheme, applyThemeToDOM, applyTextScale, applyFontChoice, DARK_PALETTE, BUILTIN_PALETTES } from '../theme';
 import { changeLanguage } from '../i18n/i18n';
 import { setTerminologyOverrides, setTierNameOverrides } from '../i18n/terminology';
 import { useAppStore, AppData, DataKey } from './appStore';
 import { logError } from '../utils/log';
+import { stampSettings } from '../sync/settingsMerge';
 
 const KEY_OF: Record<DataKey, string> = {
   system: KEYS.system,
@@ -44,12 +45,21 @@ export const applySettings = (settings: AppSettings, palettes: CustomPalette[]):
   return theme;
 };
 
-export const saveData = async <K extends DataKey>(key: K, value: AppData[K]): Promise<void> => {
+const markedNames = <K extends DataKey>(key: K, value: AppData[K]): AppData[K] =>
+  (key === 'members' || key === 'groups') && Array.isArray(value)
+    ? namesWithEmojiSigns(value as unknown as { name?: string }[]) as unknown as AppData[K]
+    : value;
+
+export const saveData = async <K extends DataKey>(key: K, raw: AppData[K]): Promise<void> => {
+  const value = markedNames(key, raw);
   useAppStore.getState().setData(key, value);
   await store.set(KEY_OF[key], value);
 };
 
-export const saveBatch = async (patch: Partial<AppData>): Promise<void> => {
+export const saveBatch = async (raw: Partial<AppData>): Promise<void> => {
+  const patch: Partial<AppData> = { ...raw };
+  if (patch.members) patch.members = namesWithEmojiSigns(patch.members);
+  if (patch.groups) patch.groups = namesWithEmojiSigns(patch.groups);
   useAppStore.getState().setMany(patch);
   const updates: Record<string, unknown> = {};
   for (const key of Object.keys(patch) as DataKey[]) updates[KEY_OF[key]] = patch[key];
@@ -63,7 +73,8 @@ export const saveMembers = async (members: Member[]): Promise<void> => {
   if (pruned !== undefined) await saveData('front', pruned);
 };
 
-export const saveSettings = async (settings: AppSettings): Promise<void> => {
+export const saveSettings = async (next: AppSettings): Promise<void> => {
+  const settings = stampSettings(useAppStore.getState().settings, next);
   const theme = applySettings(settings, useAppStore.getState().palettes);
   useAppStore.getState().setMany({ settings, theme });
   await store.set(KEYS.settings, settings);
@@ -94,6 +105,7 @@ const asTier = (tier: Partial<FrontTier> | null | undefined): FrontTier => ({
   mood: tier?.mood,
   note: tier?.note || '',
   location: tier?.location,
+  gpsLocation: tier?.gpsLocation,
   energyLevel: tier?.energyLevel,
 });
 
@@ -103,10 +115,12 @@ const withOpenEntry = (history: HistoryEntry[], front: FrontState | null): Histo
     : history;
 
 export const updateFront = async (primary: Partial<FrontTier>, coFront: Partial<FrontTier>, coConscious: Partial<FrontTier>): Promise<FrontState | null> => {
-  const { front, history, members } = useAppStore.getState();
+  const { front, history, members, settings } = useAppStore.getState();
   const known = new Set(members.map(m => m.id));
-  const prev = frontOfKnown(front, known);
-  const next = computeFrontUpdate(prev, withOpenEntry(history, prev), tierOfKnown(asTier(primary), known), tierOfKnown(asTier(coFront), known), tierOfKnown(asTier(coConscious), known));
+  const gpsOn = settings.gpsEnabled;
+  const prev = frontOfKnown(gpsOn ? front : frontWithoutGpsPlaces(front), known);
+  const marked = withGpsMark(tierOfKnown(asTier(primary), known), frontGpsPlaces(front));
+  const next = computeFrontUpdate(prev, withOpenEntry(history, prev), gpsOn ? marked : withoutGpsPlace(marked), tierOfKnown(asTier(coFront), known), tierOfKnown(asTier(coConscious), known));
   await saveBatch({ history: next.history, front: next.front });
   return next.front;
 };

@@ -1,9 +1,9 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FrontTier, FrontTierKey, singletStatuses, findSelfMember } from './utils';
 import { ImageCropHost } from './components/ImageCropModal';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
-import { SaveErrorDialog } from './components/ui';
+import { AlertDialog, SaveErrorDialog } from './components/ui';
 import { useAppStore } from './store/appStore';
 import { useSaveGuard } from './hooks/useSaveGuard';
 import { updateFront, quickAddToFront, removeFromFront, ensureSelfMember } from './store/actions';
@@ -15,6 +15,9 @@ import { UpdateBanner } from './app/UpdateBanner';
 import { ViewHost } from './app/ViewHost';
 import { QuickFrontModal } from './app/QuickFrontModal';
 import { SyncDialogs } from './app/SyncDialogs';
+import { FarewellDialog } from './app/FarewellDialog';
+import { logError } from './utils/log';
+import { dismissModNotice, startMods, useModStore } from './mods/modRuntime';
 
 function AppInner() {
   const { t } = useTranslation();
@@ -43,6 +46,12 @@ function AppInner() {
   const statuses = useMemo(() => singletStatuses(members), [members]);
   const { viewTitleRef, rememberTile } = useViewFocus(view);
   useShellLabels();
+
+  const modWrappers = useModStore(s => s.wrappers);
+  const modNotice = useModStore(s => s.notices[0]);
+  useEffect(() => {
+    if (loaded) startMods().catch(e => logError('mods', e));
+  }, [loaded]);
 
   const ensureSelf = () => ensureSelfMember(t('profile.defaultSelfName'));
 
@@ -81,9 +90,9 @@ function AppInner() {
     );
   }
 
-  return (
+  let main = (
     <div className="app-shell">
-      <TitleBar isSinglet={isSinglet} viewTitle={view !== 'dashboard' ? viewTitle(view) : ''} onOpenProfile={() => setView('system-profile')} />
+      <TitleBar isSinglet={isSinglet} viewTitle={view !== 'dashboard' ? viewTitle(view) : ''} hideViewTitle={view === 'chat'} onOpenProfile={() => setView('system-profile')} />
 
       <UpdateBanner />
 
@@ -97,8 +106,8 @@ function AppInner() {
             <button className="full-view__back" onClick={() => setView('dashboard')}>
               {t('hub.dashboard')}
             </button>
-            <span className="full-view__title" ref={viewTitleRef} role="heading" aria-level={1} tabIndex={-1}>
-              {viewTitle(view)}
+            <span className="full-view__title" ref={viewTitleRef} role="heading" aria-level={1} tabIndex={-1} aria-label={view === 'chat' ? viewTitle(view) : undefined}>
+              {view === 'chat' ? null : viewTitle(view)}
             </span>
           </div>
           <div className="full-view__content">
@@ -120,6 +129,18 @@ function AppInner() {
 
       <ImageCropHost />
     </div>
+  );
+  for (let i = modWrappers.length - 1; i >= 0; i--) {
+    const ModWrapper = modWrappers[i].component;
+    main = <ModWrapper key={`${modWrappers[i].id}-${i}`}>{main}</ModWrapper>;
+  }
+
+  return (
+    <>
+      {main}
+      <AlertDialog open={!!modNotice} title={modNotice?.title ?? ''} message={modNotice?.message ?? ''} onClose={dismissModNotice} />
+      <FarewellDialog />
+    </>
   );
 }
 

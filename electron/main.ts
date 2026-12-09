@@ -5,6 +5,7 @@ import { createAppMenu, createTray, registerShellIpc } from './shell.js';
 import { registerStoreIpc } from './storeIpc.js';
 import { registerFileIpc } from './fileIpc.js';
 import { registerNetIpc } from './netIpc.js';
+import { registerRelaySocketIpc } from './relaySocketIpc.js';
 
 app.setName('Plural Star');
 
@@ -20,6 +21,8 @@ handle('app:version', () => app.getVersion());
 registerFileIpc();
 
 registerNetIpc();
+
+registerRelaySocketIpc();
 
 handle('notify', (_e, title: string, body: string) => {
   new Notification({ title, body }).show();

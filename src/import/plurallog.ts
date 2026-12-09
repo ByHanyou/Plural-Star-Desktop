@@ -2,13 +2,14 @@ import { store, KEYS } from '../storage';
 import { importNameKey } from './importNames';
 import { Member, HistoryEntry, JournalEntry, ChatChannel, ChatMessage, MemberGroup, NoteboardEntry, asRecord, pushTo, uid, truncateRunes, findOpenFrontInHistory } from '../utils';
 import { mergeForeignMember, mergeHistoryEntries, finalizeMemberReplace, chatSig, localIds } from './convert';
-import { unzipSync, strFromU8 } from 'fflate';
-import { bytesToDataUri, zipEntry } from './importMedia';
+import { bytesToDataUri } from './importMedia';
 import { ImportCtx, ImportUserError, importErrorText } from './ctx';
 import { asArray } from './formats';
 import { log } from '../utils/log';
 import type { PlExport, PlFolder, PlJournal, PlChannel, PlMessage, PlFrontMessage } from './formats';
-import { appendChat, channelByName, readFileBytes } from './applyCommon';
+import { appendChat, channelByName, markEmojiNames } from './applyCommon';
+import { openZipPath, zipText } from './zipReader';
+import type { ZipReader } from './zipReader';
 
 const PL_ARGB_MASK = 0xffffff;
 const plArgbToHex = (n: unknown): string => {
@@ -32,20 +33,20 @@ export const handleImportPluralLog = async (ctx: ImportCtx) => {
   if (!filePath) return;
   setImporting(true);
   try {
-    const files = unzipSync(await readFileBytes(filePath, t('share.plurallogNeedsZip')));
+    let zip: ZipReader;
+    try { zip = await openZipPath(filePath); } catch (e) { log.debug('import', e); throw new ImportUserError(t('share.plurallogNeedsZip')); }
     let manifestJson: string | undefined;
-    if (files['manifest.json']) {
+    if (zip.has('manifest.json')) {
       try {
-        const manifest = asRecord(JSON.parse(strFromU8(files['manifest.json'])));
+        const manifest = asRecord(JSON.parse((await zipText(zip, 'manifest.json')) || ''));
         if (typeof manifest?.exportJson === 'string') manifestJson = manifest.exportJson;
       } catch (e) { log.debug('import', e); }
     }
-    const dbName = (manifestJson && zipEntry(files, manifestJson))
+    const dbName = (manifestJson && zip.has(manifestJson))
       ? manifestJson
-      : Object.keys(files).find(n => /(^|\/)plurallog_export.*\.json$/i.test(n));
-    const dbBytes = dbName ? zipEntry(files, dbName) : undefined;
+      : zip.names.find(n => /(^|\/)plurallog_export.*\.json$/i.test(n));
     let db: unknown = null;
-    if (dbBytes) { try { db = JSON.parse(strFromU8(dbBytes)); } catch (e) { log.debug('import', e); } }
+    if (dbName) { try { db = JSON.parse((await zipText(zip, dbName)) || ''); } catch (e) { log.debug('import', e); } }
     if (!isPluralLogDb(db)) throw new ImportUserError(t('share.plurallogNeedsZip'));
 
     const batch: Record<string, unknown> = {};
@@ -60,27 +61,29 @@ export const handleImportPluralLog = async (ctx: ImportCtx) => {
     const merged = [...existing];
     plMembers.forEach(m => {
       if (!m || !m.id) return;
+      const desc = String(m.description || '').trim();
+      const profile = String(m.profileMarkdown || '').trim();
       mergeForeignMember(merged, idMap, 'pl:' + String(m.id), {
         name: (m.name && String(m.name).trim()) || t('share.unnamedMember'),
         pronouns: String(m.pronouns || ''),
         role: String(m.role || ''),
         color: plArgbToHex(m.color),
-        description: String(m.description || m.profileMarkdown || ''),
+        description: desc && profile && desc !== profile ? `${desc}\n\n${profile}` : desc || profile,
         archived: !!m.archived,
         ...(m.parentMemberId ? { isFacet: true } : {}),
       });
     });
     let allMembers: Member[] = finalizeMemberReplace(merged, idMap, ctx.importMode);
 
-    let avatarsLoaded = 0;
-    plMembers.forEach(m => {
+    const avatars = new Map<string, string>();
+    for (const m of plMembers) {
       const localId = idMap.get(String(m?.id));
       const entryName = m?.profileImagePath ? `stored_media/${plBaseName(m.profileImagePath)}` : '';
-      const entry = entryName ? zipEntry(files, entryName) : undefined;
-      if (!localId || !entry) return;
-      allMembers = allMembers.map(x => x.id === localId ? { ...x, avatar: bytesToDataUri(entry, entryName) } : x);
-      avatarsLoaded++;
-    });
+      if (!localId || !entryName || !zip.has(entryName)) continue;
+      const bytes = await zip.read(entryName).catch(e => { log.debug('import', e); return undefined; });
+      if (bytes && bytes.length > 0) avatars.set(localId, bytesToDataUri(bytes, entryName));
+    }
+    if (avatars.size > 0) allMembers = allMembers.map(x => { const avatar = avatars.get(x.id); return avatar ? { ...x, avatar } : x; });
 
     const folders = asArray<PlFolder>(db.folders);
     if (folders.length > 0) {
@@ -209,7 +212,7 @@ export const handleImportPluralLog = async (ctx: ImportCtx) => {
       if (added.length) batch[KEYS.noteboards] = [...existingN, ...added];
     }
 
-    await store.setBatch(batch);
+    await store.setBatch(markEmojiNames(batch));
     showStatus(t('share.statusImportedCounts', { members: plMembers.length, switches: historyAdded }));
     onUpdate();
   } catch (e) {

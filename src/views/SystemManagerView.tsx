@@ -25,7 +25,7 @@ export default function SystemManagerView({ onViewMember, onQuickFront, onRemove
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
         <p style={{ flex: 1, fontSize: 12, color: 'var(--dim)', lineHeight: 1.5, margin: 0 }}>{t('systemManager.desc')}</p>
         <Btn variant={browse ? 'info' : 'ghost'} aria-pressed={browse} onClick={() => { setBrowse(b => !b); setBrowseSession(s => s + 1); }}>
-          <span aria-hidden>🗂</span> {t('systemManager.browse')}
+          <span aria-hidden>{'🗂︎'}</span> {t('systemManager.browse')}
         </Btn>
       </div>
 

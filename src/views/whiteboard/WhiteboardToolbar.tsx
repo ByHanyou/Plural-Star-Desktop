@@ -57,10 +57,10 @@ export function WhiteboardToolbar({ tool, onTool, width, onWidth, color, onColor
       <div style={{ flex: 1, minWidth: 0 }}>
         <ColorCarousel value={color} onChange={onColor} size={22} />
       </div>
-      <button className="btn btn--ghost" aria-label={t('whiteboard.undo')} title={t('whiteboard.undo')} onClick={onUndo} disabled={!canUndo}>↩</button>
+      <button className="btn btn--ghost" aria-label={t('whiteboard.undo')} title={t('whiteboard.undo')} onClick={onUndo} disabled={!canUndo}>{'↩︎'}</button>
       <button className="btn btn--ghost" aria-label={t('systemMap.zoomIn')} title={t('systemMap.zoomIn')} onClick={onZoomIn}>＋</button>
       <button className="btn btn--ghost" aria-label={t('systemMap.zoomOut')} title={t('systemMap.zoomOut')} onClick={onZoomOut}>－</button>
-      <button className="btn btn--danger" aria-label={t('whiteboard.clear')} onClick={onClear}>🗑</button>
+      <button className="btn btn--danger" aria-label={t('whiteboard.clear')} onClick={onClear}>{'🗑︎'}</button>
     </div>
   );
 }

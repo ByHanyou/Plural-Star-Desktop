@@ -1,6 +1,6 @@
 import React, { useState, useId } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Member, blankMember, randomPaletteColor, getInitials, allFrontMemberIds, normalizeMemberEmoji, colorName } from '../utils';
+import { Member, blankMember, randomPaletteColor, getInitials, allFrontMemberIds, normalizeMemberProxy, trimMemberProxy, colorName } from '../utils';
 import { PALETTE, initialOn, memberProfileTheme, themeVars } from '../theme';
 import { saveMember, deleteMember } from '../store/actions';
 import { useAppStore } from '../store/appStore';
@@ -58,11 +58,11 @@ export default function ProfileView({ member, statuses, onEnsureSelf }: Props) {
   };
 
   const saveProfile = async () => {
-    if (f.name.trim() && await run(() => saveMember({ ...f, isCustomFront: false }))) setEditingProfile(null);
+    if (f.name.trim() && await run(() => saveMember({ ...f, isCustomFront: false, proxy: trimMemberProxy(f.proxy) }))) setEditingProfile(null);
   };
 
   const saveStatus = async () => {
-    if (f.name.trim() && await run(() => saveMember({ ...f, isCustomFront: true }))) setEditingStatus(null);
+    if (f.name.trim() && await run(() => saveMember({ ...f, isCustomFront: true, proxy: trimMemberProxy(f.proxy) }))) setEditingStatus(null);
   };
 
   const deleteStatus = async (id: string) => {
@@ -104,7 +104,7 @@ export default function ProfileView({ member, statuses, onEnsureSelf }: Props) {
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 8 }}>
                 <span style={{ fontSize: 10, letterSpacing: 1, textTransform: 'uppercase', color: 'var(--dim)', fontWeight: 600 }}>{t('profile.favoriteColor')}</span>
                 <span role="img" aria-label={colorName(member.color || '', t)} style={{ width: 16, height: 16, borderRadius: '50%', background: member.color || 'var(--accent)', border: profilePt ? '1px solid var(--border)' : '1px solid rgba(255,255,255,0.2)', display: 'inline-block' }} />
-                {member.emoji ? <span role="img" aria-label={t('common.labelValue', { label: t('modal.emoji'), value: member.emoji })} style={{ fontSize: 16 }}>{member.emoji}</span> : null}
+                {member.proxy ? <span role="img" aria-label={t('common.labelValue', { label: t('modal.proxy'), value: member.proxy })} style={{ fontSize: 16 }}>{member.proxy}</span> : null}
               </div>
             )}
           </div>
@@ -165,7 +165,7 @@ export default function ProfileView({ member, statuses, onEnsureSelf }: Props) {
 
         <Field label={t('modal.name')} value={f.name} onChange={v => set('name', v)} placeholder={t('modal.headmateName')} />
         <Field label={t('modal.pronouns')} value={f.pronouns} onChange={v => set('pronouns', v)} placeholder={t('modal.pronounsPlaceholder')} />
-        <Field label={t('modal.emoji')} value={f.emoji || ''} onChange={v => set('emoji', normalizeMemberEmoji(v))} placeholder={t('modal.emojiPlaceholder')} />
+        <Field label={t('modal.proxy')} value={f.proxy || ''} onChange={v => set('proxy', normalizeMemberProxy(v))} placeholder={t('modal.proxyPlaceholder')} />
         <Section label={t('profile.favoriteColor')} />
         <ColorCarousel value={f.color} onChange={v => set('color', v)} />
         <CustomHexEntry value={f.color} onApply={v => set('color', v)}
@@ -193,7 +193,7 @@ export default function ProfileView({ member, statuses, onEnsureSelf }: Props) {
           </div>
         }>
         <Field label={t('modal.name')} value={f.name} onChange={v => set('name', v)} />
-        <Field label={t('modal.emoji')} value={f.emoji || ''} onChange={v => set('emoji', normalizeMemberEmoji(v))} placeholder={t('modal.emojiPlaceholder')} />
+        <Field label={t('modal.proxy')} value={f.proxy || ''} onChange={v => set('proxy', normalizeMemberProxy(v))} placeholder={t('modal.proxyPlaceholder')} />
         <Section label={t('modal.color')} />
         <ColorCarousel value={f.color} onChange={v => set('color', v)} />
         <Field label={t('modal.descriptionBio')} value={f.description} onChange={v => set('description', v)} multiline pictureTools />

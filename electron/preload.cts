@@ -17,6 +17,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
 
   file: {
     readAsBase64: (filePath: string) => ipcRenderer.invoke('file:readAsBase64', filePath),
+    size: (filePath: string) => ipcRenderer.invoke('file:size', filePath),
+    readRange: (filePath: string, start: number, end: number) => ipcRenderer.invoke('file:readRange', filePath, start, end),
     write: (filePath: string, content: string) => ipcRenderer.invoke('file:write', filePath, content),
     writeBytes: (filePath: string, base64: string) => ipcRenderer.invoke('file:writeBytes', filePath, base64),
   },
@@ -27,6 +29,19 @@ contextBridge.exposeInMainWorld('electronAPI', {
     fetchImage: (url: string) => ipcRenderer.invoke('net:fetchImage', url),
     fetchRaw: (url: string, options?: { method?: string; headers?: Record<string, string>; bodyBase64?: string; timeoutMs?: number }) =>
       ipcRenderer.invoke('net:fetchRaw', url, options),
+  },
+
+  relay: {
+    open: (url: string, token: string) => ipcRenderer.invoke('relay:open', url, token),
+    send: (id: number, data: string) => ipcRenderer.send('relay:send', id, data),
+    close: (id: number) => ipcRenderer.send('relay:close', id),
+    onEvent: (cb: (event: { id: number; type: string; data?: string }) => void) => {
+      const listener = (_e: Electron.IpcRendererEvent, event: { id: number; type: string; data?: string }) => cb(event);
+      ipcRenderer.on('relay:event', listener);
+      return () => {
+        ipcRenderer.removeListener('relay:event', listener);
+      };
+    },
   },
 
   notify: (title: string, body: string) => ipcRenderer.invoke('notify', title, body),

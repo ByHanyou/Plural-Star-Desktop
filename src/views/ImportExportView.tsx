@@ -22,6 +22,7 @@ import { handleImportPluralLog } from '../import/plurallog';
 import { handleTokenFetch, handleTokenImport } from '../import/pluralkit';
 import { useAppStore } from '../store/appStore';
 import { loadAll } from '../store/boot';
+import { resetMods } from '../mods/modRuntime';
 
 type ExtKey = 'system' | 'members' | 'avatars' | 'frontHistory' | 'customFields' | 'groups' | 'displayNames' | 'pronouns';
 
@@ -114,6 +115,7 @@ export default function ImportExportView() {
     try {
       await CloudServices.unlink().catch(e => logError('reset', e));
       await store.clearAll();
+      await resetMods().catch(e => logError('reset', e));
       await NetworkManager.wipe().catch(e => logError('reset', e));
       showStatus(t('share.statusAllCleared'));
     } catch (e) {

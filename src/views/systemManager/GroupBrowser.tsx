@@ -40,7 +40,7 @@ function FolderSection({ label, members, removeMode, removeIds, onToggleRemove, 
             return (
               <button key={m.id} type="button" onClick={() => onToggleRemove(m.id)} role="checkbox" aria-checked={picked} aria-label={m.name}
                 style={{ ...rowBtn, borderBottom: '1px solid var(--border)' }}>
-                <span aria-hidden style={{ fontSize: 14, color: picked ? 'var(--danger)' : 'var(--muted)' }}>{picked ? '☑' : '☐'}</span>
+                <span aria-hidden style={{ fontSize: 14, color: picked ? 'var(--danger)' : 'var(--muted)' }}>{picked ? '☑︎' : '☐'}</span>
                 {dot(m.color)}
                 <span style={{ flex: 1, fontSize: 13, color: 'var(--text)' }}>{m.name}</span>
               </button>

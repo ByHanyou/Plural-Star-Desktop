@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Member, CloneSelection, activeRosterAndFacets, CLONE_ALL, cloneMemberFrom, sortGroupsForDisplay, groupKind, toggleId, linkedSubsystemsOf, normalizeMemberEmoji } from '../../utils';
+import { Member, CloneSelection, activeRosterAndFacets, CLONE_ALL, cloneMemberFrom, sortGroupsForDisplay, groupKind, toggleId, linkedSubsystemsOf, normalizeMemberProxy, trimMemberProxy } from '../../utils';
 import { memberProfileTheme, themeVars } from '../../theme';
 import { Btn, Field, Toggle, Section, Modal, ConfirmDialog, ImageErrorDialog, TabBar, clickable } from '../../components/ui';
 import { ColorCarousel } from '../../components/ColorCarousel';
@@ -80,7 +80,7 @@ export default function MemberEditor({ member, isNew, onClose, onSave, onDelete,
 
   const save = async () => {
     if (!f.name.trim()) return;
-    await onSave(f, linkSel);
+    await onSave({ ...f, proxy: trimMemberProxy(f.proxy) }, linkSel);
   };
 
   const doClone = async () => {
@@ -138,7 +138,7 @@ export default function MemberEditor({ member, isNew, onClose, onSave, onDelete,
                   border: '1px solid var(--border)', background: 'var(--surface)',
                   color: 'var(--muted)', cursor: 'pointer', fontSize: 12, fontWeight: 600,
                 }}>
-                <span aria-hidden>{f.isFacet ? '↩ ' : '◈ '}</span>
+                <span aria-hidden>{f.isFacet ? '↩︎ ' : '◈ '}</span>
                 {f.isFacet
                   ? t('members.makeMember')
                   : t('members.makeFacet')}
@@ -154,7 +154,7 @@ export default function MemberEditor({ member, isNew, onClose, onSave, onDelete,
               <Field label={t('modal.nickname')} value={f.nickname || ''} onChange={v => set('nickname', v || undefined)} placeholder={t('modal.nickname')} />
               <Field label={t('modal.pronouns')} value={f.pronouns} onChange={v => set('pronouns', v)} placeholder={t('modal.pronounsPlaceholder')} />
               <Field label={t('modal.role')} value={f.role} onChange={v => set('role', v)} placeholder={t('modal.rolePlaceholder')} />
-              <Field label={t('modal.emoji')} value={f.emoji || ''} onChange={v => set('emoji', normalizeMemberEmoji(v))} placeholder={t('modal.emojiPlaceholder')} />
+              <Field label={t('modal.proxy')} value={f.proxy || ''} onChange={v => set('proxy', normalizeMemberProxy(v))} placeholder={t('modal.proxyPlaceholder')} />
 
               <Section label={t('modal.color')} />
               <ColorCarousel value={f.color} onChange={v => set('color', v)} />

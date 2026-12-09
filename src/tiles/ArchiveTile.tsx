@@ -9,7 +9,7 @@ export default function ArchiveTile({ onClick }: Props) {
   const members = useAppStore(s => s.members);
   const archived = members.filter(m => m.archived && !m.deleted);
   return (
-    <Tile glyph="🗃" title={t('hub.archive')} onClick={onClick} center>
+    <Tile glyph={'🗃︎'}title={t('hub.archive')} onClick={onClick} center>
       {archived.length === 0 ? (
         <span className="tile__empty">{t('members.noArchived')}</span>
       ) : (

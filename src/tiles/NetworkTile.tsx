@@ -14,7 +14,7 @@ export default function NetworkTile({ onClick }: Props) {
   const devices = net.devices.filter(isAcceptedDevice);
 
   return (
-    <Tile glyph="🛰" title={t('network.title')} onClick={onClick}>
+    <Tile glyph={'🛰︎'}title={t('network.title')} onClick={onClick}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--text)' }}>
         <span style={{ width: 9, height: 9, borderRadius: 5, background: netStatusColor(net.status, 'var(--muted)'), flexShrink: 0 }} aria-hidden />
         <span>{t(netStatusKey(net.status))}</span>

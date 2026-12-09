@@ -5,6 +5,7 @@ import { withTimeout } from '../utils/concurrency';
 import type { MediaAdapter, NetworkAdapters, PlatformAdapter, StorageAdapter } from './adapters';
 import { clearMirrorGifsFor, deleteMirrorGifKeys, getMirrorGif, listMirrorGifKeys, mirrorGifKey, putMirrorGif } from './mirrorGifStore';
 import { mirrorGifDataB64, mirrorGifHash } from './mirror/gifHash';
+import { openRelaySocket } from './relaySocket';
 
 const MIRROR_GIF_URL_CACHE_CHARS = 48 * 1024 * 1024;
 
@@ -132,6 +133,7 @@ const platform: PlatformAdapter = {
   unnamedFriend: () => i18n.t('network.unnamedFriend'),
   defaultSystemName: () => i18n.t('network.defaultSystemName'),
   http: (url, req, timeoutMs) => withTimeout(window.electronAPI.net.fetch(url, req), timeoutMs, 'request'),
+  openSocket: (url, token) => openRelaySocket(url, token),
   onForeground(fn) {
     window.addEventListener('focus', fn);
     document.addEventListener('visibilitychange', () => {

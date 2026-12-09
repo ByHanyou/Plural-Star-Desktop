@@ -3,12 +3,15 @@ import { isMediaKey } from '../network/mediaKey';
 import {
   SystemInfo, Member, MemberGroup, FrontState, HistoryEntry, JournalEntry, JournalTemplate, ChatChannel, ChatCategory, AppSettings,
   CustomFieldDef, NoteboardEntry, MemberPoll, Relationship, RelationshipTypeDef, WhiteboardStroke, MedicalData, PlannerData,
-  DEFAULT_MEDICAL, DEFAULT_PLANNER, DEFAULT_SETTINGS, EMPTY_SYSTEM, migrateFrontState, makeDefaultCustomFronts, normalizeCustomColors, pruneFrontOfGone,
+  DEFAULT_MEDICAL, DEFAULT_PLANNER, DEFAULT_SETTINGS, EMPTY_SYSTEM, migrateFrontState, migrateMemberProxy, makeDefaultCustomFronts, normalizeCustomColors, pruneFrontOfGone,
 } from '../utils';
 import type { CustomPalette } from '../theme';
 import { getDeviceLanguage, isSupportedLanguage } from '../i18n/i18n';
 import { AppData, useAppStore } from './appStore';
 import { applySettings } from './actions';
+import { stampSettings } from '../sync/settingsMerge';
+import { logError } from '../utils/log';
+import { migrateLegacySecrets } from './migrateSecrets';
 
 export const loadAll = async (): Promise<void> => {
   const [
@@ -39,14 +42,16 @@ export const loadAll = async (): Promise<void> => {
     store.get<PlannerData>(KEYS.planner, null),
   ]);
 
-  const mergedSettings: AppSettings = { ...DEFAULT_SETTINGS, ...(settings || {}) };
+  let mergedSettings: AppSettings = { ...DEFAULT_SETTINGS, ...(settings || {}) };
   if (!isSupportedLanguage(settings?.language)) mergedSettings.language = getDeviceLanguage();
-  let memberList = members || [];
+  const storedMembers = members || [];
+  let memberList = migrateMemberProxy(storedMembers);
+  if (memberList !== storedMembers) await store.set(KEYS.members, memberList);
   if (!mergedSettings.customFrontsSeeded) {
     const existingCustomNames = new Set(memberList.filter(m => m.isCustomFront).map(m => (m.name || '').toLowerCase()));
     const seeds = makeDefaultCustomFronts().filter(cf => !existingCustomNames.has(cf.name.toLowerCase()));
     memberList = [...memberList, ...seeds];
-    mergedSettings.customFrontsSeeded = true;
+    mergedSettings = stampSettings(settings, { ...mergedSettings, customFrontsSeeded: true });
     await store.setBatch({ [KEYS.members]: memberList, [KEYS.settings]: mergedSettings });
   }
   let front = migrateFrontState(frontRaw);
@@ -103,6 +108,7 @@ export const loadAll = async (): Promise<void> => {
     theme,
     loaded: true,
   });
+  migrateLegacySecrets().catch(e => logError('store', e));
 };
 
 const DERIVED_KEYS = new Set<string>([
@@ -130,4 +136,5 @@ export const reloadKeys = async (keys: string[]): Promise<void> => {
   let patch: Partial<AppData> = {};
   for (const k of wanted) patch = { ...patch, ...(await SLICE_LOADERS[k]()) };
   useAppStore.getState().setMany(patch);
+  if (patch.journal) migrateLegacySecrets().catch(e => logError('store', e));
 };

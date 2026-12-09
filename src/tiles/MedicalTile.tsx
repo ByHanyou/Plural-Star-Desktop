@@ -24,7 +24,7 @@ export default function MedicalTile({ onClick }: Props) {
   const empty = meds.length === 0 && upcoming.length === 0 && !emergencyLine;
 
   return (
-    <Tile glyph="⚕" title={t('medical.title')} onClick={onClick}>
+    <Tile glyph={'⚕︎'}title={t('medical.title')} onClick={onClick}>
       {empty && <span className="tile__empty">{t('medical.noMedications')}</span>}
 
       {meds.length > 0 && (<>
@@ -53,7 +53,7 @@ export default function MedicalTile({ onClick }: Props) {
       {emergencyLine && (<>
         <div style={SECTION_LABEL}>{t('medical.emergency')}</div>
         <div style={{ fontSize: 12, color: 'var(--danger)', display: 'flex', gap: 6 }}>
-          <span aria-hidden>⚠</span><span style={{ flex: 1 }}>{emergencyLine}</span>
+          <span aria-hidden>{'⚠︎'}</span><span style={{ flex: 1 }}>{emergencyLine}</span>
         </div>
       </>)}
     </Tile>

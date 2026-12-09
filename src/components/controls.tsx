@@ -70,7 +70,7 @@ export function Field({ label, ariaLabel, value, onChange, placeholder, multilin
             return (
               <button key={side} type="button" aria-label={name} title={name} onClick={() => insertSidePicture(side)}
                 style={{ padding: '2px 8px', fontSize: 12, background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 4, color: 'var(--dim)', cursor: 'pointer' }}>
-                {side === 'left' ? '🖼≡' : '≡🖼'}
+                {side === 'left' ? '🖼︎≡' : '≡🖼︎'}
               </button>
             );
           })}

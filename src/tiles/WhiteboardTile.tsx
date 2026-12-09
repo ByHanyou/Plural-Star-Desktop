@@ -10,7 +10,7 @@ export default function WhiteboardTile({ onClick }: Props) {
   const strokeCount = useAppStore(s => s.whiteboard).length;
 
   return (
-    <Tile glyph="🖌" title={t('whiteboard.title')} onClick={onClick}>
+    <Tile glyph={'🖌︎'}title={t('whiteboard.title')} onClick={onClick}>
       {strokeCount === 0 ? (
         <span className="tile__empty">{t('whiteboard.draw')}</span>
       ) : (

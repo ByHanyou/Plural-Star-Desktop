@@ -1,5 +1,4 @@
 import { store, KEYS } from '../storage';
-import { importNameKey } from './importNames';
 import { Member, JournalEntry, ChatChannel, CustomFieldDef, MemberGroup, uid, findOpenFrontInHistory } from '../utils';
 import type { ConvertedImport } from './converted';
 import { convertOurcana } from './ourcana';
@@ -11,12 +10,14 @@ import { amparToDatabaseJson, convertAmpersandJson } from './ampersand';
 import { mergeHistoryEntries, finalizeMemberReplace, journalSig } from './convert';
 import { looksLikeOurcana, looksLikeMultiplicity, looksLikeOctocon, isParallaxDb, isAmpersandJson, isTupperboxExport, findOurcanaJsonEntry } from './detect';
 import { isAmparBytes } from './ampar';
-import { unzipSync, strFromU8 } from 'fflate';
+import { strFromU8 } from 'fflate';
 import { inlineRemoteAvatars } from './importMedia';
 import { ImportCtx, importErrorText } from './ctx';
 import { log } from '../utils/log';
 import { pickBrowserFile } from '../utils/filePick';
-import { appendChat, channelByName, importedSystem, mergeImportedGroups, mergeTarget, remapHistory } from './applyCommon';
+import { appendChat, channelByName, importedSystem, mergeFieldDefsInto, mergeImportedGroups, mergeTarget, remapGroupParents, remapHistory, updateMatchedMember, markEmojiNames } from './applyCommon';
+import { blobStartsZip, openZipBlob, zipText } from './zipReader';
+import type { ZipReader } from './zipReader';
 
 export const handleImportForeign = async (ctx: ImportCtx) => {
   const { setImporting, showStatus, history, system, onUpdate, t } = ctx;
@@ -25,24 +26,25 @@ export const handleImportForeign = async (ctx: ImportCtx) => {
     try {
       ctx.control?.beginFromLabel(t('share.importing'));
       let conv: ConvertedImport | null = null;
-      const buf = new Uint8Array(await file.arrayBuffer());
-      if (isAmparBytes(buf)) {
-        try { conv = convertAmpersandJson(await amparToDatabaseJson(buf)); } catch (e) { log.debug('import', e); showStatus(t('share.statusUnrecognized'), true); return; }
-      }
-      if (!conv) {
-        const isZip = buf.length > 4 && buf[0] === 0x50 && buf[1] === 0x4b && (buf[2] === 3 || buf[2] === 5 || buf[2] === 7);
-        let text: string;
-        let ourZipFiles: Record<string, Uint8Array> | undefined;
-        if (isZip) {
-          const files = unzipSync(buf);
-          const name = findOurcanaJsonEntry(files);
-          if (!name) { showStatus(t('share.statusArchiveNoJson'), true); return; }
-          text = strFromU8(files[name]);
-          ourZipFiles = files;
+      let text: string | null = null;
+      let ourZip: ZipReader | undefined;
+      if (await blobStartsZip(file)) {
+        const zip = await openZipBlob(file);
+        const name = findOurcanaJsonEntry(zip.names);
+        if (!name) { showStatus(t('share.statusArchiveNoJson'), true); return; }
+        text = (await zipText(zip, name)) || '';
+        ourZip = zip;
+      } else {
+        const buf = new Uint8Array(await file.arrayBuffer());
+        if (isAmparBytes(buf)) {
+          try { conv = convertAmpersandJson(await amparToDatabaseJson(buf)); } catch (e) { log.debug('import', e); showStatus(t('share.statusUnrecognized'), true); return; }
         } else {
           text = strFromU8(buf);
         }
-        const parsedJson: unknown = (() => { try { return JSON.parse(text); } catch { return null; } })();
+      }
+      if (!conv && text !== null) {
+        const raw = text;
+        const parsedJson: unknown = (() => { try { return JSON.parse(raw); } catch { return null; } })();
         if (isAmpersandJson(parsedJson)) {
           conv = convertAmpersandJson(parsedJson);
         } else if (isTupperboxExport(parsedJson)) {
@@ -50,7 +52,7 @@ export const handleImportForeign = async (ctx: ImportCtx) => {
         } else if (isParallaxDb(parsedJson)) {
           conv = convertParallax(parsedJson);
         } else if (looksLikeOurcana(parsedJson)) {
-          conv = convertOurcana(parsedJson, ourZipFiles);
+          conv = await convertOurcana(parsedJson, ourZip);
         } else if (looksLikeMultiplicity(parsedJson)) {
           conv = convertMultiplicity(parsedJson);
         } else if (looksLikeOctocon(parsedJson)) {
@@ -63,19 +65,36 @@ export const handleImportForeign = async (ctx: ImportCtx) => {
       if (!conv || (conv.members.length === 0 && conv.history.length === 0)) { showStatus(t('share.statusNothingInFile'), true); return; }
 
       const batch: Record<string, unknown> = {};
+      let defRemap = new Map<string, string>();
+      if (conv.customFieldDefs && conv.customFieldDefs.length > 0) {
+        const fieldMerge = mergeFieldDefsInto(await store.getStrict<CustomFieldDef[]>(KEYS.customFieldDefs, []) || [], conv.customFieldDefs);
+        defRemap = fieldMerge.remap;
+        if (fieldMerge.added) batch[KEYS.customFieldDefs] = fieldMerge.defs;
+      }
+      const withLocalFields = (m: Member): Member => (m.customFields && m.customFields.length > 0
+        ? { ...m, customFields: m.customFields.map(cv => ({ ...cv, fieldId: defRemap.get(cv.fieldId) || cv.fieldId })) }
+        : m);
+
       const existing = await store.getStrict<Member[]>(KEYS.members, []) || [];
       const merged = [...existing];
       const idRemap = new Map<string, string>();
       const toAdd: Member[] = [];
-      conv.members.forEach(nm => {
+      const updated = new Set<string>();
+      conv.members.forEach(raw => {
+        const nm = withLocalFields(raw);
         const di = mergeTarget(merged, idRemap, nm.sourceId, nm.name);
         if (di >= 0) {
           const dup = merged[di];
           idRemap.set(nm.id, dup.id);
-          if (dup.deleted) merged[di] = { ...dup, deleted: false, archived: nm.archived ?? false };
+          merged[di] = updateMatchedMember(dup, nm, conv?.updateFields);
+          updated.add(dup.id);
         } else { idRemap.set(nm.id, nm.id); toAdd.push(nm); }
       });
-      let membersOut = [...finalizeMemberReplace(merged, idRemap, ctx.importMode), ...await inlineRemoteAvatars(toAdd)];
+      const inlinedUpdates = new Map((await inlineRemoteAvatars(merged.filter(m => updated.has(m.id)))).map(m => [m.id, m]));
+      let membersOut = [
+        ...finalizeMemberReplace(merged.map(m => inlinedUpdates.get(m.id) || m), idRemap, ctx.importMode),
+        ...await inlineRemoteAvatars(toAdd),
+      ];
 
       if (conv.history.length > 0) {
         const mergedHistory = mergeHistoryEntries(remapHistory(conv.history, idRemap), history);
@@ -100,21 +119,13 @@ export const handleImportForeign = async (ctx: ImportCtx) => {
       }
       if (conv.groups && conv.groups.length > 0) {
         const { groups, remap } = mergeImportedGroups(await store.getStrict<MemberGroup[]>(KEYS.groups, []) || [], conv.groups, g => g.sourceId || `ext:${String(g.id)}`);
-        batch[KEYS.groups] = groups.map(g => {
-          const parentId = g.parentId && remap.get(g.parentId);
-          return parentId ? { ...g, parentId } : g;
-        });
+        batch[KEYS.groups] = remapGroupParents(groups, remap);
         membersOut = membersOut.map(m =>
           m.groupIds && m.groupIds.some(gid => remap.has(gid))
-            ? { ...m, groupIds: m.groupIds.map(gid => remap.get(gid) || gid) }
+            ? { ...m, groupIds: [...new Set(m.groupIds.map(gid => remap.get(gid) || gid))] }
             : m);
       }
       batch[KEYS.members] = membersOut;
-      if (conv.customFieldDefs && conv.customFieldDefs.length > 0) {
-        const existingDefs = await store.getStrict<CustomFieldDef[]>(KEYS.customFieldDefs, []) || [];
-        const names = new Set(existingDefs.map(d => importNameKey(d.name)));
-        batch[KEYS.customFieldDefs] = [...existingDefs, ...conv.customFieldDefs.filter(d => !names.has(importNameKey(d.name)))];
-      }
       if (conv.chat && conv.chat.length > 0) {
         const mergedCh: ChatChannel[] = [...(await store.getStrict<ChatChannel[]>(KEYS.chatChannels, []) || [])];
         for (const ch of conv.chat) {
@@ -127,7 +138,7 @@ export const handleImportForeign = async (ctx: ImportCtx) => {
       const sys = importedSystem(system, conv);
       if (sys) batch[KEYS.system] = sys;
 
-      await store.setBatch(batch);
+      await store.setBatch(markEmojiNames(batch));
       showStatus(t('share.statusForeignImported', {label: conv.sourceLabel, members: toAdd.length, history: conv.history.length}));
       onUpdate();
     } catch (e) {

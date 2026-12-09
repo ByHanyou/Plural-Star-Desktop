@@ -8,6 +8,8 @@ import { MarkdownText } from '../../components/MarkdownText';
 import { TagEditor } from '../../components/TagEditor';
 import { useAppStore } from '../../store/appStore';
 import { MemberPill } from '../../components/MemberChip';
+import { nextSecretHash } from '../../utils/secrets';
+import { secretSet } from '../../utils/locks';
 
 export function EntryModal({ entry, isNew, onClose, onSave, onDelete }: {
   entry: JournalEntry;
@@ -23,13 +25,16 @@ export function EntryModal({ entry, isNew, onClose, onSave, onDelete }: {
   const [body, setBody] = useState(entry.body);
   const [hashtags, setHashtags] = useState<string[]>(entry.hashtags || []);
   const [authorIds, setAuthorIds] = useState<string[]>(entry.authorIds || []);
-  const [password, setPassword] = useState(entry.password || '');
+  const [password, setPassword] = useState('');
+  const [removedPw, setRemovedPw] = useState(false);
   const [authorSearch, setAuthorSearch] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const hasPw = secretSet(entry.passwordHash, entry.password) && !removedPw;
 
-  const save = () => {
+  const save = async () => {
     if (!title.trim()) return;
-    onSave({ ...entry, title: title.trim(), body, authorIds, hashtags, password: password || undefined });
+    const passwordHash = await nextSecretHash(!removedPw || !!password, password, entry.passwordHash, entry.password);
+    onSave({ ...entry, title: title.trim(), body, authorIds, hashtags, password: undefined, passwordHash });
   };
 
   return (
@@ -70,7 +75,12 @@ export function EntryModal({ entry, isNew, onClose, onSave, onDelete }: {
         </>) : (<>
           <Field label={t('modal.entryTitle')} value={title} onChange={setTitle} placeholder={t('modal.entryTitlePlaceholder')} />
           <Field label={t('modal.body')} value={body} onChange={setBody} placeholder={t('modal.writeHere')} multiline pictureTools />
-          <Field label={t('modal.entryPassword')} value={password} onChange={setPassword} placeholder={t('modal.entryPasswordPlaceholder')} type="password" />
+          <Field label={t('modal.entryPassword')} value={password} onChange={setPassword} placeholder={hasPw ? '••••••••' : t('modal.entryPasswordPlaceholder')} type="password" />
+          {hasPw && (
+            <Btn variant="danger" aria-label={`${t('common.remove')}: ${t('modal.entryPassword')}`} onClick={() => { setRemovedPw(true); setPassword(''); }}>
+              {t('common.remove')}
+            </Btn>
+          )}
           <Section label={t('modal.authors')} />
           <MemberSelect pools={memberFacetPools(members, t)} selected={authorIds} onPick={m => setAuthorIds(ids => toggleId(ids, m.id))} multi variant="chips" maxResults={24}
             search={authorSearch} onSearch={setAuthorSearch} searchLabel={t('members.search')} clearOnPick={false} />

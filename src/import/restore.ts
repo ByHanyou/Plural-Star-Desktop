@@ -1,10 +1,14 @@
 import { store, KEYS, chatMsgKey } from '../storage';
-import { Member, HistoryEntry, MedicalData, PlannerData, AppSettings, ExportPayload, asRecord } from '../utils';
+import { stampSettings } from '../sync/settingsMerge';
+import { Member, HistoryEntry, MedicalData, PlannerData, AppSettings, ExportPayload, asRecord, migrateMemberProxy } from '../utils';
 import { isPluralSpaceExport, mergeHistoryEntries } from './convert';
 import { isNativeBackup } from './detect';
 import { importNameKey } from './importNames';
-import { unzipSync, strFromU8 } from 'fflate';
 import { bytesToDataUri } from './importMedia';
+import { openZipBlob, zipText } from './zipReader';
+import { markEmojiNames } from './applyCommon';
+import type { ZipReader } from './zipReader';
+import { log } from '../utils/log';
 import { ImportCtx, importErrorText } from './ctx';
 import { isImportStopped } from './progress';
 import { asArray } from './formats';
@@ -45,6 +49,12 @@ const stringMap = (v: unknown): Record<string, string> => {
   return out;
 };
 
+const zipDataUri = async (zip: ZipReader, name: string | undefined): Promise<string | undefined> => {
+  if (!name || !zip.has(name)) return undefined;
+  const bytes = await zip.read(name).catch(e => { log.debug('import', e); return undefined; });
+  return bytes && bytes.length > 0 ? bytesToDataUri(bytes, name) : undefined;
+};
+
 export const handlePickBackup = async (ctx: ImportCtx) => {
   const { showStatus, t, setRestoreData, setRestoreFile } = ctx;
   try {
@@ -53,16 +63,17 @@ export const handlePickBackup = async (ctx: ImportCtx) => {
         let parsed: unknown;
         let zipMedia: { avatars: Record<string, string>; banners: Record<string, string> } | null = null;
         if (file.name.toLowerCase().endsWith('.zip')) {
-          const files = unzipSync(new Uint8Array(await file.arrayBuffer()));
-          const dj = files['data.json'];
-          if (!dj) { showStatus(t('share.statusBackupMissingData'), true); return; }
-          parsed = JSON.parse(strFromU8(dj));
+          const zip = await openZipBlob(file);
+          if (!zip.has('data.json')) { showStatus(t('share.statusBackupMissingData'), true); return; }
+          parsed = JSON.parse((await zipText(zip, 'data.json')) || '');
           const rec = asRecord(parsed);
           const avatars = stringMap(rec?.avatars);
           const banners = stringMap(rec?.banners);
           for (const m of asArray<BundleMember>(rec?.members)) {
-            if (m.avatar_media_path && files[m.avatar_media_path]) avatars[m.id] = bytesToDataUri(files[m.avatar_media_path], m.avatar_media_path);
-            if (m.banner_media_path && files[m.banner_media_path]) banners[m.id] = bytesToDataUri(files[m.banner_media_path], m.banner_media_path);
+            const avatar = await zipDataUri(zip, m.avatar_media_path);
+            if (avatar) avatars[m.id] = avatar;
+            const banner = await zipDataUri(zip, m.banner_media_path);
+            if (banner) banners[m.id] = banner;
           }
           zipMedia = { avatars, banners };
         } else {
@@ -140,7 +151,7 @@ export const handleRestore = async (ctx: ImportCtx) => {
     if (restoreSel.members && restoreData.members) {
       const avatarMap = new Map(Object.entries(restoreData.avatars || {}));
       const bannerMap = new Map(Object.entries(restoreData.banners || {}));
-      const importedMembers: Member[] = restoreData.members.map(m => {
+      const importedMembers: Member[] = migrateMemberProxy(restoreData.members).map(m => {
         let result: Member = m;
         if (!restoreSel.avatars) { const { avatar, ...rest } = result; result = rest; }
         else {
@@ -259,7 +270,7 @@ export const handleRestore = async (ctx: ImportCtx) => {
       if (restoreSel.moods) {
         newSettings.customMoods = restoreData.customMoods || restoreData.settings?.customMoods || [];
       }
-      batch[KEYS.settings] = newSettings;
+      batch[KEYS.settings] = stampSettings(currentSettings, newSettings);
     }
 
     if (restoreSel.palettes && restoreData.palettes) batch[KEYS.palettes] = await mergedWithStored(upd, KEYS.palettes, restoreData.palettes, sameName);
@@ -289,7 +300,7 @@ export const handleRestore = async (ctx: ImportCtx) => {
       return;
     }
 
-    await store.setBatch(batch);
+    await store.setBatch(markEmojiNames(batch));
 
     showStatus(t('share.statusRestoreComplete'));
     setRestoreData(null);

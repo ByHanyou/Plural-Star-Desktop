@@ -31,7 +31,7 @@ export default function ChatTile({ onClick }: Props) {
   const activeCount = channels.filter(c => !c.archived).length;
   const author = lastMsg ? members.find(m => m.id === lastMsg.msg.authorId) : undefined;
   return (
-    <Tile glyph="⌨" title={t('hub.systemChat')} onClick={onClick}>
+    <Tile glyph={'⌨︎'}title={t('hub.systemChat')} onClick={onClick}>
       {!lastMsg ? <span className="tile__empty">{t('chat.noMessages')}</span> : (<>
         <span style={{ fontSize: 11, color: 'var(--muted)' }}>#{lastMsg.channel}</span>
         <div className="tile__chat-author">{author?.name || t('common.unknown')}</div>

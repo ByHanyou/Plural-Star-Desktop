@@ -39,5 +39,5 @@ export const convertTupperbox = (d: TbExport): ConvertedImport => {
     };
   });
 
-  return { sourceLabel: 'Tupperbox', members, history: [], groups };
+  return { sourceLabel: 'Tupperbox', members, history: [], groups, updateFields: ['name', 'description', 'pkProxyTags', 'pkAvatarUrl'] };
 };

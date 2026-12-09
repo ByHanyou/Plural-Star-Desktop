@@ -107,6 +107,11 @@ body {
   color: var(--text);
   -webkit-font-smoothing: antialiased;
   user-select: none;
+  font-variant-emoji: emoji;
+}
+
+input, textarea, select, button {
+  font-variant-emoji: inherit;
 }
 
 ::-webkit-scrollbar {

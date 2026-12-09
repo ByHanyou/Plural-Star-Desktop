@@ -3,9 +3,9 @@ import { importNameKey } from './importNames';
 import i18n from '../i18n/i18n';
 import { bytesToDataUri } from './importMedia';
 import { asArray } from './formats';
-import { normHex, pxTime, convertAmpersandFronts, localIds } from './convert';
+import { normHex, pxTime, convertAmpersandFronts, localIds, ampImageUri, ampersandJournalBody } from './convert';
 import { amparTables } from './ampar';
-import type { AmExportJson, AmAppConfig, AmSystem, AmMember, AmFront, AmField, AmTag, AmPost, AmBoardMessage, AmPollEntry, AmPollVote } from './formats';
+import type { AmExportJson, AmAppConfig, AmSystem, AmMember, AmFront, AmField, AmTag, AmPost, AmBoardMessage, AmPollEntry, AmPollVote, AmNote } from './formats';
 import { ConvertedImport, unnamed, fieldName } from './converted';
 
 export const amparToDatabaseJson = async (bytes: Uint8Array): Promise<AmExportJson> => {
@@ -33,6 +33,7 @@ export const amparToDatabaseJson = async (bytes: Uint8Array): Promise<AmExportJs
       tags: asArray<AmTag>(byTable.tags),
       journalPosts: asArray<AmPost>(byTable.journalPosts),
       boardMessages: asArray<AmBoardMessage>(byTable.boardMessages),
+      notes: asArray<AmNote>(byTable.notes),
     },
     config: asArray<AmAppConfig>(byTable.__config)[0] || {},
   };
@@ -99,6 +100,13 @@ export const convertAmpersandJson = (d: AmExportJson): ConvertedImport => {
       if (sy?.uuid != null) sysGroupMap.set(String(sy.uuid), gid);
       groups.push({ id: gid, name: (sy?.name && String(sy.name).trim()) || i18n.t('share.systemN', {n: i + 1}), sourceId: 'amp:sys:' + String(sy?.uuid || i) });
     });
+    systems.forEach(sy => {
+      const child = sy?.uuid != null ? sysGroupMap.get(String(sy.uuid)) : undefined;
+      const parent = sy?.parent != null ? sysGroupMap.get(String(sy.parent)) : undefined;
+      if (!child || !parent || child === parent) return;
+      const g = groups.find(x => x.id === child);
+      if (g) g.parentId = parent;
+    });
   }
 
   const idMap = new Map<string, string>();
@@ -149,12 +157,12 @@ export const convertAmpersandJson = (d: AmExportJson): ConvertedImport => {
   const tagName = new Map<string, string>();
   tags.forEach(tg => { if (tg?.uuid != null) tagName.set(String(tg.uuid), String(tg.name || '')); });
   const memberName = new Map(mem.map(a => [String(a?.uuid), String(a?.name || '').trim()]));
-  const authorOf = (u: unknown): string[] => localIds(idMap, [u]);
+  const authorOf = (who: unknown): string[] => [...new Set(localIds(idMap, Array.isArray(who) ? who : who != null ? [who] : []))];
   const journal: NonNullable<ConvertedImport['journal']> = [
     ...asArray<AmPost>(db.journalPosts).map(p => ({
       title: String(p?.title || '').trim(),
-      body: String(p?.body || ''),
-      authorIds: authorOf(p?.member),
+      body: ampersandJournalBody(p),
+      authorIds: authorOf(p?.members ?? p?.member),
       hashtags: asArray(p?.tags).flatMap(t => tagName.get(String(t)) || []),
       timestamp: pxTime(p?.date),
       pinned: !!p?.isPinned,
@@ -162,13 +170,21 @@ export const convertAmpersandJson = (d: AmExportJson): ConvertedImport => {
     ...asArray<AmBoardMessage>(db.boardMessages).map(b => ({
       title: String(b?.title || '').trim(),
       body: pollBody(b, memberName),
-      authorIds: authorOf(b?.member),
+      authorIds: authorOf(b?.members ?? b?.member),
       hashtags: [],
       timestamp: pxTime(b?.date),
       pinned: !!b?.isPinned,
     })),
+    ...asArray<AmNote>(db.notes).map(n => ({
+      title: String(n?.title || '').trim(),
+      body: String(n?.content || ''),
+      authorIds: [],
+      hashtags: [],
+      timestamp: pxTime(n?.date ?? n?.dateCreated) || Date.now(),
+    })),
   ];
 
+  const systemImage = ampImageUri(sys?.image);
   return {
     sourceLabel: 'Ampersand',
     members,
@@ -177,6 +193,8 @@ export const convertAmpersandJson = (d: AmExportJson): ConvertedImport => {
     customFieldDefs: cfDefs,
     systemName: sys?.name ? String(sys.name) : undefined,
     systemDesc: sys?.description ? String(sys.description) : undefined,
+    ...(systemImage?.startsWith('data:') ? { systemAvatar: systemImage } : {}),
     journal: journal.filter(e => e.title || e.body).sort((a, b) => b.timestamp - a.timestamp),
+    updateFields: ['name', 'pronouns', 'role', 'color', 'description', 'archived', 'isCustomFront', 'createdAt'],
   };
 };

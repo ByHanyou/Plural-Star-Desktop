@@ -77,7 +77,7 @@ export default function CustomFieldsView() {
                   </div>
                 )}
                 {fd.markdown && (
-                  <span style={{ fontSize: 10, color: 'var(--info)', marginTop: 2, display: 'block' }}><span aria-hidden>☑</span> {t('customFields.markdownSupport')}</span>
+                  <span style={{ fontSize: 10, color: 'var(--info)', marginTop: 2, display: 'block' }}><span aria-hidden>{'☑︎'}</span> {t('customFields.markdownSupport')}</span>
                 )}
               </div>
 
@@ -97,7 +97,7 @@ export default function CustomFieldsView() {
                 style={{ background: 'none', border: 'none', color: i === fields.length - 1 ? 'var(--muted)' : 'var(--dim)', fontSize: 13, cursor: i === fields.length - 1 ? 'default' : 'pointer', padding: '2px 4px' }}>▼</button>
 
               <button aria-label={t('common.deleteNamed', { name: fd.name })} style={{ ...linkButton('var(--danger)', 16), padding: '4px' }}
-                onClick={() => setConfirmDelete(fd.id)}>🗑</button>
+                onClick={() => setConfirmDelete(fd.id)}>{'🗑︎'}</button>
             </div>
           ))}
         </div>

@@ -13,6 +13,7 @@ export interface ConvertedImport {
   systemBanner?: string;
   journal?: { title: string; body: string; authorIds: string[]; timestamp: number; hashtags?: string[]; pinned?: boolean }[];
   chat?: { name: string; createdAt: number; messages: { authorId: string; content: string; timestamp: number }[] }[];
+  updateFields?: (keyof Member)[];
 }
 
 export const optString = (v: unknown): string | undefined => (typeof v === 'string' ? v : undefined);

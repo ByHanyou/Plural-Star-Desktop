@@ -78,8 +78,8 @@ export function MemberProfile({ f, members, groups, fieldDefs, relationships, re
           <span aria-hidden style={{ width: 12, height: 12, borderRadius: 6, background: f.color, border: profilePt ? '1px solid var(--border)' : '1px solid rgba(255,255,255,0.2)', display: 'inline-block' }} />
           <span aria-hidden style={{ fontSize: 11, color: 'var(--dim)', fontFamily: 'monospace' }}>{f.color}</span>
         </span>
-        {f.emoji ? (
-          <span role="img" aria-label={t('common.labelValue', { label: t('modal.emoji'), value: f.emoji })} style={{ display: 'inline-flex', alignItems: 'center', padding: '2px 9px', borderRadius: 999, border: `1px solid ${edge}`, background: 'var(--surface)', fontSize: 14 }}>{f.emoji}</span>
+        {f.proxy ? (
+          <span role="img" aria-label={t('common.labelValue', { label: t('modal.proxy'), value: f.proxy })} style={{ display: 'inline-flex', alignItems: 'center', padding: '2px 9px', borderRadius: 999, border: `1px solid ${edge}`, background: 'var(--surface)', fontSize: 14 }}>{f.proxy}</span>
         ) : null}
       </div>
 

@@ -67,7 +67,7 @@ export function ChannelSidebar({ activeChannelId, onSelect, onEditChannel, onNew
             <button type="button" onClick={() => void run(() => updateCategory(cat.id, { collapsed: !cat.collapsed }))} aria-expanded={!cat.collapsed}
               aria-label={t('chat.categoryWithCount', { name: cat.name, count: list.length })}
               style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 6, background: 'none', border: 'none', cursor: 'pointer', padding: '4px 0', textAlign: 'left' }}>
-              <span aria-hidden style={{ fontSize: 9, color: 'var(--dim)' }}>{cat.collapsed ? '▶' : '▼'}</span>
+              <span aria-hidden style={{ fontSize: 9, color: 'var(--dim)' }}>{cat.collapsed ? '▶︎' : '▼'}</span>
               <span style={{ ...caps, flex: 1, minWidth: 0, fontSize: 10, color: 'var(--dim)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{cat.name}</span>
               <span style={{ fontSize: 10, color: 'var(--muted)' }}>{list.length}</span>
             </button>
@@ -99,7 +99,7 @@ export function ChannelSidebar({ activeChannelId, onSelect, onEditChannel, onNew
           <div style={{ display: 'flex', alignItems: 'center', gap: 2 }}>
             <ReorderLockButton locked={reorderLocked} onToggle={() => setReorderLocked(v => !v)} fontSize={13} padding={2} />
             <button type="button" aria-label={t('chat.newCategory')} title={t('chat.newCategory')}
-              style={{ ...linkButton('var(--dim)', 13), padding: 2 }} onClick={onNewCategory}>🗂</button>
+              style={{ ...linkButton('var(--dim)', 13), padding: 2 }} onClick={onNewCategory}>{'🗂︎'}</button>
             <button type="button" aria-label={t('chat.newChannel')} title={t('chat.newChannel')}
               style={{ ...linkButton('var(--accent)', 16), padding: 2 }} onClick={onNewChannel}>+</button>
           </div>

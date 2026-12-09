@@ -73,7 +73,7 @@ export function MessageRow({ msg, author, replyMsg, replyAuthor, members, active
         )}
 
         <div className="chat-msg__actions">
-          <button style={linkButton('var(--dim)')} onClick={onReply}><span aria-hidden>↩ </span>{t('chat.reply')}</button>
+          <button style={linkButton('var(--dim)')} onClick={onReply}><span aria-hidden>{'↩︎ '}</span>{t('chat.reply')}</button>
           {editable && (
             <button style={linkButton(editing ? 'var(--accent)' : 'var(--dim)')} onClick={onEdit}><span aria-hidden>✎ </span>{t('common.edit')}</button>
           )}

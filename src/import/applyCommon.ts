@@ -1,6 +1,6 @@
-import { store, chatMsgKey } from '../storage';
+import { store, KEYS, chatMsgKey } from '../storage';
 import { importNameKey } from './importNames';
-import { Member, HistoryEntry, ChatChannel, ChatMessage, SystemInfo, MemberGroup, uid } from '../utils';
+import { Member, HistoryEntry, ChatChannel, ChatMessage, SystemInfo, MemberGroup, CustomFieldDef, withFieldValue, namesWithEmojiSigns, uid } from '../utils';
 import { findClaimableByName, chatSig } from './convert';
 import { decodeBase64 } from '../network/bytes';
 import { ImportUserError } from './ctx';
@@ -36,12 +36,59 @@ export const mergeImportedGroups = (existing: MemberGroup[], incoming: MemberGro
     const at = bySource >= 0 ? bySource : groups.findIndex(e => !e.sourceId && importNameKey(e.name) === importNameKey(g.name));
     if (at >= 0) {
       remap.set(g.id, groups[at].id);
-      groups[at] = { ...groups[at], name: g.name, sourceId: srcId };
+      groups[at] = {
+        ...groups[at], name: g.name, sourceId: srcId,
+        ...(g.description ? { description: g.description } : {}),
+        ...(g.parentId ? { parentId: g.parentId } : {}),
+        ...(typeof g.sortOrder === 'number' ? { sortOrder: g.sortOrder } : {}),
+      };
     } else {
       groups.push({ ...g, sourceId: srcId });
     }
   });
   return { groups, remap };
+};
+
+export const markEmojiNames = (batch: Record<string, unknown>): Record<string, unknown> => {
+  for (const key of [KEYS.members, KEYS.groups]) {
+    const list = batch[key];
+    if (Array.isArray(list)) batch[key] = namesWithEmojiSigns(list);
+  }
+  return batch;
+};
+
+export const remapGroupParents = (groups: MemberGroup[], remap: ReadonlyMap<string, string>): MemberGroup[] =>
+  groups.map(g => {
+    const parentId = g.parentId && remap.get(g.parentId);
+    return parentId ? { ...g, parentId } : g;
+  });
+
+export const mergeFieldDefsInto = (existing: CustomFieldDef[], incoming: CustomFieldDef[]): { defs: CustomFieldDef[]; remap: Map<string, string>; added: boolean } => {
+  const remap = new Map<string, string>();
+  const toAdd: CustomFieldDef[] = [];
+  incoming.forEach(d => {
+    const ex = existing.find(e => importNameKey(e.name) === importNameKey(d.name)) || toAdd.find(e => importNameKey(e.name) === importNameKey(d.name));
+    remap.set(d.id, ex ? ex.id : d.id);
+    if (!ex) toAdd.push(d);
+  });
+  return { defs: [...existing, ...toAdd], remap, added: toAdd.length > 0 };
+};
+
+const DEFAULT_UPDATE_FIELDS: (keyof Member)[] = ['name', 'pronouns', 'color', 'description', 'archived'];
+
+export const updateMatchedMember = (dup: Member, nm: Member, fields: readonly (keyof Member)[] = DEFAULT_UPDATE_FIELDS): Member => {
+  const picked: Partial<Record<keyof Member, unknown>> = {};
+  for (const k of fields) if (nm[k] !== undefined) picked[k] = nm[k];
+  return {
+    ...dup,
+    ...(picked as Partial<Member>),
+    customFields: (nm.customFields || []).reduce((acc, cv) => withFieldValue(acc, cv.fieldId, cv.value), dup.customFields || []),
+    groupIds: [...new Set([...(dup.groupIds || []), ...(nm.groupIds || [])])],
+    ...(nm.avatar ? { avatar: nm.avatar } : {}),
+    ...(nm.banner ? { banner: nm.banner } : {}),
+    sourceId: nm.sourceId || dup.sourceId,
+    ...(dup.deleted ? { deleted: false, archived: nm.archived ?? false } : {}),
+  };
 };
 
 export const remapHistory = (entries: HistoryEntry[], idRemap: ReadonlyMap<string, string>): HistoryEntry[] => {

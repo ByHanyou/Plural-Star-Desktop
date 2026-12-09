@@ -39,13 +39,29 @@ function readJsonOrThrow(filePath: string): Record<string, unknown> {
   return JSON.parse(text);
 }
 
+const DATA_FILE = 'plural-star-data';
+const OLD_DATA_FILE = 'plural-space-data';
+
+function dataFileName(dir: string): string {
+  const next = path.join(dir, `${DATA_FILE}.json`);
+  const old = path.join(dir, `${OLD_DATA_FILE}.json`);
+  if (fs.existsSync(next) || !fs.existsSync(old)) return DATA_FILE;
+  try {
+    fs.renameSync(old, next);
+    return DATA_FILE;
+  } catch (e) {
+    console.error('[store] could not rename the old data file, using it as is:', e);
+    return OLD_DATA_FILE;
+  }
+}
+
 export const registerStoreIpc = (): void => {
   const userDataPath = app.getPath('userData');
   if (!fs.existsSync(userDataPath)) {
     fs.mkdirSync(userDataPath, { recursive: true });
   }
 
-  const store = new Store({ name: 'plural-space-data', cwd: userDataPath });
+  const store = new Store({ name: dataFileName(userDataPath), cwd: userDataPath });
   const STORE_FILE = store.path;
 
   handleLogged('store:get', (key: string) => store.get(key, null));

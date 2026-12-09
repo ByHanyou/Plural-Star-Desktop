@@ -13,7 +13,7 @@ export default function CreditsView() {
             <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)' }}>{c.name}</div>
             <div style={{ fontSize: 12, color: 'var(--dim)', marginTop: 2 }}>{t(c.roleKey)}</div>
           </div>
-          <span aria-hidden style={{ fontSize: 14, color: 'var(--dim)', marginLeft: 8 }}>↗</span>
+          <span aria-hidden style={{ fontSize: 14, color: 'var(--dim)', marginLeft: 8 }}>{'↗︎'}</span>
         </a>
       ))}
     </div>

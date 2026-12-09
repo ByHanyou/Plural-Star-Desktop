@@ -14,7 +14,7 @@
     <img src="https://img.buymeacoffee.com/button-api/?text=Support+PS&amp;emoji=%E2%98%95&amp;slug=PluralStar&amp;button_colour=151929&amp;font_colour=ffffff&amp;font_family=Cookie&amp;outline_colour=ffffff&amp;coffee_colour=FFDD00" alt="Support Plural Star on Buy Me a Coffee" />
   </a>
   &nbsp;
-  <a href="https://discord.gg/FFQw33cu8m">
+  <a href="https://discord.gg/ayEVpKEXCr">
     <img src="https://img.shields.io/badge/Discord-Join%20Us-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join our Discord" />
   </a>
 </p>
@@ -74,7 +74,7 @@ Create polls the whole system can vote on: decisions, preferences, member opinio
 Connect with other systems and your own devices over the Plural Star network: friend messages and device sync are end-to-end encrypted, so the relay sees nothing but sealed blobs; your current front status is also sent in the clear to the Plural Star gateway so friends can see it. Add friends with short shareable codes (mutual by design: both sides must enter each other's code) and see their current front (fronters, mood, location) update live with online status from the Network tile. Link your desktop with your phone using a directed first copy (you choose which device sends and which receives), then everything stays in sync both ways automatically: members, history, journal, chat, polls, settings, even profile pictures and banners. Privacy Buckets decide what each group of friends sees, feature by feature, including whether they see your front at all and whether mood, location, and note travel with it. Networking is fully opt-in and off by default.
 
 **☁ Cloud Services** *(Experimental)*  
-An alternative to device-to-device syncing for people who would rather not keep two devices paired and awake. Keep an encrypted copy of your system on the Plural Star cloud and link your other devices to it with one password. Everything is sealed on this machine before it leaves, so the node stores blobs it cannot read; the password is never sent anywhere and there is no reset, which is the price of the node genuinely not being able to open your vault. Optionally include full-size banners, custom-field images, and chat attachments alongside the data and avatars. Unlinking a device deletes nothing, and a vault with no linked device for 30 days is removed. Cloud Services and device syncing never run at once, and the app refuses whichever one you did not pick first. Medical data stays out of the vault, the same way it stays out of sync.
+An alternative to device-to-device syncing for people who would rather not keep two devices paired and awake. Keep an encrypted copy of your system on the Plural Star cloud and link your other devices to it with one password. Everything is sealed on this machine before it leaves, so the node stores blobs it cannot read; the password is never sent anywhere and there is no reset, which is the price of the node genuinely not being able to open your vault. Full-size banners, custom-field images, and chat attachments are included alongside the data and avatars. Unlinking a device deletes nothing, and a vault with no linked device for 30 days is removed. Cloud Services and device syncing never run at once, and the app refuses whichever one you did not pick first. Medical data stays out of the vault, the same way it stays out of sync.
 
 **✉ Mailbox**  
 System-wide mail between headmates, right on the dashboard: per-member inboxes with unread badges, compose with From/To pickers, quick replies, pinning, and delete confirmation, and mail syncs across your linked devices.
@@ -209,4 +209,4 @@ Plural Star is free, always. If it's been useful to you, a contribution helps co
 ## Contact
 
 **The Hanyou System**
-[Discord](https://discord.gg/FFQw33cu8m) · [r/PluralStar](https://www.reddit.com/r/PluralStar/) · [GitHub Issues](https://github.com/ByHanyou/Plural-Star-Desktop/issues)
+[Discord](https://discord.gg/ayEVpKEXCr) · [r/PluralStar](https://www.reddit.com/r/PluralStar/) · [GitHub Issues](https://github.com/ByHanyou/Plural-Star-Desktop/issues)

@@ -26,6 +26,7 @@ const DEFAULT_TILE_ORDER: string[] = [
   'discord',
   'support',
   'settings',
+  'mod-manager',
 ];
 
 const mergeTileOrder = (saved: string[]): string[] => {

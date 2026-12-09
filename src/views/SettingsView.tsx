@@ -13,6 +13,8 @@ import { UpdatesSection } from './settings/UpdatesSection';
 import { HexField, PalettePreview } from './settings/PaletteParts';
 import DevSettings from '../components/DevSettings';
 import { useFlash } from '../hooks/useFlash';
+import { nextSecretHash } from '../utils/secrets';
+import { secretSet } from '../utils/locks';
 
 interface Props {
   onOpenProfile: () => void;
@@ -26,10 +28,10 @@ export default function SettingsView({ onOpenProfile }: Props) {
   const [saveStatus, flashSave] = useFlash<StatusMsg>(3000);
   const [singletMode, setSingletMode] = useState(settings.accountMode === 'singlet');
 
-  const [journalPw, setJournalPw] = useState(system.journalPassword || '');
+  const [journalPw, setJournalPw] = useState('');
   const [sysName, setSysName] = useState(system.name || '');
   const [sysDesc, setSysDesc] = useState(system.description || '');
-  const [showPw, setShowPw] = useState(!!system.journalPassword);
+  const [showPw, setShowPw] = useState(secretSet(system.journalPasswordHash, system.journalPassword));
 
   const [locs, setLocs] = useState(settings.locations);
   const [moods, setMoods] = useState(settings.customMoods);
@@ -127,7 +129,8 @@ export default function SettingsView({ onOpenProfile }: Props) {
       await saveData('system', {
         ...system,
         ...(singletMode ? { name: sysName.trim(), description: sysDesc.trim() } : {}),
-        journalPassword: showPw && journalPw ? journalPw : undefined,
+        journalPassword: undefined,
+        journalPasswordHash: await nextSecretHash(showPw, journalPw, system.journalPasswordHash, system.journalPassword),
       });
       await saveSettings({
         ...settings, accountMode: singletMode ? 'singlet' : 'system', locations: locs, customMoods: moods, language: lang,
@@ -231,7 +234,7 @@ export default function SettingsView({ onOpenProfile }: Props) {
           {showPw ? t('common.remove') : t('common.add')}
         </Btn>
       </div>
-      {showPw && <Field value={journalPw} onChange={setJournalPw} placeholder={t('modal.lockJournal')} type="password" />}
+      {showPw && <Field ariaLabel={t('modal.lockJournal')} value={journalPw} onChange={setJournalPw} placeholder={secretSet(system.journalPasswordHash, system.journalPassword) ? '••••••••' : t('modal.lockJournal')} type="password" />}
 
       <Toggle label={t('modal.notifications')} description={t('modal.notificationsDesc')} value={notif} onChange={setNotif} />
       <Section label={t('modal.appFont')} />

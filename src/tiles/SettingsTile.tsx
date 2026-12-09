@@ -17,7 +17,7 @@ export default function SettingsTile({ onClick }: Props) {
     [t('modal.notifications'), settings.notificationsEnabled ? t('common.on') : t('common.off')],
   ];
   return (
-    <Tile glyph="⚙" title={t('modal.systemSettings')} onClick={onClick}>
+    <Tile glyph={'⚙︎'}title={t('modal.systemSettings')} onClick={onClick}>
       {rows.map(([label, value]) => (
         <div key={label} className="tile__stat-row"><span className="tile__stat-label">{label}</span><span className="tile__stat-value">{value}</span></div>
       ))}

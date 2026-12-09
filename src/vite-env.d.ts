@@ -30,6 +30,8 @@ interface Window {
     };
     file: {
       readAsBase64: (filePath: string) => Promise<string | null>;
+      size: (filePath: string) => Promise<number | null>;
+      readRange: (filePath: string, start: number, end: number) => Promise<string>;
       write: (filePath: string, content: string) => Promise<void>;
       writeBytes: (filePath: string, base64: string) => Promise<void>;
     };
@@ -39,6 +41,12 @@ interface Window {
       fetchImage: (url: string) => Promise<string | null>;
       fetchRaw: (url: string, options?: { method?: string; headers?: Record<string, string>; bodyBase64?: string; timeoutMs?: number }) =>
         Promise<{ status: number; headers: Record<string, string>; bodyBase64: string; error?: string }>;
+    };
+    relay: {
+      open: (url: string, token: string) => Promise<number>;
+      send: (id: number, data: string) => void;
+      close: (id: number) => void;
+      onEvent: (cb: (event: { id: number; type: 'open' | 'message' | 'error' | 'close'; data?: string }) => void) => () => void;
     };
     notify: (title: string, body: string) => Promise<void>;
     app: {

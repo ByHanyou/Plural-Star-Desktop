@@ -6,6 +6,8 @@ import { saveData, saveMember } from '../store/actions';
 import { useAppStore } from '../store/appStore';
 import { useSaveGuard } from '../hooks/useSaveGuard';
 import { ALL_RECIPIENTS, composeMail, inboxMessages, inboxSummaries, mailRecipients, markInboxRead, removeNote } from '../mailbox/mailbox';
+import { checkSecret, hashSecret } from '../utils/secrets';
+import { secretSet } from '../utils/locks';
 
 const EMPTY_MSG = { fontSize: 13, color: 'var(--muted)', textAlign: 'center', padding: '32px 0' } as const;
 const PW_INPUT = { display: 'block', width: '100%', background: 'var(--bg)', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: 8, padding: 10, fontSize: 13 } as const;
@@ -22,6 +24,7 @@ export default function MailboxView() {
   const [lockManage, setLockManage] = useState(false);
   const [lockInput, setLockInput] = useState('');
   const [confirmUnlockRemove, setConfirmUnlockRemove] = useState(false);
+  const [checking, setChecking] = useState(false);
   const [showCompose, setShowCompose] = useState(false);
   const [composeTo, setComposeTo] = useState<string>('');
   const [composeFrom, setComposeFrom] = useState<string>('');
@@ -38,7 +41,10 @@ export default function MailboxView() {
   );
   const byId = useMemo(() => new Map(members.map(m => [m.id, m])), [members]);
   const nameOf = (id: string) => byId.get(id)?.name || '?';
-  const isLockedBox = (id: string) => !!byId.get(id)?.mailboxPassword;
+  const isLockedBox = (id: string) => {
+    const owner = byId.get(id);
+    return !!owner && secretSet(owner.mailboxPasswordHash, owner.mailboxPassword);
+  };
   const [saveError, run, clearSaveError] = useSaveGuard();
   const save = (updated: NoteboardEntry[]) => run(() => saveData('noteboards', updated));
 
@@ -64,20 +70,26 @@ export default function MailboxView() {
     reallyOpen(memberId);
   };
 
-  const submitUnlock = () => {
-    if (!pwFor) return;
-    if (pwInput === (byId.get(pwFor)?.mailboxPassword || '')) {
-      setUnlockedIds(prev => new Set(prev).add(pwFor));
-      reallyOpen(pwFor);
+  const submitUnlock = async () => {
+    if (!pwFor || checking) return;
+    const id = pwFor;
+    const owner = byId.get(id);
+    setChecking(true);
+    const ok = await checkSecret(pwInput, owner?.mailboxPasswordHash, owner?.mailboxPassword);
+    setChecking(false);
+    if (ok) {
+      setUnlockedIds(prev => new Set(prev).add(id));
+      reallyOpen(id);
       closePw();
     } else {
       setPwError(true);
     }
   };
 
-  const setMailboxPassword = (memberId: string, password?: string): Promise<boolean> => {
-    const owner = byId.get(memberId);
-    return owner ? run(() => saveMember({ ...owner, mailboxPassword: password })) : Promise.resolve(false);
+  const setMailboxPassword = async (memberId: string, password?: string): Promise<boolean> => {
+    const mailboxPasswordHash = password ? await hashSecret(password) : undefined;
+    const owner = useAppStore.getState().members.find(m => m.id === memberId);
+    return owner ? run(() => saveMember({ ...owner, mailboxPassword: undefined, mailboxPasswordHash })) : false;
   };
 
   const closeLock = () => {
@@ -120,7 +132,7 @@ export default function MailboxView() {
   const mailboxes = useMemo(() => inboxSummaries(notes)
     .flatMap(s => {
       const owner = byId.get(s.id);
-      return owner && !owner.deleted ? [{ ...s, name: owner.name || '?', locked: !!owner.mailboxPassword }] : [];
+      return owner && !owner.deleted ? [{ ...s, name: owner.name || '?', locked: secretSet(owner.mailboxPasswordHash, owner.mailboxPassword) }] : [];
     })
     .sort((a, b) => b.unread - a.unread || b.latest - a.latest), [notes, byId]);
 

@@ -33,6 +33,7 @@ import NetworkTile from '../tiles/NetworkTile';
 import MailboxTile from '../tiles/MailboxTile';
 import WhiteboardTile from '../tiles/WhiteboardTile';
 import ColorsTile from '../tiles/ColorsTile';
+import ModManagerTile from '../tiles/ModManagerTile';
 
 export function Dashboard({ isSinglet, selfMember, selfId, statuses, viewTitle, onOpen, onOpenMap, onUpdateFront, onUpdateStatus, onRemember }: {
   isSinglet: boolean;
@@ -93,6 +94,7 @@ export function Dashboard({ isSinglet, selfMember, selfId, statuses, viewTitle, 
     'discord': <DiscordTile onClick={() => window.open(DISCORD_URL, '_blank')} />,
     'support': <SupportTile onClick={() => window.open(SUPPORT_URL, '_blank')} />,
     'settings': <SettingsTile onClick={goTo('settings')} />,
+    'mod-manager': <ModManagerTile onClick={goTo('mod-manager')} />,
   };
   const visibleTileIds = tileOrder.filter(id => tileNodes[id] != null);
 

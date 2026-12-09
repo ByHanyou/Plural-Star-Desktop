@@ -23,6 +23,7 @@ export const convertParallax = (d: PxExport): ConvertedImport => {
         color: normHex(m.color_theme),
         description: String(m.description || ''),
         archived: m.is_active === false,
+        ...(typeof m.sort_order === 'number' ? { sortOrder: m.sort_order } : {}),
         tags: [],
         groupIds: [],
         customFields: [],
@@ -42,5 +43,8 @@ export const convertParallax = (d: PxExport): ConvertedImport => {
     .map(messages => messages.sort((a, b) => a.timestamp - b.timestamp))
     .sort((a, b) => a[0].timestamp - b[0].timestamp)
     .map((messages, i) => ({ name: `Parallax ${i + 1}`, createdAt: messages[0].timestamp, messages }));
-  return { sourceLabel: 'Parallax', members, history, groups: [], chat: chat.length > 0 ? chat : undefined };
+  return {
+    sourceLabel: 'Parallax', members, history, groups: [], chat: chat.length > 0 ? chat : undefined,
+    updateFields: ['name', 'pronouns', 'role', 'color', 'description', 'archived', 'sortOrder'],
+  };
 };
