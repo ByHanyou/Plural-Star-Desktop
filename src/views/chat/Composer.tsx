@@ -58,7 +58,7 @@ export function Composer({ channelName, input, setInput, replyAuthor, replying, 
             {tool.labelKey ? t(tool.labelKey) : tool.label}
           </button>
         ))}
-        <button aria-label={t('chat.attachFile')} style={{ ...TOOL_BTN, marginLeft: 'auto' }} onClick={onAttach}>📷</button>
+        <button aria-label={t('chat.attachFile')} style={{ ...TOOL_BTN, marginLeft: 'auto' }} onClick={onAttach}>📎</button>
       </div>
 
       <div style={{ display: 'flex', gap: 8 }}>

@@ -20,6 +20,7 @@ export const KEYS = {
   chatCategories: 'ps:chatCategories',
   customFieldDefs: 'ps:customFieldDefs',
   noteboards:   'ps:noteboards',
+  lastNoteboardSeen: 'ps:lastNoteboardSeen',
   polls:        'ps:polls',
   journalTemplates: 'ps:journalTemplates',
   relationships: 'ps:relationships',

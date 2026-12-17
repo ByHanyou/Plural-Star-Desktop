@@ -112,7 +112,8 @@
     "addNamed": "{{name}} जोड़ें",
     "labelColon": "{{label}}:",
     "moveUpNamed": "{{name}} को ऊपर ले जाएँ",
-    "moveDownNamed": "{{name}} को नीचे ले जाएँ"
+    "moveDownNamed": "{{name}} को नीचे ले जाएँ",
+    "exportItem": "{{name}} एक्सपोर्ट करें"
   },
   "errorBoundary": {
     "title": "कुछ गड़बड़ हो गई",
@@ -291,7 +292,28 @@
     "tlSpan": "{{start}} → {{end}} ({{dur}})",
     "tlRange": "{{start}} → {{end}}",
     "deleteEntryAt": "{{time}} की एंट्री हटाएँ",
-    "deleteEntryStep": "एंट्री हटाएँ ({{step}}/{{total}})"
+    "deleteEntryStep": "एंट्री हटाएँ ({{step}}/{{total}})",
+    "memberHistory": "सदस्य इतिहास",
+    "noMembers": "अभी कोई सदस्य नहीं जोड़ा गया।",
+    "noActivity": "{{name}} की कोई गतिविधि अभी दर्ज नहीं है।",
+    "selectMember": "एक सदस्य चुनें",
+    "totalTime": "कुल समय",
+    "sessions": "सेशन",
+    "topMood": "टॉप मूड",
+    "topLocation": "टॉप स्थान",
+    "moodLocationChanged": "मूड और स्थान बदला",
+    "moodChanged": "मूड बदला",
+    "locationChanged": "स्थान बदला",
+    "noteUpdated": "नोट अपडेट हुआ",
+    "journalEntry": "जर्नल एंट्री",
+    "frontSwitch": "फ्रंट स्विच",
+    "statusChange": "स्टेटस बदलाव",
+    "editEntry": "एडिट करें",
+    "moodLocationChanged_tier": "मूड और स्थान बदला ({{tier}})",
+    "moodChanged_tier": "मूड बदला ({{tier}})",
+    "locationChanged_tier": "स्थान बदला ({{tier}})",
+    "noteUpdated_tier": "नोट अपडेट हुआ ({{tier}})",
+    "frontSwitch_tier": "फ्रंट स्विच ({{tier}})"
   },
   "journal": {
     "locked": "जर्नल लॉक है",
@@ -326,7 +348,8 @@
     "templateBody": "एंट्री मुख्य भाग (प्रीसेट)",
     "pinnedLabel": "पिन किया गया",
     "lockedLabel": "लॉक है",
-    "pinNamed": "{{title}} पिन करें"
+    "pinNamed": "{{title}} पिन करें",
+    "exportEntry": "एंट्री एक्सपोर्ट करें"
   },
   "share": {
     "notValidSPExport": "यह फ़ाइल मान्य Simply Plural एक्सपोर्ट नहीं लगती।",
@@ -444,7 +467,21 @@
     "backupFileSuffix": "बैकअप",
     "errUnexpected": "कुछ गड़बड़ हो गई। फ़ाइल जाँचें और फिर कोशिश करें।",
     "importProgressCount": "{{done}}/{{total}}",
-    "pkImportToken": "PluralKit इंपोर्ट (टोकन)"
+    "pkImportToken": "PluralKit इंपोर्ट (टोकन)",
+    "journalExport": "जर्नल एक्सपोर्ट",
+    "exportJournalOnly": "केवल अपनी जर्नल एंट्रियाँ एक्सपोर्ट करें।",
+    "perEntryHint": "प्रति-एंट्री एक्सपोर्ट: किसी भी जर्नल कार्ड पर ↑ आइकन टैप करें।",
+    "exportFailed": "एक्सपोर्ट विफल",
+    "importJournalEntry": "जर्नल एंट्री इंपोर्ट करें",
+    "importJournalDesc": ".txt, .md या .json फ़ाइल को नई जर्नल एंट्री के रूप में इंपोर्ट करें।",
+    "pickFile": "↑ इंपोर्ट के लिए फ़ाइल चुनें",
+    "backupLooksLike": "यह बैकअप फ़ाइल लगती है। इसकी जगह 'बैकअप रीस्टोर करें' इस्तेमाल करें।",
+    "unsupportedFormat": "असमर्थित फ़ॉर्मैट \".{{ext}}\"। समर्थित: .txt, .md, .json",
+    "importedAsEntry": "\"{{title}}\" नई जर्नल एंट्री के रूप में इंपोर्ट हुई।",
+    "exportAs": "{{format}} के रूप में एक्सपोर्ट करें",
+    "exportTitleLine": "शीर्षक: {{title}}",
+    "exportDateLine": "तारीख: {{date}}",
+    "exportAuthorsLine": "लेखक: {{authors}}"
   },
   "hub": {
     "addHistoryDesc": "पिछली तारीख़ की फ्रंट इतिहास एंट्री मैन्युअल रूप से जोड़ें।",
@@ -470,7 +507,8 @@
     "systemChat": "सिस्टम चैट",
     "dashboard": "← डैशबोर्ड",
     "supportPS": "Plural Star को सपोर्ट करें",
-    "supportPSBlurb": "Buy Me a Coffee",
+    "supportOriginalDev": "PS के मूल डेवलपर को सपोर्ट करें",
+    "supportNewDev": "PS के नए डेवलपर को सपोर्ट करें",
     "credits": "क्रेडिट्स",
     "creditIos": "Plural Star iOS पोर्ट",
     "creditsBlurb": "कम्युनिटी योगदानकर्ता",
@@ -484,11 +522,13 @@
     "discordBlurb": "कम्युनिटी चैट और सहायता",
     "modManager": "मॉड मैनेजर",
     "modManagerBlurb": "SparkleScript मॉड",
-    "overlapEntry": "{{names}} ({{time}})"
+    "overlapEntry": "{{names}} ({{time}})",
+    "editEntry": "एंट्री एडिट करें"
   },
   "editor": {
     "urlPlaceholder": "यहाँ URL डालें",
-    "textPlaceholder": "टेक्स्ट"
+    "textPlaceholder": "टेक्स्ट",
+    "linkUrl": "url"
   },
   "markdown": {
     "toolImageLeft": "छवि बाईं ओर, टेक्स्ट दाईं ओर",
@@ -506,7 +546,13 @@
     "toolBoldShort": "B",
     "toolItalicShort": "I",
     "toolStrikeShort": "S",
-    "toolH1Short": "H"
+    "toolH1Short": "H",
+    "toolH2": "शीर्षक 2",
+    "toolH3": "शीर्षक 3",
+    "toolLink": "लिंक",
+    "toolImage": "छवि",
+    "toolNumbered": "क्रमांकित सूची",
+    "toolDivider": "विभाजक"
   },
   "modal": {
     "changePfp": "प्रोफ़ाइल चित्र बदलें",
@@ -604,7 +650,14 @@
     "cropResizeTopRight": "ऊपरी दाएँ कोने से आकार बदलें (तीर कुंजियाँ)",
     "cropResizeBottomLeft": "निचले बाएँ कोने से आकार बदलें (तीर कुंजियाँ)",
     "cropResizeBottomRight": "निचले दाएँ कोने से आकार बदलें (तीर कुंजियाँ)",
-    "fontDefault": "डिफ़ॉल्ट"
+    "fontDefault": "डिफ़ॉल्ट",
+    "linkPfp": "छवि लिंक करें",
+    "appLockPassword": "ऐप लॉक पासवर्ड",
+    "appLockPasswordDesc": "लॉक करने के लिए ऐप के ऊपर लॉक आइकन टैप करें। अनलॉक करने के लिए यही पासवर्ड पूछा जाएगा।",
+    "appLockPasswordPlaceholder": "ऐप अनलॉक करने का पासवर्ड",
+    "dateOrder": "तारीख का क्रम",
+    "addAppLockPassword": "ऐप लॉक पासवर्ड जोड़ें",
+    "removeAppLockPassword": "ऐप लॉक पासवर्ड हटाएँ"
   },
   "notification": {
     "mood": "मूड: {{mood}}",
@@ -616,7 +669,25 @@
     "coConscious": "को-कॉन्शियस: {{names}}",
     "cfShort": "CF: {{names}}",
     "ccShort": "CC: {{names}}",
-    "tierLine": "{{tier}}: {{names}}"
+    "tierLine": "{{tier}}: {{names}}",
+    "frontCheck": "फ्रंट चेक",
+    "frontCheckDesc": "कौन फ्रंट में है, यह जाँचने की याद दिलाएँ।",
+    "statusCheck": "स्टेटस चेक",
+    "statusCheckDesc": "स्टेटस अपडेट करने की याद दिलाएँ।",
+    "whatsYourStatus": "अभी आपका स्टेटस क्या है?",
+    "frontCheckOff": "बंद",
+    "everyNHours_other": "हर {{count}} घंटे",
+    "everyNHours_one": "हर घंटे",
+    "whosFronting": "अभी कौन फ्रंट में है?",
+    "noteboard": "मेलबॉक्स सूचनाएँ",
+    "noteboardDesc": "जब फ्रंट में मौजूद सदस्य के मेलबॉक्स में अपठित मेल हो तो मुझे सूचित करें।",
+    "noteboardUnreadTitle_one": "◇ {{count}} अपठित नोट",
+    "noteboardUnreadTitle_other": "◇ {{count}} अपठित नोट",
+    "noteboardUnreadLine_one": "{{name}}: {{count}} नया नोट",
+    "noteboardUnreadLine_other": "{{name}}: {{count}} नए नोट",
+    "chatPingTitle": "◆ {{speaker}} ने आपको #{{channel}} में पिंग किया",
+    "chatPingBody": "{{preview}}",
+    "chatPingBodyEmpty": "संदेश देखने के लिए टैप करें।"
   },
   "language": {
     "en": "English",
@@ -907,6 +978,9 @@
     "codeCopied": "कॉपी हो गया",
     "expiresIn": "{{time}} में समाप्त",
     "notFound": "वह कोड नहीं मिला — शायद उसकी अवधि खत्म हो गई।",
+    "syncCodeOnFriends": "यह सिंक कोड है। यह \"अपने डिवाइस सिंक करें\" में आपके अपने डिवाइस लिंक करने के लिए है। दोस्त जोड़ने के लिए उनका फ्रेंड कोड इस्तेमाल करें।",
+    "friendCodeOnSync": "यह फ्रेंड कोड है। इसे \"दोस्त जोड़ें\" में डालें। अपना डिवाइस लिंक करने के लिए उसी डिवाइस का सिंक कोड इस्तेमाल करें।",
+    "codeFromOldApp": "यह कोड Plural Star के पुराने वर्ज़न से बना है। अपने दोस्त से ऐप अपडेट करके आपको नया कोड भेजने को कहें।",
     "waitingThem": "उनके आपका कोड डालने का इंतज़ार है",
     "waitingYou": "उन्होंने आपका कोड डाल दिया — जुड़ने के लिए उनका कोड डालें",
     "needsRefriend": "वे अब आपसे जुड़े नहीं हैं। इस मित्र को हटाएँ और फिर से कोड बदलें।",
@@ -978,7 +1052,41 @@
     "strokeCount_one": "{{count}} स्ट्रोक",
     "strokeCount_other": "{{count}} स्ट्रोक",
     "brushSizeN": "ब्रश आकार {{size}}",
-    "panHint": "बोर्ड पर घूमने के लिए तीर कुंजियों का उपयोग करें।"
+    "panHint": "बोर्ड पर घूमने के लिए तीर कुंजियों का उपयोग करें।",
+    "voPlaceShape": "{{shape}} यहाँ रखें",
+    "voPlacedShape": "{{shape}} रख दिया गया",
+    "voPolyPoint": "यहाँ कोना जोड़ें",
+    "voPolyFinish": "बहुभुज पूरा करें",
+    "voPolyPointAdded": "कोना जोड़ा गया",
+    "voFill": "कर्सर पर भरें",
+    "voFillNone": "यहाँ भरने के लिए कोई बंद क्षेत्र नहीं है।",
+    "voFilled": "भर दिया।",
+    "voStepValue": "स्टेप {{px}} पिक्सेल",
+    "voDrawUp": "ऊपर ड्रॉ करें",
+    "voDrawDown": "नीचे ड्रॉ करें",
+    "voDrawLeft": "बाएँ ड्रॉ करें",
+    "voDrawRight": "दाएँ ड्रॉ करें",
+    "voMoveUp": "ऊपर जाएँ",
+    "voMoveDown": "नीचे जाएँ",
+    "voMoveLeft": "बाएँ जाएँ",
+    "voMoveRight": "दाएँ जाएँ",
+    "voWhere": "मैं कहाँ हूँ?",
+    "voRecenter": "पेन बीच में लाएँ",
+    "voCommands": "कमांड सूची",
+    "voUp": "ऊपर",
+    "voDown": "नीचे",
+    "voLeft": "बाएँ",
+    "voRight": "दाएँ",
+    "voDrew": "{{dir}} {{dist}} ड्रॉ किया",
+    "voMoved": "{{dir}} {{dist}} गया",
+    "voAt": "{{h}}, {{v}} पर",
+    "voPosRight": "{{n}} दाएँ",
+    "voPosLeft": "{{n}} बाएँ",
+    "voPosDown": "{{n}} नीचे",
+    "voPosUp": "{{n}} ऊपर",
+    "voEdges": "बाएँ किनारे तक {{left}}, दाएँ तक {{right}}, ऊपर तक {{top}}, नीचे तक {{bottom}}",
+    "voRecentered": "पेन बीच में वापस आ गया",
+    "voTwoParts": "{{a}}। {{b}}"
   },
   "systemMap": {
     "showColors": "रंग",
@@ -1018,7 +1126,14 @@
     "nodeHops_other": "{{name}}, {{count}} कदम दूर",
     "deleteRelationshipWith": "{{name}} के साथ रिश्ता हटाएँ",
     "zoomIn": "ज़ूम इन",
-    "zoomOut": "ज़ूम आउट"
+    "zoomOut": "ज़ूम आउट",
+    "resetView": "व्यू रीसेट करें",
+    "editRelationship": "रिश्ता एडिट करें",
+    "directional": "दिशा-युक्त",
+    "inverseName": "उलटा लेबल",
+    "notePlaceholder": "वैकल्पिक नोट…",
+    "depthN_one": "{{count}} कनेक्शन दूर",
+    "depthN_other": "{{count}} कनेक्शन दूर"
   },
   "relType": {
     "love": "प्रेम",
@@ -1146,7 +1261,17 @@
     "reactionCount": "{{emoji}} रिएक्शन, {{count}}",
     "replyingToName": "{{name}} को जवाब",
     "cancelReply": "जवाब रद्द करें",
-    "cancelEdit": "एडिट रद्द करें"
+    "cancelEdit": "एडिट रद्द करें",
+    "archiveChannelMsg": "संदेश एक्सपोर्ट करके यह चैनल आर्काइव करें?",
+    "archiveClose": "आर्काइव करके बंद करें",
+    "archiveFresh": "आर्काइव करके नए सिरे से जारी रखें",
+    "archived": "आर्काइव हुआ",
+    "archivedMsg": "चैनल आर्काइव हो गया। एक्सपोर्ट {{filename}} के रूप में सहेजा गया।",
+    "archivedFreshMsg": "संदेश {{filename}} के रूप में आर्काइव हुए। चैनल खाली कर दिया गया।",
+    "fileTooLarge": "{{mb}} MB तक की फ़ाइलें जोड़ी जा सकती हैं।",
+    "imageFailed": "छवि विफल",
+    "ping": "पिंग",
+    "imagePreview": "[छवि]"
   },
   "customFields": {
     "title": "कस्टम फ़ील्ड",
@@ -1359,5 +1484,25 @@
     "errGuide": "SparkleScript गाइड नहीं खुल सकी।",
     "loadOrder": "मॉड ऊपर से नीचे के क्रम में लोड होते हैं। नया क्रम लागू करने के लिए सेव करें और फिर से लोड करें का इस्तेमाल करें।",
     "saveReload": "सेव करें और फिर से लोड करें"
+  },
+  "a11y": {
+    "lockApp": "ऐप लॉक करें"
+  },
+  "dateOrder": {
+    "auto": "स्वचालित",
+    "dmy": "दिन महीना वर्ष",
+    "mdy": "महीना दिन वर्ष",
+    "ymd": "वर्ष महीना दिन"
+  },
+  "lock": {
+    "locked": "लॉक है",
+    "password": "पासवर्ड",
+    "passwordPlaceholder": "पासवर्ड डालें",
+    "subtitle": "जारी रखने के लिए अपना पासवर्ड डालें।",
+    "unlock": "अनलॉक करें",
+    "wrongPassword": "ग़लत पासवर्ड।"
+  },
+  "mention": {
+    "pickMember": "किसी सदस्य को मेंशन करें"
   }
 }

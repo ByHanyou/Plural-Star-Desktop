@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { PlannerData, getLocale, firstDayOfWeek } from '../../utils';
+import { PlannerData, formatDate, getLocale, firstDayOfWeek } from '../../utils';
 import { ColorCarousel } from '../../components/ColorCarousel';
 import { appointmentsOn, dayKey, monthGrid, weekdayInitials } from '../../planner/planner';
 import { tint } from '../../theme';
@@ -17,7 +17,7 @@ export function MonthCalendar({ planner, viewMonth, onViewMonth, selected, onSel
   const grid = useMemo(() => monthGrid(viewMonth, weekStart), [viewMonth, weekStart]);
   const todayKey = dayKey(new Date());
   const selectedKey = dayKey(selected);
-  const monthLabel = viewMonth.toLocaleDateString(locale, { month: 'long', year: 'numeric' });
+  const monthLabel = formatDate(viewMonth, { month: 'long', year: 'numeric' });
   const shift = (delta: number) => onViewMonth(new Date(viewMonth.getFullYear(), viewMonth.getMonth() + delta, 1));
 
   return (
@@ -39,7 +39,7 @@ export function MonthCalendar({ planner, viewMonth, onViewMonth, selected, onSel
           const dayList = appointmentsOn(planner, d);
           const count = dayList.length;
           const dots = Array.from(new Set(dayList.map(a => a.color || markColor))).slice(0, 3);
-          const dateText = d.toLocaleDateString(locale, { weekday: 'long', month: 'long', day: 'numeric' });
+          const dateText = formatDate(d, { weekday: 'long', month: 'long', day: 'numeric' });
           const label = count > 0 ? t('planner.dayCellLabel', { date: dateText, appts: t('planner.apptCount', { count }) }) : dateText;
           return (
             <button key={i} type="button" onClick={() => { onSelect(new Date(d)); if (!inMonth) onViewMonth(new Date(d.getFullYear(), d.getMonth(), 1)); }}

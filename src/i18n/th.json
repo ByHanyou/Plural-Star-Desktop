@@ -269,6 +269,9 @@
     "codeCopied": "คัดลอกแล้ว",
     "expiresIn": "หมดอายุใน {{time}}",
     "notFound": "ไม่พบรหัสนี้ — อาจหมดอายุแล้ว",
+    "syncCodeOnFriends": "นี่คือรหัสซิงค์ ใช้สำหรับเชื่อมโยงอุปกรณ์ของคุณเองใน \"ซิงค์อุปกรณ์ของคุณ\" หากต้องการเพิ่มเพื่อน ให้ใช้รหัสเพื่อนของเพื่อนคนนั้น",
+    "friendCodeOnSync": "นี่คือรหัสเพื่อน ให้ใส่ใน \"เพิ่มเพื่อน\" หากต้องการเชื่อมโยงอุปกรณ์ของคุณเอง ให้ใช้รหัสซิงค์จากอุปกรณ์นั้น",
+    "codeFromOldApp": "รหัสนี้สร้างจาก Plural Star เวอร์ชันเก่า ขอให้เพื่อนอัปเดตแอปแล้วส่งรหัสใหม่มาให้คุณ",
     "waitingThem": "กำลังรอให้อีกฝ่ายใส่รหัสของคุณ",
     "waitingYou": "อีกฝ่ายใส่รหัสของคุณแล้ว — ใส่รหัสของพวกเขาเพื่อเชื่อมต่อ",
     "needsRefriend": "อีกฝ่ายไม่ได้เชื่อมต่อกับคุณแล้ว ลบเพื่อนคนนี้และแลกรหัสกันใหม่",
@@ -374,7 +377,8 @@
     "notInExport": "ไม่อยู่ในการส่งออก",
     "ok": "ตกลง",
     "errorCode": "รหัสข้อผิดพลาด: {{code}}",
-    "search": "ค้นหา…"
+    "search": "ค้นหา…",
+    "exportItem": "ส่งออก {{name}}"
   },
   "errorBoundary": {
     "title": "เกิดข้อผิดพลาด",
@@ -549,7 +553,28 @@
     "deleteConfirm1": "แน่ใจหรือไม่ว่าต้องการลบรายการนี้?",
     "deleteConfirm2": "ไม่สามารถย้อนกลับได้ ลบจริงหรือ?",
     "deleteConfirm3": "ยืนยันครั้งสุดท้าย: ลบรายการนี้อย่างถาวร?",
-    "allMembers": "สมาชิกทั้งหมด"
+    "allMembers": "สมาชิกทั้งหมด",
+    "memberHistory": "ประวัติสมาชิก",
+    "noMembers": "ยังไม่ได้เพิ่มสมาชิก",
+    "noActivity": "ยังไม่มีกิจกรรมที่บันทึกไว้สำหรับ {{name}}",
+    "selectMember": "เลือกสมาชิก",
+    "totalTime": "เวลารวม",
+    "sessions": "เซสชัน",
+    "topMood": "อารมณ์ที่พบบ่อย",
+    "topLocation": "สถานที่ที่พบบ่อย",
+    "moodLocationChanged": "เปลี่ยนอารมณ์และสถานที่",
+    "moodChanged": "เปลี่ยนอารมณ์",
+    "locationChanged": "เปลี่ยนสถานที่",
+    "noteUpdated": "อัปเดตโน้ต",
+    "journalEntry": "บันทึกประจำวัน",
+    "frontSwitch": "สลับฟรอนต์",
+    "statusChange": "เปลี่ยนสถานะ",
+    "editEntry": "แก้ไข",
+    "moodLocationChanged_tier": "เปลี่ยนอารมณ์และสถานที่ ({{tier}})",
+    "moodChanged_tier": "เปลี่ยนอารมณ์ ({{tier}})",
+    "locationChanged_tier": "เปลี่ยนสถานที่ ({{tier}})",
+    "noteUpdated_tier": "อัปเดตโน้ต ({{tier}})",
+    "frontSwitch_tier": "สลับฟรอนต์ ({{tier}})"
   },
   "journal": {
     "locked": "บันทึกถูกล็อก",
@@ -584,7 +609,8 @@
     "templateBody": "เนื้อหาบันทึก (ตั้งล่วงหน้า)",
     "pinnedLabel": "ปักหมุดแล้ว",
     "lockedLabel": "ล็อกอยู่",
-    "pinNamed": "ปักหมุด {{title}}"
+    "pinNamed": "ปักหมุด {{title}}",
+    "exportEntry": "ส่งออกบันทึก"
   },
   "share": {
     "notValidSPExport": "ไฟล์นี้ดูไม่เหมือนการส่งออก Simply Plural ที่ถูกต้อง",
@@ -696,11 +722,26 @@
     "journalCount": "{{count}} บันทึก",
     "membersCountSimple": "{{count}} สมาชิก",
     "restoreDesc": "โหลดข้อมูลสำรองที่ส่งออกไว้ก่อนหน้า",
-    "spMergeDesc": "รวมข้อมูลสำรอง Simply Plural เข้ากับระบบปัจจุบันของคุณ"
+    "spMergeDesc": "รวมข้อมูลสำรอง Simply Plural เข้ากับระบบปัจจุบันของคุณ",
+    "journalExport": "ส่งออกบันทึก",
+    "exportJournalOnly": "ส่งออกเฉพาะบันทึกของคุณ",
+    "perEntryHint": "ส่งออกรายบันทึก: แตะไอคอน ↑ บนการ์ดบันทึกใดก็ได้",
+    "exportFailed": "การส่งออกล้มเหลว",
+    "importJournalEntry": "นำเข้าบันทึก",
+    "importJournalDesc": "นำเข้าไฟล์ .txt, .md หรือ .json เป็นบันทึกใหม่",
+    "pickFile": "↑ เลือกไฟล์ที่จะนำเข้า",
+    "backupLooksLike": "ไฟล์นี้ดูเหมือนไฟล์สำรอง ใช้กู้คืนข้อมูลสำรองแทน",
+    "unsupportedFormat": "รูปแบบไม่รองรับ \".{{ext}}\" รองรับ: .txt, .md, .json",
+    "importedAsEntry": "นำเข้า \"{{title}}\" เป็นบันทึกใหม่แล้ว",
+    "exportAs": "ส่งออกเป็น {{format}}",
+    "exportTitleLine": "ชื่อเรื่อง: {{title}}",
+    "exportDateLine": "วันที่: {{date}}",
+    "exportAuthorsLine": "ผู้เขียน: {{authors}}"
   },
   "hub": {
     "creditsBlurb": "ผู้ร่วมพัฒนาจากชุมชน",
-    "supportPSBlurb": "Buy Me a Coffee",
+    "supportOriginalDev": "สนับสนุนผู้พัฒนา PS คนแรก",
+    "supportNewDev": "สนับสนุนผู้พัฒนา PS คนใหม่",
     "overlapMore": "+{{count}} เพิ่มเติม",
     "addHistoryDesc": "เพิ่มรายการประวัติฟรอนต์ย้อนหลังด้วยตนเอง",
     "startTime": "เวลาเริ่ม",
@@ -736,11 +777,13 @@
     "dashboard": "← แดชบอร์ด",
     "credits": "เครดิต",
     "creditIos": "พอร์ต iOS ของ Plural Star",
-    "supportPS": "สนับสนุน PS"
+    "supportPS": "สนับสนุน PS",
+    "editEntry": "แก้ไขรายการ"
   },
   "editor": {
     "urlPlaceholder": "URL ที่นี่",
-    "textPlaceholder": "ข้อความ"
+    "textPlaceholder": "ข้อความ",
+    "linkUrl": "url"
   },
   "markdown": {
     "toolImageLeft": "รูปภาพทางซ้าย ข้อความทางขวา",
@@ -758,7 +801,13 @@
     "toolBoldShort": "B",
     "toolItalicShort": "I",
     "toolStrikeShort": "S",
-    "toolH1Short": "H"
+    "toolH1Short": "H",
+    "toolH2": "หัวข้อ 2",
+    "toolH3": "หัวข้อ 3",
+    "toolLink": "ลิงก์",
+    "toolImage": "รูปภาพ",
+    "toolNumbered": "รายการตัวเลข",
+    "toolDivider": "เส้นคั่น"
   },
   "modal": {
     "read": "ดู",
@@ -856,7 +905,14 @@
     "cropResizeTopRight": "ปรับขนาดจากมุมขวาบน (ปุ่มลูกศร)",
     "cropResizeBottomLeft": "ปรับขนาดจากมุมซ้ายล่าง (ปุ่มลูกศร)",
     "cropResizeBottomRight": "ปรับขนาดจากมุมขวาล่าง (ปุ่มลูกศร)",
-    "fontDefault": "ค่าเริ่มต้น"
+    "fontDefault": "ค่าเริ่มต้น",
+    "linkPfp": "ลิงก์รูปภาพ",
+    "appLockPassword": "รหัสผ่านล็อกแอป",
+    "appLockPasswordDesc": "แตะไอคอนแม่กุญแจด้านบนของแอปเพื่อล็อก ระบบจะถามรหัสผ่านนี้เพื่อปลดล็อก",
+    "appLockPasswordPlaceholder": "รหัสผ่านสำหรับปลดล็อกแอป",
+    "dateOrder": "ลำดับวันที่",
+    "addAppLockPassword": "เพิ่มรหัสผ่านล็อกแอป",
+    "removeAppLockPassword": "นำรหัสผ่านล็อกแอปออก"
   },
   "notification": {
     "mood": "อารมณ์: {{mood}}",
@@ -868,7 +924,22 @@
     "coConscious": "โค-คอนเชียส: {{names}}",
     "cfShort": "CF: {{names}}",
     "ccShort": "CC: {{names}}",
-    "tierLine": "{{tier}}: {{names}}"
+    "tierLine": "{{tier}}: {{names}}",
+    "frontCheck": "เช็คฟรอนต์",
+    "frontCheckDesc": "เตือนให้ฉันเช็คว่าใครกำลังฟรอนต์",
+    "statusCheck": "เช็คสถานะ",
+    "statusCheckDesc": "เตือนให้ฉันอัปเดตสถานะ",
+    "whatsYourStatus": "ตอนนี้สถานะของคุณเป็นอย่างไร?",
+    "frontCheckOff": "ปิด",
+    "everyNHours_other": "ทุก {{count}} ชั่วโมง",
+    "whosFronting": "ตอนนี้ใครกำลังฟรอนต์?",
+    "noteboard": "การแจ้งเตือนกล่องจดหมาย",
+    "noteboardDesc": "แจ้งฉันเมื่อสมาชิกที่กำลังฟรอนต์มีจดหมายที่ยังไม่อ่านในกล่องจดหมายของพวกเขา",
+    "noteboardUnreadTitle_other": "◇ {{count}} โน้ตที่ยังไม่อ่าน",
+    "noteboardUnreadLine_other": "{{name}}: {{count}} โน้ตใหม่",
+    "chatPingTitle": "◆ {{speaker}} ปิงคุณใน #{{channel}}",
+    "chatPingBody": "{{preview}}",
+    "chatPingBodyEmpty": "แตะเพื่อดูข้อความ"
   },
   "language": {
     "en": "English",
@@ -1012,7 +1083,17 @@
     "reactionCount": "รีแอคชัน {{emoji}}, {{count}}",
     "replyingToName": "กำลังตอบกลับ {{name}}",
     "cancelReply": "ยกเลิกการตอบกลับ",
-    "cancelEdit": "ยกเลิกการแก้ไข"
+    "cancelEdit": "ยกเลิกการแก้ไข",
+    "archiveChannelMsg": "ส่งออกข้อความและเก็บถาวรช่องนี้?",
+    "archiveClose": "เก็บถาวรและปิด",
+    "archiveFresh": "เก็บถาวรและเริ่มใหม่",
+    "archived": "เก็บถาวรแล้ว",
+    "archivedMsg": "เก็บถาวรช่องแล้ว บันทึกการส่งออกเป็น {{filename}}",
+    "archivedFreshMsg": "เก็บถาวรข้อความเป็น {{filename}} แล้ว ล้างช่องแล้ว",
+    "fileTooLarge": "แนบไฟล์ได้ไม่เกิน {{mb}} MB",
+    "imageFailed": "รูปภาพล้มเหลว",
+    "ping": "ปิง",
+    "imagePreview": "[รูปภาพ]"
   },
   "systemManager": {
     "subsystemsCount": "ระบบย่อย {{count}} ระบบ",
@@ -1087,7 +1168,41 @@
     "bucket": "ถังสี",
     "strokeCount_other": "{{count}} เส้น",
     "brushSizeN": "ขนาดพู่กัน {{size}}",
-    "panHint": "ใช้ปุ่มลูกศรเพื่อเลื่อนดูรอบกระดาน"
+    "panHint": "ใช้ปุ่มลูกศรเพื่อเลื่อนดูรอบกระดาน",
+    "voPlaceShape": "วาง{{shape}}ที่นี่",
+    "voPlacedShape": "วาง{{shape}}แล้ว",
+    "voPolyPoint": "เพิ่มจุดมุมที่นี่",
+    "voPolyFinish": "จบรูปหลายเหลี่ยม",
+    "voPolyPointAdded": "เพิ่มจุดมุมแล้ว",
+    "voFill": "เติมสีที่เคอร์เซอร์",
+    "voFillNone": "ไม่มีพื้นที่ปิดให้เติมสีตรงนี้",
+    "voFilled": "เติมสีแล้ว",
+    "voStepValue": "ขั้น {{px}} พิกเซล",
+    "voDrawUp": "วาดขึ้น",
+    "voDrawDown": "วาดลง",
+    "voDrawLeft": "วาดซ้าย",
+    "voDrawRight": "วาดขวา",
+    "voMoveUp": "เลื่อนขึ้น",
+    "voMoveDown": "เลื่อนลง",
+    "voMoveLeft": "เลื่อนซ้าย",
+    "voMoveRight": "เลื่อนขวา",
+    "voWhere": "ฉันอยู่ที่ไหน?",
+    "voRecenter": "จัดปากกาให้อยู่ตรงกลาง",
+    "voCommands": "รายการคำสั่ง",
+    "voUp": "ขึ้น",
+    "voDown": "ลง",
+    "voLeft": "ซ้าย",
+    "voRight": "ขวา",
+    "voDrew": "วาด{{dir}} {{dist}}",
+    "voMoved": "เลื่อน{{dir}} {{dist}}",
+    "voAt": "ที่ {{h}}, {{v}}",
+    "voPosRight": "{{n}} ขวา",
+    "voPosLeft": "{{n}} ซ้าย",
+    "voPosDown": "{{n}} ลง",
+    "voPosUp": "{{n}} ขึ้น",
+    "voEdges": "{{left}} ถึงขอบซ้าย, {{right}} ถึงขวา, {{top}} ถึงบน, {{bottom}} ถึงล่าง",
+    "voRecentered": "ปากกากลับมาอยู่ตรงกลางแล้ว",
+    "voTwoParts": "{{a}} {{b}}"
   },
   "systemMap": {
     "showColors": "สี",
@@ -1124,7 +1239,13 @@
     "viewProfile": "ดูโปรไฟล์",
     "noneForMember": "สมาชิกคนนี้ยังไม่มีความสัมพันธ์",
     "zoomIn": "ซูมเข้า",
-    "zoomOut": "ซูมออก"
+    "zoomOut": "ซูมออก",
+    "resetView": "รีเซ็ตมุมมอง",
+    "editRelationship": "แก้ไขความสัมพันธ์",
+    "directional": "มีทิศทาง",
+    "inverseName": "ป้ายชื่อย้อนกลับ",
+    "notePlaceholder": "โน้ตเพิ่มเติม (ไม่บังคับ)…",
+    "depthN_other": "ระยะการเชื่อมต่อ {{count}}"
   },
   "relType": {
     "love": "ความรัก",
@@ -1337,5 +1458,25 @@
     "errGuide": "ไม่สามารถเปิดคู่มือ SparkleScript",
     "loadOrder": "ม็อดจะโหลดจากบนลงล่าง ใช้ปุ่ม “บันทึกและโหลดใหม่” เพื่อใช้ลำดับใหม่",
     "saveReload": "บันทึกและโหลดใหม่"
+  },
+  "a11y": {
+    "lockApp": "ล็อกแอป"
+  },
+  "dateOrder": {
+    "auto": "อัตโนมัติ",
+    "dmy": "วัน เดือน ปี",
+    "mdy": "เดือน วัน ปี",
+    "ymd": "ปี เดือน วัน"
+  },
+  "lock": {
+    "locked": "ล็อกอยู่",
+    "password": "รหัสผ่าน",
+    "passwordPlaceholder": "ใส่รหัสผ่าน",
+    "subtitle": "ใส่รหัสผ่านของคุณเพื่อดำเนินการต่อ",
+    "unlock": "ปลดล็อก",
+    "wrongPassword": "รหัสผ่านไม่ถูกต้อง"
+  },
+  "mention": {
+    "pickMember": "กล่าวถึงสมาชิก"
   }
 }

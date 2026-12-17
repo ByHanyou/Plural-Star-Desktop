@@ -270,6 +270,9 @@
     "codeCopied": "Kopyalandı",
     "expiresIn": "{{time}} içinde sona erer",
     "notFound": "Kod bulunamadı — süresi dolmuş olabilir.",
+    "syncCodeOnFriends": "Bu bir senkronizasyon kodu. \"Cihazlarını eşitle\" bölümünde kendi cihazlarını bağlamak içindir. Arkadaş eklemek için onun arkadaş kodunu kullan.",
+    "friendCodeOnSync": "Bu bir arkadaş kodu. \"Arkadaş ekle\" bölümüne girilir. Kendi cihazını bağlamak için o cihazdan bir senkronizasyon kodu kullan.",
+    "codeFromOldApp": "Bu kod Plural Star'ın eski bir sürümünden geliyor. Arkadaşından uygulamayı güncelleyip sana yeni bir kod göndermesini iste.",
     "waitingThem": "Kodunu girmeleri bekleniyor",
     "waitingYou": "Kodunu girdiler — bağlanmak için onların kodunu gir",
     "needsRefriend": "Artık seninle bağlı değiller. Bu arkadaşı kaldırın ve kodları yeniden paylaşın.",
@@ -375,7 +378,8 @@
     "notInExport": "Dışa aktarımda yok",
     "ok": "Tamam",
     "errorCode": "Hata kodu: {{code}}",
-    "search": "Ara…"
+    "search": "Ara…",
+    "exportItem": "Dışa aktar: {{name}}"
   },
   "errorBoundary": {
     "title": "Bir şeyler ters gitti",
@@ -554,7 +558,28 @@
     "deleteConfirm1": "Bu girdiyi silmek istediğinizden emin misiniz?",
     "deleteConfirm2": "Bu işlem geri alınamaz. Gerçekten silinsin mi?",
     "deleteConfirm3": "Son onay: bu girdi kalıcı olarak silinsin mi?",
-    "allMembers": "Tüm üyeler"
+    "allMembers": "Tüm üyeler",
+    "memberHistory": "Üye Geçmişi",
+    "noMembers": "Henüz üye eklenmedi.",
+    "noActivity": "{{name}} için henüz kayıtlı etkinlik yok.",
+    "selectMember": "Bir üye seçin",
+    "totalTime": "Toplam Süre",
+    "sessions": "Oturumlar",
+    "topMood": "En Sık Ruh Hali",
+    "topLocation": "En Sık Konum",
+    "moodLocationChanged": "Ruh Hali ve Konum Değişti",
+    "moodChanged": "Ruh Hali Değişti",
+    "locationChanged": "Konum Değişti",
+    "noteUpdated": "Not Güncellendi",
+    "journalEntry": "Günlük Girdisi",
+    "frontSwitch": "Front Değişimi",
+    "statusChange": "Durum Değişikliği",
+    "editEntry": "Düzenle",
+    "moodLocationChanged_tier": "Ruh Hali ve Konum Değişti ({{tier}})",
+    "moodChanged_tier": "Ruh Hali Değişti ({{tier}})",
+    "locationChanged_tier": "Konum Değişti ({{tier}})",
+    "noteUpdated_tier": "Not Güncellendi ({{tier}})",
+    "frontSwitch_tier": "Front Değişimi ({{tier}})"
   },
   "journal": {
     "locked": "Günlük Kilitli",
@@ -589,7 +614,8 @@
     "templateBody": "Girdi Gövdesi (ön ayar)",
     "pinnedLabel": "Sabitlenmiş",
     "lockedLabel": "Kilitli",
-    "pinNamed": "Sabitle: {{title}}"
+    "pinNamed": "Sabitle: {{title}}",
+    "exportEntry": "Girdiyi Dışa Aktar"
   },
   "share": {
     "notValidSPExport": "Bu dosya geçerli bir Simply Plural dışa aktarımına benzemiyor.",
@@ -707,11 +733,26 @@
     "membersCountSimple_one": "{{count}} üye",
     "membersCountSimple": "{{count}} üye",
     "restoreDesc": "Daha önce dışa aktarılmış bir yedeği yükleyin.",
-    "spMergeDesc": "Simply Plural yedek verilerini mevcut sisteminize birleştirin."
+    "spMergeDesc": "Simply Plural yedek verilerini mevcut sisteminize birleştirin.",
+    "journalExport": "Günlük Dışa Aktarımı",
+    "exportJournalOnly": "Yalnızca günlük girdilerinizi dışa aktarın.",
+    "perEntryHint": "Girdi başına dışa aktarma: herhangi bir günlük kartında ↑ simgesine dokunun.",
+    "exportFailed": "Dışa Aktarma Başarısız",
+    "importJournalEntry": "Günlük Girdisi İçe Aktar",
+    "importJournalDesc": "Bir .txt, .md veya .json dosyasını yeni günlük girdisi olarak içe aktarın.",
+    "pickFile": "↑ İçe Aktarılacak Dosyayı Seç",
+    "backupLooksLike": "Bu bir yedek dosyasına benziyor. Bunun yerine Yedeği Geri Yükle'yi kullanın.",
+    "unsupportedFormat": "Desteklenmeyen biçim \".{{ext}}\". Desteklenenler: .txt, .md, .json",
+    "importedAsEntry": "\"{{title}}\" yeni bir günlük girdisi olarak içe aktarıldı.",
+    "exportAs": "{{format}} olarak dışa aktar",
+    "exportTitleLine": "Başlık: {{title}}",
+    "exportDateLine": "Tarih: {{date}}",
+    "exportAuthorsLine": "Yazarlar: {{authors}}"
   },
   "hub": {
     "creditsBlurb": "Topluluk katkıcıları",
-    "supportPSBlurb": "Buy Me a Coffee",
+    "supportOriginalDev": "PS'nin İlk Geliştiricisini Destekle",
+    "supportNewDev": "PS'nin Yeni Geliştiricisini Destekle",
     "overlapMore": "+{{count}} daha",
     "addHistoryDesc": "Geriye dönük bir front geçmişi girdisini elle ekleyin.",
     "startTime": "Başlangıç Zamanı",
@@ -747,11 +788,13 @@
     "dashboard": "← Pano",
     "credits": "Emeği Geçenler",
     "creditIos": "Plural Star iOS Portu",
-    "supportPS": "PS'yi Destekle"
+    "supportPS": "PS'yi Destekle",
+    "editEntry": "Girdiyi Düzenle"
   },
   "editor": {
     "urlPlaceholder": "URL buraya",
-    "textPlaceholder": "metin"
+    "textPlaceholder": "metin",
+    "linkUrl": "url"
   },
   "markdown": {
     "toolImageLeft": "Görsel solda, metin sağda",
@@ -769,7 +812,13 @@
     "toolBoldShort": "B",
     "toolItalicShort": "I",
     "toolStrikeShort": "S",
-    "toolH1Short": "H"
+    "toolH1Short": "H",
+    "toolH2": "Başlık 2",
+    "toolH3": "Başlık 3",
+    "toolLink": "Bağlantı",
+    "toolImage": "Görsel",
+    "toolNumbered": "Numaralı liste",
+    "toolDivider": "Ayırıcı"
   },
   "modal": {
     "read": "Görüntüle",
@@ -867,7 +916,14 @@
     "cropResizeTopRight": "Sağ üst köşeden yeniden boyutlandır (ok tuşları)",
     "cropResizeBottomLeft": "Sol alt köşeden yeniden boyutlandır (ok tuşları)",
     "cropResizeBottomRight": "Sağ alt köşeden yeniden boyutlandır (ok tuşları)",
-    "fontDefault": "Varsayılan"
+    "fontDefault": "Varsayılan",
+    "linkPfp": "Görsel bağla",
+    "appLockPassword": "Uygulama Kilidi Parolası",
+    "appLockPasswordDesc": "Kilitlemek için uygulamanın üstündeki kilit simgesine dokunun. Açmak için bu parola sorulacak.",
+    "appLockPasswordPlaceholder": "Uygulamayı açacak parola",
+    "dateOrder": "Tarih sırası",
+    "addAppLockPassword": "Uygulama kilidi parolası ekle",
+    "removeAppLockPassword": "Uygulama kilidi parolasını kaldır"
   },
   "notification": {
     "mood": "Ruh hali: {{mood}}",
@@ -879,7 +935,25 @@
     "coConscious": "Eş-Bilinç: {{names}}",
     "cfShort": "EF: {{names}}",
     "ccShort": "EB: {{names}}",
-    "tierLine": "{{tier}}: {{names}}"
+    "tierLine": "{{tier}}: {{names}}",
+    "frontCheck": "Front Kontrolü",
+    "frontCheckDesc": "Kimin frontta olduğunu kontrol etmemi hatırlat.",
+    "statusCheck": "Durum Kontrolü",
+    "statusCheckDesc": "Durumumu güncellememi hatırlat.",
+    "whatsYourStatus": "Şu anda durumunuz ne?",
+    "frontCheckOff": "Kapalı",
+    "everyNHours_other": "Her {{count}} saatte",
+    "everyNHours_one": "Her saat",
+    "whosFronting": "Şu anda kim frontta?",
+    "noteboard": "Posta Kutusu Bildirimleri",
+    "noteboardDesc": "Fronttaki bir üyenin Posta Kutusunda okunmamış posta olduğunda beni bilgilendir.",
+    "noteboardUnreadTitle_one": "◇ {{count}} okunmamış not",
+    "noteboardUnreadTitle_other": "◇ {{count}} okunmamış not",
+    "noteboardUnreadLine_one": "{{name}}: {{count}} yeni not",
+    "noteboardUnreadLine_other": "{{name}}: {{count}} yeni not",
+    "chatPingTitle": "◆ {{speaker}} sizi #{{channel}} kanalında pingledi",
+    "chatPingBody": "{{preview}}",
+    "chatPingBodyEmpty": "Mesajı görmek için dokunun."
   },
   "language": {
     "en": "English",
@@ -1028,7 +1102,17 @@
     "reactionCount": "{{emoji}} tepkisi, {{count}}",
     "replyingToName": "Yanıtlanan: {{name}}",
     "cancelReply": "Yanıtı iptal et",
-    "cancelEdit": "Düzenlemeyi iptal et"
+    "cancelEdit": "Düzenlemeyi iptal et",
+    "archiveChannelMsg": "Mesajlar dışa aktarılıp bu kanal arşivlensin mi?",
+    "archiveClose": "Arşivle ve Kapat",
+    "archiveFresh": "Arşivle ve Temiz Başla",
+    "archived": "Arşivlendi",
+    "archivedMsg": "Kanal arşivlendi. Dışa aktarım {{filename}} olarak kaydedildi.",
+    "archivedFreshMsg": "Mesajlar {{filename}} olarak arşivlendi. Kanal temizlendi.",
+    "fileTooLarge": "En fazla {{mb}} MB boyutunda dosya eklenebilir.",
+    "imageFailed": "Görsel Yüklenemedi",
+    "ping": "Ping",
+    "imagePreview": "[görsel]"
   },
   "systemManager": {
     "subsystemsCount_one": "{{count}} alt sistem",
@@ -1105,7 +1189,41 @@
     "strokeCount_one": "{{count}} çizgi",
     "strokeCount_other": "{{count}} çizgi",
     "brushSizeN": "Fırça boyutu {{size}}",
-    "panHint": "Tahtada gezinmek için ok tuşlarını kullan."
+    "panHint": "Tahtada gezinmek için ok tuşlarını kullan.",
+    "voPlaceShape": "{{shape}} buraya yerleştir",
+    "voPlacedShape": "{{shape}} yerleştirildi",
+    "voPolyPoint": "Buraya köşe ekle",
+    "voPolyFinish": "Çokgeni bitir",
+    "voPolyPointAdded": "Köşe eklendi",
+    "voFill": "İmleçte doldur",
+    "voFillNone": "Burada doldurulacak kapalı bir alan yok.",
+    "voFilled": "Dolduruldu.",
+    "voStepValue": "Adım {{px}} piksel",
+    "voDrawUp": "Yukarı çiz",
+    "voDrawDown": "Aşağı çiz",
+    "voDrawLeft": "Sola çiz",
+    "voDrawRight": "Sağa çiz",
+    "voMoveUp": "Yukarı taşı",
+    "voMoveDown": "Aşağı taşı",
+    "voMoveLeft": "Sola taşı",
+    "voMoveRight": "Sağa taşı",
+    "voWhere": "Neredeyim?",
+    "voRecenter": "Kalemi ortala",
+    "voCommands": "Komut listesi",
+    "voUp": "yukarı",
+    "voDown": "aşağı",
+    "voLeft": "sola",
+    "voRight": "sağa",
+    "voDrew": "{{dir}} {{dist}} çizildi",
+    "voMoved": "{{dir}} {{dist}} taşındı",
+    "voAt": "Konum {{h}}, {{v}}",
+    "voPosRight": "{{n}} sağ",
+    "voPosLeft": "{{n}} sol",
+    "voPosDown": "{{n}} aşağı",
+    "voPosUp": "{{n}} yukarı",
+    "voEdges": "{{left}} sol kenara, {{right}} sağa, {{top}} üste, {{bottom}} alta",
+    "voRecentered": "Kalem yeniden ortalandı",
+    "voTwoParts": "{{a}}. {{b}}"
   },
   "systemMap": {
     "showColors": "Renkler",
@@ -1145,7 +1263,14 @@
     "viewProfile": "Profili Gör",
     "noneForMember": "Bu üye için henüz ilişki yok.",
     "zoomIn": "Yakınlaştır",
-    "zoomOut": "Uzaklaştır"
+    "zoomOut": "Uzaklaştır",
+    "resetView": "Görünümü sıfırla",
+    "editRelationship": "İlişkiyi Düzenle",
+    "directional": "Yönlü",
+    "inverseName": "Ters Etiket",
+    "notePlaceholder": "İsteğe bağlı not…",
+    "depthN_one": "Bağlantı uzaklığı {{count}}",
+    "depthN_other": "Bağlantı uzaklığı {{count}}"
   },
   "relType": {
     "love": "Aşk",
@@ -1359,5 +1484,25 @@
     "errGuide": "SparkleScript rehberi açılamadı.",
     "loadOrder": "Modlar yukarıdan aşağıya yüklenir. Yeni sıralamayı uygulamak için Kaydet ve yeniden yükle'yi kullanın.",
     "saveReload": "Kaydet ve yeniden yükle"
+  },
+  "a11y": {
+    "lockApp": "Uygulamayı kilitle"
+  },
+  "dateOrder": {
+    "auto": "Otomatik",
+    "dmy": "Gün Ay Yıl",
+    "mdy": "Ay Gün Yıl",
+    "ymd": "Yıl Ay Gün"
+  },
+  "lock": {
+    "locked": "Kilitli",
+    "password": "Parola",
+    "passwordPlaceholder": "Parolayı girin",
+    "subtitle": "Devam etmek için parolanızı girin.",
+    "unlock": "Kilidi Aç",
+    "wrongPassword": "Yanlış parola."
+  },
+  "mention": {
+    "pickMember": "Bir üyeden bahset"
   }
 }

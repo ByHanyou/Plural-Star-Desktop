@@ -4,7 +4,9 @@ import { Interp, slots } from '../components/ui';
 import { useAppStore } from '../store/appStore';
 import { useWindowTitle } from './lifecycle';
 
-export function TitleBar({ isSinglet, viewTitle, hideViewTitle = false, onOpenProfile }: { isSinglet: boolean; viewTitle: string; hideViewTitle?: boolean; onOpenProfile: () => void }) {
+export function TitleBar({ isSinglet, viewTitle, hideViewTitle = false, onOpenProfile, canLock = false, onLock }: {
+  isSinglet: boolean; viewTitle: string; hideViewTitle?: boolean; onOpenProfile?: () => void; canLock?: boolean; onLock?: () => void;
+}) {
   const { t } = useTranslation();
   const system = useAppStore(s => s.system);
   const activePaletteId = useAppStore(s => s.settings.activePaletteId);
@@ -15,7 +17,7 @@ export function TitleBar({ isSinglet, viewTitle, hideViewTitle = false, onOpenPr
   const titleColor = readableAccentColor(titlePalette.accent, titlePalette.bg, themeText);
   useWindowTitle(viewTitle ? t('hub.windowTitle', { view: viewTitle, system: systemName }) : systemName);
 
-  const titleName = isSinglet ? systemName : (
+  const titleName = isSinglet || !onOpenProfile ? systemName : (
     <button className="titlebar__name" onClick={onOpenProfile}
       aria-label={systemName} title={t('systemProfile.openHint')}>
       {systemName}
@@ -28,6 +30,12 @@ export function TitleBar({ isSinglet, viewTitle, hideViewTitle = false, onOpenPr
         {viewTitle && !hideViewTitle ? <Interp text={t('hub.titleBar', { view: viewTitle, ...slots('name'), applyPostProcessor: false })} nodes={{ name: titleName }} /> : titleName}
       </span>
       <div className="titlebar__controls">
+        {onLock && (
+          <button type="button" aria-label={t('a11y.lockApp')} title={t('a11y.lockApp')} disabled={!canLock} onClick={onLock}
+            style={{ background: 'none', border: 'none', padding: 0, height: 14, lineHeight: '14px', fontSize: 12, color: 'var(--dim)', cursor: canLock ? 'pointer' : 'default', opacity: canLock ? 1 : 0.35 }}>
+            <span aria-hidden>🔒</span>
+          </button>
+        )}
         <button className="titlebar__btn titlebar__btn--minimize" aria-label={t('common.minimize')} onClick={() => window.electronAPI.window.minimize()} />
         <button className="titlebar__btn titlebar__btn--maximize" aria-label={t('common.maximize')} onClick={() => window.electronAPI.window.maximize()} />
         <button className="titlebar__btn titlebar__btn--close" aria-label={t('common.close')} onClick={() => window.electronAPI.window.close()} />

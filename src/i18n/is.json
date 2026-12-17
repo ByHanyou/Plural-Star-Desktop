@@ -112,7 +112,8 @@
     "addNamed": "Bæta við {{name}}",
     "labelColon": "{{label}}:",
     "moveUpNamed": "Færa {{name}} upp",
-    "moveDownNamed": "Færa {{name}} niður"
+    "moveDownNamed": "Færa {{name}} niður",
+    "exportItem": "Flytja út {{name}}"
   },
   "errorBoundary": {
     "title": "Eitthvað fór úrskeiðis",
@@ -292,7 +293,28 @@
     "tlSpan": "{{start}} → {{end}} ({{dur}})",
     "tlRange": "{{start}} → {{end}}",
     "deleteEntryAt": "Eyða færslu frá {{time}}",
-    "deleteEntryStep": "Eyða færslu ({{step}}/{{total}})"
+    "deleteEntryStep": "Eyða færslu ({{step}}/{{total}})",
+    "memberHistory": "Meðlimasaga",
+    "noMembers": "Engum meðlimum bætt við enn.",
+    "noActivity": "Engin skráð virkni fyrir {{name}} enn.",
+    "selectMember": "Veldu meðlim",
+    "totalTime": "Heildartími",
+    "sessions": "Lotur",
+    "topMood": "Algengasta líðan",
+    "topLocation": "Algengasti staður",
+    "moodLocationChanged": "Líðan og staðsetningu breytt",
+    "moodChanged": "Líðan breytt",
+    "locationChanged": "Staðsetningu breytt",
+    "noteUpdated": "Athugasemd uppfærð",
+    "journalEntry": "Dagbókarfærsla",
+    "frontSwitch": "Frontskipti",
+    "statusChange": "Stöðubreyting",
+    "editEntry": "Breyta",
+    "moodLocationChanged_tier": "Líðan og staðsetningu breytt ({{tier}})",
+    "moodChanged_tier": "Líðan breytt ({{tier}})",
+    "locationChanged_tier": "Staðsetningu breytt ({{tier}})",
+    "noteUpdated_tier": "Athugasemd uppfærð ({{tier}})",
+    "frontSwitch_tier": "Frontskipti ({{tier}})"
   },
   "journal": {
     "locked": "Dagbók læst",
@@ -327,7 +349,8 @@
     "templateBody": "Meginmál færslu (forstillt)",
     "pinnedLabel": "Fest",
     "lockedLabel": "Læst",
-    "pinNamed": "Festa {{title}}"
+    "pinNamed": "Festa {{title}}",
+    "exportEntry": "Flytja út færslu"
   },
   "share": {
     "notValidSPExport": "Þessi skrá virðist ekki vera gildur Simply Plural-útflutningur.",
@@ -445,7 +468,21 @@
     "backupFileSuffix": "afrit",
     "errUnexpected": "Eitthvað fór úrskeiðis. Athugaðu skrána og reyndu aftur.",
     "importProgressCount": "{{done}}/{{total}}",
-    "pkImportToken": "PluralKit-innflutningur (tóki)"
+    "pkImportToken": "PluralKit-innflutningur (tóki)",
+    "journalExport": "Dagbókarútflutningur",
+    "exportJournalOnly": "Flyttu aðeins út dagbókarfærslurnar þínar.",
+    "perEntryHint": "Útflutningur á stakri færslu: ýttu á ↑-táknið á hvaða dagbókarspjaldi sem er.",
+    "exportFailed": "Útflutningur mistókst",
+    "importJournalEntry": "Flytja inn dagbókarfærslu",
+    "importJournalDesc": "Flyttu inn .txt-, .md- eða .json-skrá sem nýja dagbókarfærslu.",
+    "pickFile": "↑ Veldu skrá til innflutnings",
+    "backupLooksLike": "Þetta lítur út eins og afritsskrá. Notaðu Endurheimta afrit í staðinn.",
+    "unsupportedFormat": "Óstutt snið \".{{ext}}\". Stutt: .txt, .md, .json",
+    "importedAsEntry": "\"{{title}}\" flutt inn sem ný dagbókarfærsla.",
+    "exportAs": "Flytja út sem {{format}}",
+    "exportTitleLine": "Titill: {{title}}",
+    "exportDateLine": "Dagsetning: {{date}}",
+    "exportAuthorsLine": "Höfundar: {{authors}}"
   },
   "hub": {
     "addHistoryDesc": "Bættu handvirkt við frontsögufærslu aftur í tímann.",
@@ -471,7 +508,8 @@
     "systemChat": "Kerfisspjall",
     "dashboard": "← Stjórnborð",
     "supportPS": "Styðja Plural Star",
-    "supportPSBlurb": "Buy Me a Coffee",
+    "supportOriginalDev": "Styðja manneskjuna sem bjó til PS",
+    "supportNewDev": "Styðja manneskjuna sem þróar PS núna",
     "credits": "Þakkir",
     "creditIos": "Plural Star iOS-útgáfa",
     "creditsBlurb": "Framlög samfélagsins",
@@ -485,11 +523,13 @@
     "discordBlurb": "Samfélagsspjall og aðstoð",
     "modManager": "Viðbótastjóri",
     "modManagerBlurb": "SparkleScript-viðbætur",
-    "overlapEntry": "{{names}} ({{time}})"
+    "overlapEntry": "{{names}} ({{time}})",
+    "editEntry": "Breyta færslu"
   },
   "editor": {
     "urlPlaceholder": "URL hér",
-    "textPlaceholder": "texti"
+    "textPlaceholder": "texti",
+    "linkUrl": "url"
   },
   "markdown": {
     "toolImageLeft": "Mynd til vinstri, texti til hægri",
@@ -507,7 +547,13 @@
     "toolBoldShort": "B",
     "toolItalicShort": "I",
     "toolStrikeShort": "S",
-    "toolH1Short": "H"
+    "toolH1Short": "H",
+    "toolH2": "Fyrirsögn 2",
+    "toolH3": "Fyrirsögn 3",
+    "toolLink": "Tengill",
+    "toolImage": "Mynd",
+    "toolNumbered": "Númeraður listi",
+    "toolDivider": "Skil"
   },
   "modal": {
     "changePfp": "Breyta prófílmynd",
@@ -605,7 +651,14 @@
     "cropResizeTopRight": "Breyta stærð frá efra hægra horni (örvatakkar)",
     "cropResizeBottomLeft": "Breyta stærð frá neðra vinstra horni (örvatakkar)",
     "cropResizeBottomRight": "Breyta stærð frá neðra hægra horni (örvatakkar)",
-    "fontDefault": "Sjálfgefið"
+    "fontDefault": "Sjálfgefið",
+    "linkPfp": "Tengja mynd",
+    "appLockPassword": "Lykilorð forritslæsingar",
+    "appLockPasswordDesc": "Ýttu á lásartáknið efst í forritinu til að læsa. Þú verður beðin(n) um þetta lykilorð til að aflæsa.",
+    "appLockPasswordPlaceholder": "Lykilorð til að aflæsa forritinu",
+    "dateOrder": "Röð dagsetningar",
+    "addAppLockPassword": "Bæta við lykilorði forritslæsingar",
+    "removeAppLockPassword": "Fjarlægja lykilorð forritslæsingar"
   },
   "notification": {
     "mood": "Líðan: {{mood}}",
@@ -617,7 +670,25 @@
     "coConscious": "Sam-meðvitund: {{names}}",
     "cfShort": "SF: {{names}}",
     "ccShort": "SM: {{names}}",
-    "tierLine": "{{tier}}: {{names}}"
+    "tierLine": "{{tier}}: {{names}}",
+    "frontCheck": "Frontathugun",
+    "frontCheckDesc": "Minntu mig á að athuga hver er að fronta.",
+    "statusCheck": "Stöðuathugun",
+    "statusCheckDesc": "Minntu mig á að uppfæra stöðuna mína.",
+    "whatsYourStatus": "Hver er staðan þín núna?",
+    "frontCheckOff": "Slökkt",
+    "everyNHours_other": "Á {{count}} klst. fresti",
+    "everyNHours_one": "Á klukkutíma fresti",
+    "whosFronting": "Hver er að fronta núna?",
+    "noteboard": "Pósthólfstilkynningar",
+    "noteboardDesc": "Láttu mig vita þegar frontandi meðlimur á ólesinn póst í Pósthólfinu sínu.",
+    "noteboardUnreadTitle_one": "◇ {{count}} ólesin athugasemd",
+    "noteboardUnreadTitle_other": "◇ {{count}} ólesnar athugasemdir",
+    "noteboardUnreadLine_one": "{{name}}: {{count}} ný athugasemd",
+    "noteboardUnreadLine_other": "{{name}}: {{count}} nýjar athugasemdir",
+    "chatPingTitle": "◆ {{speaker}} pingaði þig í #{{channel}}",
+    "chatPingBody": "{{preview}}",
+    "chatPingBodyEmpty": "Ýttu til að sjá skilaboðin."
   },
   "language": {
     "en": "English",
@@ -910,6 +981,9 @@
     "codeCopied": "Afritað",
     "expiresIn": "Rennur út eftir {{time}}",
     "notFound": "Þessi kóði fannst ekki — hann gæti verið útrunninn.",
+    "syncCodeOnFriends": "Þetta er samstillingarkóði. Hann tengir þín eigin tæki undir \"Samstilltu tækin þín\". Notaðu vinakóða vinar þíns til að bæta við vini.",
+    "friendCodeOnSync": "Þetta er vinakóði. Hann á heima undir \"Bæta við vini\". Notaðu samstillingarkóða frá tækinu til að tengja þitt eigið tæki.",
+    "codeFromOldApp": "Þessi kóði kemur úr eldri útgáfu af Plural Star. Biddu vin þinn að uppfæra forritið og senda þér nýjan kóða.",
     "waitingThem": "Bíð eftir að viðkomandi slái inn kóðann þinn",
     "waitingYou": "Viðkomandi sló inn kóðann þinn — sláðu inn þeirra til að tengjast",
     "needsRefriend": "Tengingin er ekki lengur til staðar hjá þeim. Fjarlægðu þennan vin og skiptist aftur á kóðum.",
@@ -981,7 +1055,41 @@
     "strokeCount_one": "{{count}} stroka",
     "strokeCount_other": "{{count}} strokur",
     "brushSizeN": "Pensilstærð {{size}}",
-    "panHint": "Notaðu örvatakkana til að færa þig um töfluna."
+    "panHint": "Notaðu örvatakkana til að færa þig um töfluna.",
+    "voPlaceShape": "Setja {{shape}} hér",
+    "voPlacedShape": "{{shape}} sett",
+    "voPolyPoint": "Bæta horni við hér",
+    "voPolyFinish": "Ljúka marghyrningi",
+    "voPolyPointAdded": "Horni bætt við",
+    "voFill": "Fylla við bendil",
+    "voFillNone": "Ekkert lokað svæði til að fylla hér.",
+    "voFilled": "Fyllt.",
+    "voStepValue": "Skref {{px}} punktar",
+    "voDrawUp": "Teikna upp",
+    "voDrawDown": "Teikna niður",
+    "voDrawLeft": "Teikna til vinstri",
+    "voDrawRight": "Teikna til hægri",
+    "voMoveUp": "Færa upp",
+    "voMoveDown": "Færa niður",
+    "voMoveLeft": "Færa til vinstri",
+    "voMoveRight": "Færa til hægri",
+    "voWhere": "Hvar er ég?",
+    "voRecenter": "Miðja penna",
+    "voCommands": "Skipanalisti",
+    "voUp": "upp",
+    "voDown": "niður",
+    "voLeft": "vinstri",
+    "voRight": "hægri",
+    "voDrew": "Teiknaði {{dir}} {{dist}}",
+    "voMoved": "Færði {{dir}} {{dist}}",
+    "voAt": "á {{h}}, {{v}}",
+    "voPosRight": "{{n}} hægri",
+    "voPosLeft": "{{n}} vinstri",
+    "voPosDown": "{{n}} niður",
+    "voPosUp": "{{n}} upp",
+    "voEdges": "{{left}} að vinstri brún, {{right}} að hægri, {{top}} að efri, {{bottom}} að neðri",
+    "voRecentered": "Penni miðjaður á töflunni",
+    "voTwoParts": "{{a}}. {{b}}"
   },
   "systemMap": {
     "showColors": "Litir",
@@ -1021,7 +1129,14 @@
     "nodeHops_other": "{{name}}, {{count}} skref í burtu",
     "deleteRelationshipWith": "Eyða tengslum við {{name}}",
     "zoomIn": "Þysja inn",
-    "zoomOut": "Þysja út"
+    "zoomOut": "Þysja út",
+    "resetView": "Endurstilla sýn",
+    "editRelationship": "Breyta tengslum",
+    "directional": "Stefnubundin",
+    "inverseName": "Öfugt heiti",
+    "notePlaceholder": "Valfrjáls athugasemd…",
+    "depthN_one": "{{count}} tengsl út",
+    "depthN_other": "{{count}} tengsl út"
   },
   "relType": {
     "love": "Ást",
@@ -1149,7 +1264,17 @@
     "reactionCount": "{{emoji}}-viðbragð, {{count}}",
     "replyingToName": "Svara {{name}}",
     "cancelReply": "Hætta við svar",
-    "cancelEdit": "Hætta við breytingu"
+    "cancelEdit": "Hætta við breytingu",
+    "archiveChannelMsg": "Flytja út skilaboð og setja þessa rás í safn?",
+    "archiveClose": "Í safn og loka",
+    "archiveFresh": "Í safn og byrja upp á nýtt",
+    "archived": "Í safni",
+    "archivedMsg": "Rás sett í safn. Útflutningur vistaður sem {{filename}}.",
+    "archivedFreshMsg": "Skilaboð sett í safn sem {{filename}}. Rásin tæmd.",
+    "fileTooLarge": "Hægt er að hengja við skrár allt að {{mb}} MB.",
+    "imageFailed": "Mynd mistókst",
+    "ping": "Ping",
+    "imagePreview": "[mynd]"
   },
   "customFields": {
     "title": "Sérsniðnir reitir",
@@ -1364,5 +1489,25 @@
     "errGuide": "Ekki tókst að opna leiðarvísi SparkleScript.",
     "loadOrder": "Viðbætur hlaðast inn ofan frá og niður. Notaðu Vista og endurhlaða til að virkja nýja röð.",
     "saveReload": "Vista og endurhlaða"
+  },
+  "a11y": {
+    "lockApp": "Læsa forriti"
+  },
+  "dateOrder": {
+    "auto": "Sjálfvirkt",
+    "dmy": "Dagur Mánuður Ár",
+    "mdy": "Mánuður Dagur Ár",
+    "ymd": "Ár Mánuður Dagur"
+  },
+  "lock": {
+    "locked": "Læst",
+    "password": "Lykilorð",
+    "passwordPlaceholder": "Sláðu inn lykilorð",
+    "subtitle": "Sláðu inn lykilorðið þitt til að halda áfram.",
+    "unlock": "Aflæsa",
+    "wrongPassword": "Rangt lykilorð."
+  },
+  "mention": {
+    "pickMember": "Nefna meðlim"
   }
 }

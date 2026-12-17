@@ -269,6 +269,9 @@
     "codeCopied": "已複製",
     "expiresIn": "{{time}} 後到期",
     "notFound": "找不到該好友碼——可能已過期。",
+    "syncCodeOnFriends": "這是同步碼，用於在「同步你的裝置」中連結你自己的裝置。要新增好友，請使用對方的好友碼。",
+    "friendCodeOnSync": "這是好友碼，請在「新增好友」中輸入。要連結你自己的裝置，請使用該裝置的同步碼。",
+    "codeFromOldApp": "該好友碼來自舊版 Plural Star。請讓好友更新應用程式後，再傳給你一組新的好友碼。",
     "waitingThem": "等待對方輸入你的好友碼",
     "waitingYou": "對方已輸入你的好友碼——輸入對方的即可連結",
     "needsRefriend": "對方已不再與你連結。請刪除該好友並重新交換好友碼。",
@@ -374,7 +377,8 @@
     "notInExport": "不在匯出範圍",
     "ok": "好",
     "errorCode": "錯誤代碼：{{code}}",
-    "search": "搜尋…"
+    "search": "搜尋…",
+    "exportItem": "匯出 {{name}}"
   },
   "errorBoundary": {
     "title": "發生錯誤",
@@ -549,7 +553,28 @@
     "deleteConfirm1": "確定要刪除此條目嗎？",
     "deleteConfirm2": "此操作無法復原。真的要刪除嗎？",
     "deleteConfirm3": "最終確認：永久刪除此條目？",
-    "allMembers": "所有成員"
+    "allMembers": "所有成員",
+    "memberHistory": "成員歷史",
+    "noMembers": "尚未新增成員。",
+    "noActivity": "{{name}} 尚無記錄的活動。",
+    "selectMember": "選取一位成員",
+    "totalTime": "總時間",
+    "sessions": "時段",
+    "topMood": "最常見心情",
+    "topLocation": "最常見地點",
+    "moodLocationChanged": "心情與地點已變更",
+    "moodChanged": "心情已變更",
+    "locationChanged": "地點已變更",
+    "noteUpdated": "備註已更新",
+    "journalEntry": "日誌條目",
+    "frontSwitch": "前台切換",
+    "statusChange": "狀態變更",
+    "editEntry": "編輯",
+    "moodLocationChanged_tier": "心情與地點已變更（{{tier}}）",
+    "moodChanged_tier": "心情已變更（{{tier}}）",
+    "locationChanged_tier": "地點已變更（{{tier}}）",
+    "noteUpdated_tier": "備註已更新（{{tier}}）",
+    "frontSwitch_tier": "前台切換（{{tier}}）"
   },
   "journal": {
     "locked": "日誌已鎖定",
@@ -584,7 +609,8 @@
     "templateBody": "條目內容（預設）",
     "pinnedLabel": "已釘選",
     "lockedLabel": "已鎖定",
-    "pinNamed": "釘選 {{title}}"
+    "pinNamed": "釘選 {{title}}",
+    "exportEntry": "匯出條目"
   },
   "share": {
     "notValidSPExport": "此檔案看起來不是有效的 Simply Plural 匯出檔。",
@@ -696,11 +722,26 @@
     "journalCount": "{{count}} 筆日誌條目",
     "membersCountSimple": "{{count}} 位成員",
     "restoreDesc": "載入先前匯出的備份。",
-    "spMergeDesc": "將 Simply Plural 備份資料合併到你目前的系統。"
+    "spMergeDesc": "將 Simply Plural 備份資料合併到你目前的系統。",
+    "journalExport": "日誌匯出",
+    "exportJournalOnly": "僅匯出你的日誌條目。",
+    "perEntryHint": "逐條匯出：點按任何日誌卡片上的 ↑ 圖示。",
+    "exportFailed": "匯出失敗",
+    "importJournalEntry": "匯入日誌條目",
+    "importJournalDesc": "將 .txt、.md 或 .json 檔案匯入為新的日誌條目。",
+    "pickFile": "↑ 選擇要匯入的檔案",
+    "backupLooksLike": "這看起來是備份檔案。請改用「還原備份」。",
+    "unsupportedFormat": "不支援的格式「.{{ext}}」。支援：.txt、.md、.json",
+    "importedAsEntry": "「{{title}}」已匯入為新的日誌條目。",
+    "exportAs": "匯出為 {{format}}",
+    "exportTitleLine": "標題：{{title}}",
+    "exportDateLine": "日期：{{date}}",
+    "exportAuthorsLine": "作者：{{authors}}"
   },
   "hub": {
     "creditsBlurb": "社群貢獻者",
-    "supportPSBlurb": "Buy Me a Coffee",
+    "supportOriginalDev": "支持 PS 的原開發者",
+    "supportNewDev": "支持 PS 的新開發者",
     "addHistoryDesc": "手動新增回溯的前台歷史條目。",
     "startTime": "開始時間",
     "endTime": "結束時間",
@@ -736,11 +777,13 @@
     "dashboard": "← 主控板",
     "credits": "鳴謝",
     "creditIos": "Plural Star iOS 移植",
-    "supportPS": "支持 PS"
+    "supportPS": "支持 PS",
+    "editEntry": "編輯條目"
   },
   "editor": {
     "urlPlaceholder": "在此輸入 URL",
-    "textPlaceholder": "文字"
+    "textPlaceholder": "文字",
+    "linkUrl": "url"
   },
   "markdown": {
     "toolImageLeft": "圖片在左，文字在右",
@@ -758,7 +801,13 @@
     "toolBoldShort": "B",
     "toolItalicShort": "I",
     "toolStrikeShort": "S",
-    "toolH1Short": "H"
+    "toolH1Short": "H",
+    "toolH2": "標題 2",
+    "toolH3": "標題 3",
+    "toolLink": "連結",
+    "toolImage": "圖片",
+    "toolNumbered": "編號清單",
+    "toolDivider": "分隔線"
   },
   "modal": {
     "read": "閱讀",
@@ -856,7 +905,14 @@
     "cropResizeTopRight": "從右上角調整大小（方向鍵）",
     "cropResizeBottomLeft": "從左下角調整大小（方向鍵）",
     "cropResizeBottomRight": "從右下角調整大小（方向鍵）",
-    "fontDefault": "預設"
+    "fontDefault": "預設",
+    "linkPfp": "連結圖片",
+    "appLockPassword": "應用程式鎖定密碼",
+    "appLockPasswordDesc": "點按應用程式頂端的鎖頭圖示來鎖定。解鎖時會要求輸入此密碼。",
+    "appLockPasswordPlaceholder": "解鎖應用程式的密碼",
+    "dateOrder": "日期順序",
+    "addAppLockPassword": "新增應用程式鎖定密碼",
+    "removeAppLockPassword": "移除應用程式鎖定密碼"
   },
   "notification": {
     "mood": "心情：{{mood}}",
@@ -868,7 +924,22 @@
     "coConscious": "共同意識：{{names}}",
     "cfShort": "共前：{{names}}",
     "ccShort": "共同意識：{{names}}",
-    "tierLine": "{{tier}}：{{names}}"
+    "tierLine": "{{tier}}：{{names}}",
+    "frontCheck": "前台檢查",
+    "frontCheckDesc": "提醒我檢查誰在前台。",
+    "statusCheck": "狀態檢查",
+    "statusCheckDesc": "提醒我更新狀態。",
+    "whatsYourStatus": "你現在的狀態如何？",
+    "frontCheckOff": "關閉",
+    "everyNHours_other": "每 {{count}} 小時",
+    "whosFronting": "現在誰在前台？",
+    "noteboard": "信箱通知",
+    "noteboardDesc": "當前台成員的信箱有未讀郵件時通知我。",
+    "noteboardUnreadTitle_other": "◇ {{count}} 則未讀留言",
+    "noteboardUnreadLine_other": "{{name}}：{{count}} 則新留言",
+    "chatPingTitle": "◆ {{speaker}} 在 #{{channel}} 提及了你",
+    "chatPingBody": "{{preview}}",
+    "chatPingBodyEmpty": "點按以查看訊息。"
   },
   "language": {
     "en": "English",
@@ -1012,7 +1083,17 @@
     "reactionCount": "{{emoji}} 反應，{{count}}",
     "replyingToName": "回覆給 {{name}}",
     "cancelReply": "取消回覆",
-    "cancelEdit": "取消編輯"
+    "cancelEdit": "取消編輯",
+    "archiveChannelMsg": "匯出訊息並封存此頻道？",
+    "archiveClose": "封存並關閉",
+    "archiveFresh": "封存並重新開始",
+    "archived": "已封存",
+    "archivedMsg": "頻道已封存。匯出已儲存為 {{filename}}。",
+    "archivedFreshMsg": "訊息已封存為 {{filename}}。頻道已清空。",
+    "fileTooLarge": "最多可附加 {{mb}} MB 的檔案。",
+    "imageFailed": "圖片載入失敗",
+    "ping": "提及",
+    "imagePreview": "[圖片]"
   },
   "systemManager": {
     "subsystemsCount": "{{count}} 個子系統",
@@ -1087,7 +1168,41 @@
     "bucket": "油漆桶",
     "strokeCount_other": "{{count}} 筆",
     "brushSizeN": "畫筆大小 {{size}}",
-    "panHint": "使用方向鍵在白板上移動。"
+    "panHint": "使用方向鍵在白板上移動。",
+    "voPlaceShape": "在此放置{{shape}}",
+    "voPlacedShape": "已放置{{shape}}",
+    "voPolyPoint": "在此加入頂點",
+    "voPolyFinish": "完成多邊形",
+    "voPolyPointAdded": "已加入頂點",
+    "voFill": "在游標處填充",
+    "voFillNone": "這裡沒有可填滿的封閉區域。",
+    "voFilled": "已填充。",
+    "voStepValue": "步長 {{px}} 像素",
+    "voDrawUp": "向上繪製",
+    "voDrawDown": "向下繪製",
+    "voDrawLeft": "向左繪製",
+    "voDrawRight": "向右繪製",
+    "voMoveUp": "向上移動",
+    "voMoveDown": "向下移動",
+    "voMoveLeft": "向左移動",
+    "voMoveRight": "向右移動",
+    "voWhere": "我在哪裡？",
+    "voRecenter": "畫筆回到中心",
+    "voCommands": "指令清單",
+    "voUp": "上",
+    "voDown": "下",
+    "voLeft": "左",
+    "voRight": "右",
+    "voDrew": "向{{dir}}繪製{{dist}}",
+    "voMoved": "向{{dir}}移動{{dist}}",
+    "voAt": "位於 {{h}}，{{v}}",
+    "voPosRight": "右 {{n}}",
+    "voPosLeft": "左 {{n}}",
+    "voPosDown": "下 {{n}}",
+    "voPosUp": "上 {{n}}",
+    "voEdges": "距左邊緣 {{left}}，距右 {{right}}，距上 {{top}}，距下 {{bottom}}",
+    "voRecentered": "畫筆已回到中心",
+    "voTwoParts": "{{a}}。{{b}}"
   },
   "systemMap": {
     "showColors": "顏色",
@@ -1124,7 +1239,13 @@
     "viewProfile": "查看檔案",
     "noneForMember": "這位成員尚無任何關係。",
     "zoomIn": "放大",
-    "zoomOut": "縮小"
+    "zoomOut": "縮小",
+    "resetView": "重設檢視",
+    "editRelationship": "編輯關係",
+    "directional": "有方向",
+    "inverseName": "反向標籤",
+    "notePlaceholder": "選填備註…",
+    "depthN_other": "關係層數 {{count}}"
   },
   "relType": {
     "love": "愛情",
@@ -1337,6 +1458,26 @@
     "errGuide": "無法開啟 SparkleScript 指南。",
     "loadOrder": "模組會依由上到下的順序載入。使用「儲存並重新載入」來套用新的順序。",
     "saveReload": "儲存並重新載入"
+  },
+  "a11y": {
+    "lockApp": "鎖定應用程式"
+  },
+  "dateOrder": {
+    "auto": "自動",
+    "dmy": "日 月 年",
+    "mdy": "月 日 年",
+    "ymd": "年 月 日"
+  },
+  "lock": {
+    "locked": "已鎖定",
+    "password": "密碼",
+    "passwordPlaceholder": "輸入密碼",
+    "subtitle": "輸入你的密碼以繼續。",
+    "unlock": "解鎖",
+    "wrongPassword": "密碼錯誤。"
+  },
+  "mention": {
+    "pickMember": "提及一位成員"
   }
 }
   

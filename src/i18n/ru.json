@@ -276,6 +276,9 @@
     "codeCopied": "Скопировано",
     "expiresIn": "Истекает через {{time}}",
     "notFound": "Код не найден — возможно, он истёк.",
+    "syncCodeOnFriends": "Это код синхронизации. Он нужен, чтобы связать ваши собственные устройства в разделе «Синхронизация устройств». Чтобы добавить друга, используйте его код друга.",
+    "friendCodeOnSync": "Это код друга. Его нужно вводить в разделе «Добавить друга». Чтобы связать своё устройство, используйте код синхронизации с этого устройства.",
+    "codeFromOldApp": "Этот код создан в старой версии Plural Star. Попросите друга обновить приложение и прислать вам новый код.",
     "waitingThem": "Ожидание, пока они введут ваш код",
     "waitingYou": "Они ввели ваш код — введите их код, чтобы подключиться",
     "needsRefriend": "Они больше не связаны с вами. Удалите этого друга и обменяйтесь кодами заново.",
@@ -349,7 +352,41 @@
     "strokeCount_many": "{{count}} штрихов",
     "strokeCount_other": "{{count}} штриха",
     "brushSizeN": "Размер кисти {{size}}",
-    "panHint": "Перемещайтесь по доске клавишами со стрелками."
+    "panHint": "Перемещайтесь по доске клавишами со стрелками.",
+    "voPlaceShape": "Поставить {{shape}} здесь",
+    "voPlacedShape": "{{shape}} добавлен",
+    "voPolyPoint": "Добавить вершину здесь",
+    "voPolyFinish": "Завершить многоугольник",
+    "voPolyPointAdded": "Вершина добавлена",
+    "voFill": "Залить у курсора",
+    "voFillNone": "Здесь нет замкнутой области для заливки.",
+    "voFilled": "Залито.",
+    "voStepValue": "Шаг {{px}} пикселей",
+    "voDrawUp": "Рисовать вверх",
+    "voDrawDown": "Рисовать вниз",
+    "voDrawLeft": "Рисовать влево",
+    "voDrawRight": "Рисовать вправо",
+    "voMoveUp": "Перемещать вверх",
+    "voMoveDown": "Перемещать вниз",
+    "voMoveLeft": "Перемещать влево",
+    "voMoveRight": "Перемещать вправо",
+    "voWhere": "Где я?",
+    "voRecenter": "Вернуть перо в центр",
+    "voCommands": "Список команд",
+    "voUp": "вверх",
+    "voDown": "вниз",
+    "voLeft": "влево",
+    "voRight": "вправо",
+    "voDrew": "Нарисовано {{dir}} {{dist}}",
+    "voMoved": "Перемещено {{dir}} {{dist}}",
+    "voAt": "в точке {{h}}, {{v}}",
+    "voPosRight": "{{n}} справа",
+    "voPosLeft": "{{n}} слева",
+    "voPosDown": "{{n}} снизу",
+    "voPosUp": "{{n}} сверху",
+    "voEdges": "{{left}} до левого края, {{right}} до правого края, {{top}} до верха, {{bottom}} до низа",
+    "voRecentered": "Перо возвращено в центр",
+    "voTwoParts": "{{a}}. {{b}}"
   },
   "systemMap": {
     "showColors": "Цвета",
@@ -395,7 +432,16 @@
     "viewProfile": "Открыть профиль",
     "noneForMember": "У этого участника пока нет связей.",
     "zoomIn": "Приблизить",
-    "zoomOut": "Отдалить"
+    "zoomOut": "Отдалить",
+    "resetView": "Сбросить вид",
+    "editRelationship": "Изменить связь",
+    "directional": "Направленная",
+    "inverseName": "Обратная метка",
+    "notePlaceholder": "Необязательная заметка…",
+    "depthN_one": "{{count}} связь от выбранного",
+    "depthN_few": "{{count}} связи от выбранного",
+    "depthN_many": "{{count}} связей от выбранного",
+    "depthN_other": "{{count}} связи от выбранного"
   },
   "relType": {
     "love": "Любовь",
@@ -499,7 +545,8 @@
     "addNamed": "Добавить {{name}}",
     "labelColon": "{{label}}:",
     "moveUpNamed": "Переместить вверх: {{name}}",
-    "moveDownNamed": "Переместить вниз: {{name}}"
+    "moveDownNamed": "Переместить вниз: {{name}}",
+    "exportItem": "Экспортировать {{name}}"
   },
   "errorBoundary": {
     "title": "Что-то пошло не так",
@@ -686,7 +733,28 @@
     "tlSpan": "{{start}} → {{end}} ({{dur}})",
     "tlRange": "{{start}} → {{end}}",
     "deleteEntryAt": "Удалить запись от {{time}}",
-    "deleteEntryStep": "Удалить запись ({{step}}/{{total}})"
+    "deleteEntryStep": "Удалить запись ({{step}}/{{total}})",
+    "editEntry": "Изменить",
+    "memberHistory": "История участника",
+    "noMembers": "Участников пока нет.",
+    "noActivity": "Нет активности у {{name}} пока.",
+    "selectMember": "Выберите участника",
+    "totalTime": "Общее время",
+    "sessions": "Сессии",
+    "topMood": "Топ настроение",
+    "topLocation": "Топ место",
+    "moodLocationChanged": "Настроение и место сменились",
+    "moodChanged": "Настроение сменилось",
+    "locationChanged": "Место сменилось",
+    "noteUpdated": "Заметка обновлена",
+    "journalEntry": "Запись журнала",
+    "frontSwitch": "Смена фронта",
+    "statusChange": "Смена статуса",
+    "moodLocationChanged_tier": "Настроение и место сменились ({{tier}})",
+    "moodChanged_tier": "Настроение сменилось ({{tier}})",
+    "locationChanged_tier": "Место сменилось ({{tier}})",
+    "noteUpdated_tier": "Заметка обновлена ({{tier}})",
+    "frontSwitch_tier": "Смена фронта ({{tier}})"
   },
   "journal": {
     "locked": "Журнал заблокирован",
@@ -721,7 +789,8 @@
     "templateBody": "Текст Записи (предустановка)",
     "pinnedLabel": "Закреплена",
     "lockedLabel": "Заблокирована",
-    "pinNamed": "Закрепить: {{title}}"
+    "pinNamed": "Закрепить: {{title}}",
+    "exportEntry": "Экспорт записи"
   },
   "share": {
     "notValidSPExport": "Этот файл не похож на действительный экспорт Simply Plural.",
@@ -851,11 +920,26 @@
     "backupFileSuffix": "резервная-копия",
     "errUnexpected": "Что-то пошло не так. Проверьте файл и попробуйте ещё раз.",
     "importProgressCount": "{{done}}/{{total}}",
-    "pkImportToken": "Импорт из PluralKit (токен)"
+    "pkImportToken": "Импорт из PluralKit (токен)",
+    "exportAs": "Экспортировать как {{format}}",
+    "exportTitleLine": "Название: {{title}}",
+    "exportDateLine": "Дата: {{date}}",
+    "exportAuthorsLine": "Авторы: {{authors}}",
+    "journalExport": "Экспорт журнала",
+    "exportJournalOnly": "Экспорт только записей журнала.",
+    "perEntryHint": "Поштучно: нажмите ↑ на карточке записи.",
+    "exportFailed": "Ошибка экспорта",
+    "importJournalEntry": "Импорт записи журнала",
+    "importJournalDesc": "Импорт файла .txt, .md или .json как новой записи.",
+    "pickFile": "↑ Выбрать файл",
+    "backupLooksLike": "Похоже, это файл резервной копии. Используйте «Восстановить копию».",
+    "unsupportedFormat": "Формат «.{{ext}}» не поддерживается. Поддерживаются: .txt, .md, .json",
+    "importedAsEntry": "«{{title}}» импортировано как новая запись журнала."
   },
   "hub": {
     "supportPS": "Поддержать Plural Star",
-    "supportPSBlurb": "Buy Me a Coffee",
+    "supportOriginalDev": "Поддержать человека, создавшего PS",
+    "supportNewDev": "Поддержать человека, который сейчас развивает PS",
     "addHistoryDesc": "Вручную добавить ретроспективную запись фронта.",
     "startTime": "Время начала",
     "endTime": "Время окончания",
@@ -891,11 +975,13 @@
     "discordBlurb": "Чат сообщества и поддержка",
     "modManager": "Менеджер модов",
     "modManagerBlurb": "Моды SparkleScript",
-    "overlapEntry": "{{names}} ({{time}})"
+    "overlapEntry": "{{names}} ({{time}})",
+    "editEntry": "Изменить запись"
   },
   "editor": {
     "urlPlaceholder": "URL здесь",
-    "textPlaceholder": "текст"
+    "textPlaceholder": "текст",
+    "linkUrl": "url"
   },
   "markdown": {
     "toolImageLeft": "Изображение слева, текст справа",
@@ -913,7 +999,13 @@
     "toolBoldShort": "B",
     "toolItalicShort": "I",
     "toolStrikeShort": "S",
-    "toolH1Short": "H"
+    "toolH1Short": "H",
+    "toolH2": "Заголовок 2",
+    "toolH3": "Заголовок 3",
+    "toolLink": "Ссылка",
+    "toolImage": "Изображение",
+    "toolNumbered": "Нумерованный список",
+    "toolDivider": "Разделитель"
   },
   "modal": {
     "appFont": "Шрифт приложения",
@@ -1011,7 +1103,14 @@
     "cropResizeTopRight": "Изменить размер от правого верхнего угла (клавиши со стрелками)",
     "cropResizeBottomLeft": "Изменить размер от левого нижнего угла (клавиши со стрелками)",
     "cropResizeBottomRight": "Изменить размер от правого нижнего угла (клавиши со стрелками)",
-    "fontDefault": "По умолчанию"
+    "fontDefault": "По умолчанию",
+    "linkPfp": "Ссылка на изображение",
+    "appLockPassword": "Пароль блокировки приложения",
+    "appLockPasswordDesc": "Нажмите значок замка вверху приложения, чтобы заблокировать. Для разблокировки потребуется этот пароль.",
+    "appLockPasswordPlaceholder": "Пароль для разблокировки приложения",
+    "dateOrder": "Порядок даты",
+    "addAppLockPassword": "Добавить пароль блокировки приложения",
+    "removeAppLockPassword": "Убрать пароль блокировки приложения"
   },
   "notification": {
     "mood": "Настроение: {{mood}}",
@@ -1023,7 +1122,31 @@
     "coConscious": "Со-сознание: {{names}}",
     "cfShort": "СФ: {{names}}",
     "ccShort": "СС: {{names}}",
-    "tierLine": "{{tier}}: {{names}}"
+    "tierLine": "{{tier}}: {{names}}",
+    "chatPingTitle": "◆ {{speaker}} пингнул(а) вас в #{{channel}}",
+    "chatPingBody": "{{preview}}",
+    "chatPingBodyEmpty": "Нажмите, чтобы посмотреть сообщение.",
+    "frontCheck": "Проверка фронта",
+    "frontCheckDesc": "Напоминать о проверке фронта.",
+    "statusCheck": "Проверка статуса",
+    "statusCheckDesc": "Напоминать мне обновить статус.",
+    "whatsYourStatus": "Какой у вас сейчас статус?",
+    "frontCheckOff": "Выкл.",
+    "everyNHours_other": "Каждые {{count}} ч.",
+    "everyNHours_one": "Каждый час",
+    "everyNHours_few": "Каждые {{count}} часа",
+    "everyNHours_many": "Каждые {{count}} часов",
+    "whosFronting": "Кто сейчас фронтит?",
+    "noteboard": "Уведомления Почты",
+    "noteboardDesc": "Уведомлять, когда у фронтящего участника есть непрочитанная почта.",
+    "noteboardUnreadTitle_one": "◇ {{count}} непрочитанная заметка",
+    "noteboardUnreadTitle_few": "◇ {{count}} непрочитанные заметки",
+    "noteboardUnreadTitle_many": "◇ {{count}} непрочитанных заметок",
+    "noteboardUnreadTitle_other": "◇ {{count}} непрочитанных заметок",
+    "noteboardUnreadLine_one": "{{name}}: {{count}} новая заметка",
+    "noteboardUnreadLine_few": "{{name}}: {{count}} новые заметки",
+    "noteboardUnreadLine_many": "{{name}}: {{count}} новых заметок",
+    "noteboardUnreadLine_other": "{{name}}: {{count}} новых заметок"
   },
   "language": {
     "it": "Italiano",
@@ -1192,7 +1315,17 @@
     "reactionCount": "Реакция {{emoji}}, {{count}}",
     "replyingToName": "В ответ: {{name}}",
     "cancelReply": "Отменить ответ",
-    "cancelEdit": "Отменить редактирование"
+    "cancelEdit": "Отменить редактирование",
+    "ping": "Пинг",
+    "imagePreview": "[изображение]",
+    "archiveChannelMsg": "Экспортировать сообщения и архивировать канал?",
+    "archiveClose": "Архивировать и закрыть",
+    "archiveFresh": "Архивировать и начать заново",
+    "archived": "В архиве",
+    "archivedMsg": "Канал архивирован. Экспорт сохранён как {{filename}}.",
+    "archivedFreshMsg": "Сообщения архивированы как {{filename}}. Канал очищен.",
+    "fileTooLarge": "Можно прикреплять файлы размером до {{mb}} МБ.",
+    "imageFailed": "Ошибка изображения"
   },
   "customFields": {
     "title": "Пользовательские поля",
@@ -1408,5 +1541,25 @@
     "errGuide": "Не удалось открыть руководство по SparkleScript.",
     "loadOrder": "Моды загружаются сверху вниз. Чтобы применить новый порядок, нажмите «Сохранить и перезагрузить».",
     "saveReload": "Сохранить и перезагрузить"
+  },
+  "a11y": {
+    "lockApp": "Заблокировать приложение"
+  },
+  "dateOrder": {
+    "auto": "Автоматически",
+    "dmy": "День Месяц Год",
+    "mdy": "Месяц День Год",
+    "ymd": "Год Месяц День"
+  },
+  "lock": {
+    "locked": "Заблокировано",
+    "password": "Пароль",
+    "passwordPlaceholder": "Введите пароль",
+    "subtitle": "Введите пароль, чтобы продолжить.",
+    "unlock": "Разблокировать",
+    "wrongPassword": "Неверный пароль."
+  },
+  "mention": {
+    "pickMember": "Упомянуть участника"
   }
 }

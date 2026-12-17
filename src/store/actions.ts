@@ -1,5 +1,5 @@
 import { store, KEYS } from '../storage';
-import { Member, FrontState, FrontTier, FrontTierKey, AppSettings, HistoryEntry, isFrontEmpty, isOpenFrontEntry, frontToHistoryEntry, frontTiersWith, frontTiersWithout, pruneFrontOfGone, frontOfKnown, tierOfKnown, frontGpsPlaces, frontWithoutGpsPlaces, withGpsMark, withoutGpsPlace, computeFrontUpdate, fontChoiceOf, mergeTags, findSelfMember, newSelfMember, upsertById, namesWithEmojiSigns } from '../utils';
+import { Member, FrontState, FrontTier, FrontTierKey, AppSettings, HistoryEntry, isFrontEmpty, isOpenFrontEntry, frontToHistoryEntry, frontTiersWith, frontTiersWithout, pruneFrontOfGone, frontOfKnown, tierOfKnown, frontGpsPlaces, frontWithoutGpsPlaces, withGpsMark, withoutGpsPlace, computeFrontUpdate, fontChoiceOf, mergeTags, findSelfMember, newSelfMember, upsertById, namesWithEmojiSigns, setDateOrder } from '../utils';
 import { CustomPalette, ThemeColors, deriveTheme, applyThemeToDOM, applyTextScale, applyFontChoice, DARK_PALETTE, BUILTIN_PALETTES } from '../theme';
 import { changeLanguage } from '../i18n/i18n';
 import { setTerminologyOverrides, setTierNameOverrides } from '../i18n/terminology';
@@ -40,6 +40,7 @@ export const applySettings = (settings: AppSettings, palettes: CustomPalette[]):
   applyTextScale(settings.textScale);
   applyFontChoice(fontChoiceOf(settings));
   changeLanguage(settings.language);
+  setDateOrder(settings.dateOrder);
   setTerminologyOverrides(settings.terminology);
   setTierNameOverrides(settings.tierNames);
   return theme;

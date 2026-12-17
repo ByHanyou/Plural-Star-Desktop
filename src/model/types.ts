@@ -258,6 +258,7 @@ export interface JournalEntry {
   password?: string;
   passwordHash?: string;
   locked?: boolean;
+  sealedBody?: string;
   timestamp: number;
   pinned?: boolean;
 }
@@ -279,6 +280,10 @@ export interface ShareSettings {
 
 export type TextScale = 1.0 | 1.25 | 1.5;
 
+export type DateOrder = 'dmy' | 'mdy' | 'ymd';
+
+export type DateOrderSetting = 'auto' | DateOrder;
+
 type AccountMode = 'system' | 'singlet';
 
 export interface AppSettings {
@@ -290,6 +295,7 @@ export interface AppSettings {
   gpsEnabled: boolean;
   filesEnabled: boolean;
   language: SupportedLanguage;
+  dateOrder?: DateOrderSetting;
   notificationsEnabled: boolean;
   notificationRefreshMinutes?: number;
   terminology?: Record<string, string>;

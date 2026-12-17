@@ -269,6 +269,9 @@
     "codeCopied": "已复制",
     "expiresIn": "{{time}} 后过期",
     "notFound": "未找到该好友码——可能已过期。",
+    "syncCodeOnFriends": "这是同步码，用于在“同步你的设备”中关联你自己的设备。要添加好友，请使用对方的好友码。",
+    "friendCodeOnSync": "这是好友码，请在“添加好友”中输入。要关联你自己的设备，请使用该设备的同步码。",
+    "codeFromOldApp": "该好友码来自旧版 Plural Star。请让好友更新应用后，再发给你一个新的好友码。",
     "waitingThem": "等待对方输入你的好友码",
     "waitingYou": "对方已输入你的好友码——输入对方的即可连接",
     "needsRefriend": "对方已不再与你连接。请删除该好友并重新交换好友码。",
@@ -339,7 +342,41 @@
     "bucket": "油漆桶",
     "strokeCount_other": "{{count}} 笔",
     "brushSizeN": "画笔大小 {{size}}",
-    "panHint": "使用方向键在白板上移动。"
+    "panHint": "使用方向键在白板上移动。",
+    "voPlaceShape": "在此放置{{shape}}",
+    "voPlacedShape": "已放置{{shape}}",
+    "voPolyPoint": "在此添加顶点",
+    "voPolyFinish": "完成多边形",
+    "voPolyPointAdded": "已添加顶点",
+    "voFill": "在光标处填充",
+    "voFillNone": "这里没有可填充的封闭区域。",
+    "voFilled": "已填充。",
+    "voStepValue": "步长 {{px}} 像素",
+    "voDrawUp": "向上绘画",
+    "voDrawDown": "向下绘画",
+    "voDrawLeft": "向左绘画",
+    "voDrawRight": "向右绘画",
+    "voMoveUp": "向上移动",
+    "voMoveDown": "向下移动",
+    "voMoveLeft": "向左移动",
+    "voMoveRight": "向右移动",
+    "voWhere": "我在哪里？",
+    "voRecenter": "画笔回到中心",
+    "voCommands": "命令列表",
+    "voUp": "上",
+    "voDown": "下",
+    "voLeft": "左",
+    "voRight": "右",
+    "voDrew": "向{{dir}}绘画{{dist}}",
+    "voMoved": "向{{dir}}移动{{dist}}",
+    "voAt": "位于 {{h}}，{{v}}",
+    "voPosRight": "右 {{n}}",
+    "voPosLeft": "左 {{n}}",
+    "voPosDown": "下 {{n}}",
+    "voPosUp": "上 {{n}}",
+    "voEdges": "距左边缘 {{left}}，距右 {{right}}，距上 {{top}}，距下 {{bottom}}",
+    "voRecentered": "画笔已回到中心",
+    "voTwoParts": "{{a}}。{{b}}"
   },
   "systemMap": {
     "showColors": "颜色",
@@ -376,7 +413,13 @@
     "viewProfile": "查看资料",
     "noneForMember": "该成员还没有任何关系。",
     "zoomIn": "放大",
-    "zoomOut": "缩小"
+    "zoomOut": "缩小",
+    "resetView": "重置视图",
+    "editRelationship": "编辑关系",
+    "directional": "有方向",
+    "inverseName": "反向标签",
+    "notePlaceholder": "可选备注…",
+    "depthN_other": "关系层数 {{count}}"
   },
   "relType": {
     "love": "爱情",
@@ -480,7 +523,8 @@
     "addNamed": "添加 {{name}}",
     "labelColon": "{{label}}：",
     "moveUpNamed": "上移 {{name}}",
-    "moveDownNamed": "下移 {{name}}"
+    "moveDownNamed": "下移 {{name}}",
+    "exportItem": "导出 {{name}}"
   },
   "errorBoundary": {
     "title": "出错了",
@@ -655,7 +699,28 @@
     "tlSpan": "{{start}} → {{end}} ({{dur}})",
     "tlRange": "{{start}} → {{end}}",
     "deleteEntryAt": "删除 {{time}} 的条目",
-    "deleteEntryStep": "删除条目（{{step}}/{{total}}）"
+    "deleteEntryStep": "删除条目（{{step}}/{{total}}）",
+    "editEntry": "编辑",
+    "memberHistory": "成员历史",
+    "noMembers": "还没有添加成员。",
+    "noActivity": "{{name}} 还没有记录的活动。",
+    "selectMember": "选择成员",
+    "totalTime": "总时间",
+    "sessions": "会话",
+    "topMood": "最常见情绪",
+    "topLocation": "最常见位置",
+    "moodLocationChanged": "情绪和位置已更改",
+    "moodChanged": "情绪已更改",
+    "locationChanged": "位置已更改",
+    "noteUpdated": "备注已更新",
+    "journalEntry": "日记条目",
+    "frontSwitch": "前台切换",
+    "statusChange": "状态变更",
+    "moodLocationChanged_tier": "情绪和位置已更改 ({{tier}})",
+    "moodChanged_tier": "情绪已更改 ({{tier}})",
+    "locationChanged_tier": "位置已更改 ({{tier}})",
+    "noteUpdated_tier": "备注已更新 ({{tier}})",
+    "frontSwitch_tier": "前台切换 ({{tier}})"
   },
   "journal": {
     "locked": "日记已锁定",
@@ -690,7 +755,8 @@
     "templateBody": "条目内容（预设）",
     "pinnedLabel": "已置顶",
     "lockedLabel": "已锁定",
-    "pinNamed": "置顶 {{title}}"
+    "pinNamed": "置顶 {{title}}",
+    "exportEntry": "导出条目"
   },
   "share": {
     "notValidSPExport": "此文件似乎不是有效的 Simply Plural 导出。",
@@ -802,11 +868,26 @@
     "backupFileSuffix": "备份",
     "errUnexpected": "出错了。请检查文件后重试。",
     "importProgressCount": "{{done}}/{{total}}",
-    "pkImportToken": "PluralKit 导入（令牌）"
+    "pkImportToken": "PluralKit 导入（令牌）",
+    "exportAs": "导出为 {{format}}",
+    "exportTitleLine": "标题：{{title}}",
+    "exportDateLine": "日期：{{date}}",
+    "exportAuthorsLine": "作者：{{authors}}",
+    "journalExport": "日记导出",
+    "exportJournalOnly": "仅导出您的日记条目。",
+    "perEntryHint": "单条目导出：点击任何日记卡上的 ↑ 图标。",
+    "exportFailed": "导出失败",
+    "importJournalEntry": "导入日记条目",
+    "importJournalDesc": "导入 .txt、.md 或 .json 文件作为新日记条目。",
+    "pickFile": "↑ 选择要导入的文件",
+    "backupLooksLike": "看起来像备份文件。请使用恢复备份代替。",
+    "unsupportedFormat": "不支持的格式 \".{{ext}}\"。支持：.txt, .md, .json",
+    "importedAsEntry": "\"{{title}}\" 已作为新日记条目导入。"
   },
   "hub": {
     "supportPS": "支持 Plural Star",
-    "supportPSBlurb": "Buy Me a Coffee",
+    "supportOriginalDev": "支持 PS 的原开发者",
+    "supportNewDev": "支持 PS 的新开发者",
     "addHistoryDesc": "手动添加追溯性前台历史条目。",
     "startTime": "开始时间",
     "endTime": "结束时间",
@@ -842,11 +923,13 @@
     "discordBlurb": "社区聊天与支持",
     "modManager": "模组管理器",
     "modManagerBlurb": "SparkleScript 模组",
-    "overlapEntry": "{{names}}（{{time}}）"
+    "overlapEntry": "{{names}}（{{time}}）",
+    "editEntry": "编辑条目"
   },
   "editor": {
     "urlPlaceholder": "在此输入 URL",
-    "textPlaceholder": "文本"
+    "textPlaceholder": "文本",
+    "linkUrl": "url"
   },
   "markdown": {
     "toolImageLeft": "图片在左，文本在右",
@@ -864,7 +947,13 @@
     "toolBoldShort": "B",
     "toolItalicShort": "I",
     "toolStrikeShort": "S",
-    "toolH1Short": "H"
+    "toolH1Short": "H",
+    "toolH2": "标题 2",
+    "toolH3": "标题 3",
+    "toolLink": "链接",
+    "toolImage": "图片",
+    "toolNumbered": "编号列表",
+    "toolDivider": "分隔线"
   },
   "modal": {
     "appFont": "应用字体",
@@ -962,7 +1051,14 @@
     "cropResizeTopRight": "从右上角调整大小（方向键）",
     "cropResizeBottomLeft": "从左下角调整大小（方向键）",
     "cropResizeBottomRight": "从右下角调整大小（方向键）",
-    "fontDefault": "默认"
+    "fontDefault": "默认",
+    "linkPfp": "链接图片",
+    "appLockPassword": "应用锁定密码",
+    "appLockPasswordDesc": "点按应用顶部的锁定图标即可锁定。解锁时将要求输入此密码。",
+    "appLockPasswordPlaceholder": "用于解锁应用的密码",
+    "dateOrder": "日期顺序",
+    "addAppLockPassword": "添加应用锁定密码",
+    "removeAppLockPassword": "移除应用锁定密码"
   },
   "notification": {
     "mood": "情绪：{{mood}}",
@@ -974,7 +1070,22 @@
     "coConscious": "共意：{{names}}",
     "cfShort": "共前：{{names}}",
     "ccShort": "共意：{{names}}",
-    "tierLine": "{{tier}}：{{names}}"
+    "tierLine": "{{tier}}：{{names}}",
+    "chatPingTitle": "◆ {{speaker}} 在 #{{channel}} 提醒了你",
+    "chatPingBody": "{{preview}}",
+    "chatPingBodyEmpty": "点按查看消息。",
+    "frontCheck": "前台检查",
+    "frontCheckDesc": "提醒我检查谁在前台。",
+    "statusCheck": "状态检查",
+    "statusCheckDesc": "提醒我更新状态。",
+    "whatsYourStatus": "你现在的状态是什么？",
+    "frontCheckOff": "关闭",
+    "everyNHours_other": "每 {{count}} 小时",
+    "whosFronting": "现在谁在前台？",
+    "noteboard": "信箱通知",
+    "noteboardDesc": "当前台成员的信箱里有未读邮件时通知我。",
+    "noteboardUnreadTitle_other": "◇ {{count}} 条未读留言",
+    "noteboardUnreadLine_other": "{{name}}：{{count}} 条新留言"
   },
   "language": {
     "it": "Italiano",
@@ -1125,7 +1236,17 @@
     "reactionCount": "{{emoji}} 回应，{{count}}",
     "replyingToName": "回复给 {{name}}",
     "cancelReply": "取消回复",
-    "cancelEdit": "取消编辑"
+    "cancelEdit": "取消编辑",
+    "ping": "提醒",
+    "imagePreview": "[图片]",
+    "archiveChannelMsg": "导出消息并归档此频道？",
+    "archiveClose": "归档并关闭",
+    "archiveFresh": "归档并重新开始",
+    "archived": "已归档",
+    "archivedMsg": "频道已归档。导出保存为 {{filename}}。",
+    "archivedFreshMsg": "消息已归档为 {{filename}}。频道已清除。",
+    "fileTooLarge": "最多可附加 {{mb}} MB 的文件。",
+    "imageFailed": "图片失败"
   },
   "customFields": {
     "title": "自定义字段",
@@ -1337,5 +1458,25 @@
     "errGuide": "无法打开 SparkleScript 指南。",
     "loadOrder": "模组按从上到下的顺序加载。使用“保存并重新加载”来应用新的顺序。",
     "saveReload": "保存并重新加载"
+  },
+  "a11y": {
+    "lockApp": "锁定应用"
+  },
+  "dateOrder": {
+    "auto": "自动",
+    "dmy": "日 月 年",
+    "mdy": "月 日 年",
+    "ymd": "年 月 日"
+  },
+  "lock": {
+    "locked": "已锁定",
+    "password": "密码",
+    "passwordPlaceholder": "输入密码",
+    "subtitle": "输入密码以继续。",
+    "unlock": "解锁",
+    "wrongPassword": "密码错误。"
+  },
+  "mention": {
+    "pickMember": "提及成员"
   }
 }

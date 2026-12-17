@@ -1,10 +1,8 @@
 import React, { useState, useRef, useEffect, useId } from 'react';
 import { useTranslation } from 'react-i18next';
-import { clamp } from '../utils';
 import { tint } from '../theme';
 import { PICKER_KIND_ORDER, pickerKindLabel } from '../picker/memberPicker';
 import type { PickerKinds } from '../picker/memberPicker';
-import { sidePictureSnippet } from '../markdown/parse';
 import { SrOnly, tabListKeyDown, useEscapeKey } from './a11y';
 
 export function TabBar<T extends string>({ tabs, value, onChange, label, style, tabPadding = '10px 20px' }: {
@@ -37,48 +35,16 @@ export function Btn({ children, onClick, variant = 'primary', disabled = false, 
   );
 }
 
-export function Field({ label, ariaLabel, value, onChange, placeholder, multiline = false, type = 'text', mono = false, pictureTools = false }: {
+export function Field({ label, ariaLabel, value, onChange, placeholder, multiline = false, type = 'text', mono = false }: {
   label?: string; ariaLabel?: string; value: string; onChange: (v: string) => void; placeholder?: string;
-  multiline?: boolean; type?: string; mono?: boolean; pictureTools?: boolean;
+  multiline?: boolean; type?: string; mono?: boolean;
 }) {
   const id = useId();
-  const { t } = useTranslation();
-  const areaRef = useRef<HTMLTextAreaElement>(null);
-  const selRef = useRef<number | null>(null);
-  const insertSidePicture = (side: 'left' | 'right') => {
-    const at = selRef.current == null ? value.length : clamp(selRef.current, 0, value.length);
-    const prior = value.slice(0, at);
-    const rest = value.slice(at);
-    const snippet = sidePictureSnippet(prior, rest, side, t('editor.urlPlaceholder'), t('editor.textPlaceholder'));
-    onChange(prior + snippet + rest);
-    const caret = at + snippet.length;
-    selRef.current = caret;
-    requestAnimationFrame(() => {
-      const area = areaRef.current;
-      if (!area) return;
-      area.focus();
-      area.setSelectionRange(caret, caret);
-    });
-  };
   return (
     <div className="field">
       {label && <label className="field__label" htmlFor={id}>{label}</label>}
-      {multiline && pictureTools && (
-        <div style={{ display: 'flex', gap: 4, marginBottom: 6 }}>
-          {(['left', 'right'] as const).map(side => {
-            const name = t(side === 'left' ? 'markdown.toolImageLeft' : 'markdown.toolImageRight');
-            return (
-              <button key={side} type="button" aria-label={name} title={name} onClick={() => insertSidePicture(side)}
-                style={{ padding: '2px 8px', fontSize: 12, background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 4, color: 'var(--dim)', cursor: 'pointer' }}>
-                {side === 'left' ? '🖼︎≡' : '≡🖼︎'}
-              </button>
-            );
-          })}
-        </div>
-      )}
       {multiline ? (
-        <textarea ref={areaRef} id={id} aria-label={label ? undefined : (ariaLabel || placeholder)} className="field__input field__input--multi" value={value} onChange={e => onChange(e.target.value)}
-          onSelect={pictureTools ? e => { selRef.current = e.currentTarget.selectionEnd; } : undefined}
+        <textarea id={id} aria-label={label ? undefined : (ariaLabel || placeholder)} className="field__input field__input--multi" value={value} onChange={e => onChange(e.target.value)}
           placeholder={placeholder} rows={4} />
       ) : (
         <input id={id} aria-label={label ? undefined : (ariaLabel || placeholder)} className={`field__input ${mono ? 'field__input--mono' : ''}`} type={type} value={value}

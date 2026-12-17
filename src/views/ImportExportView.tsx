@@ -8,7 +8,10 @@ import { ImportControl, ImportProgress } from '../import/progress';
 import { store } from '../storage';
 import { NetworkManager } from '../network/NetworkManager';
 import { CloudServices } from '../cloud/cloudPlatform';
-import { ExportPayload, fmtNum } from '../utils';
+import { ExportPayload, fmtNum, asRecord, uid } from '../utils';
+import { exportJournal, JOURNAL_EXPORT_FORMATS, JournalExportFormat } from '../export/journalExport';
+import { pickBrowserFile } from '../utils/filePick';
+import { saveData } from '../store/actions';
 import type { ExtPreview } from '../import/preview';
 import type { ImportCtx } from '../import/ctx';
 import { useFlash } from '../hooks/useFlash';
@@ -27,6 +30,8 @@ import { resetMods } from '../mods/modRuntime';
 type ExtKey = 'system' | 'members' | 'avatars' | 'frontHistory' | 'customFields' | 'groups' | 'displayNames' | 'pronouns';
 
 const MIN_IMPORT_PHASES = 3;
+const NATIVE_APPS = ['Plural Space', 'Plural Star'];
+const TEXT_EXTS = ['txt', 'md', 'markdown'];
 
 const PANEL: React.CSSProperties = { padding: 16, background: 'var(--surface)', borderRadius: 8, border: '1px solid var(--border)', marginBottom: 16 };
 const HINT: React.CSSProperties = { fontSize: 13, color: 'var(--dim)', marginBottom: 12, lineHeight: 1.5 };
@@ -124,6 +129,43 @@ export default function ImportExportView() {
     onUpdate();
   };
 
+  const [journalBusy, setJournalBusy] = useState(false);
+  const runJournalExport = async (fmt: JournalExportFormat) => {
+    if (journalBusy) return;
+    setJournalBusy(true);
+    try {
+      await exportJournal(journal, members, system.name, fmt);
+    } catch (e) {
+      showStatus(t('common.labelValue', { label: t('share.exportFailed'), value: errorMessage(e) }), true);
+    } finally {
+      setJournalBusy(false);
+    }
+  };
+
+  const importJournalFile = () => pickBrowserFile('.txt,.md,.markdown,.json', file => {
+    void (async () => {
+      const ext = (file.name.split('.').pop() || '').toLowerCase();
+      const title = file.name.replace(/\.[^.]+$/, '') || 'Imported Entry';
+      if (!TEXT_EXTS.includes(ext) && ext !== 'json') { showStatus(t('share.unsupportedFormat', { ext }), true); return; }
+      try {
+        const raw = await file.text();
+        let body = raw;
+        if (ext === 'json') {
+          try {
+            const parsed: unknown = JSON.parse(raw);
+            const app = asRecord(asRecord(parsed)?._meta)?.app;
+            if (typeof app === 'string' && NATIVE_APPS.includes(app)) { showStatus(t('share.backupLooksLike'), true); return; }
+            body = typeof parsed === 'string' ? parsed : JSON.stringify(parsed, null, 2);
+          } catch {}
+        }
+        await saveData('journal', [{ id: uid(), title, body, authorIds: [], hashtags: [], timestamp: Date.now() }, ...useAppStore.getState().journal]);
+        showStatus(t('share.importedAsEntry', { title }));
+      } catch (e) {
+        showStatus(errorMessage(e), true);
+      }
+    })();
+  });
+
   const importOther = (label: string, hint: string, action: string, run: () => void) => (
     <ImportSection label={label} hint={hint} action={action} importing={importing} onPick={() => confirmOverwrite(t('share.importSelected'), run)} />
   );
@@ -183,6 +225,18 @@ export default function ImportExportView() {
         </p>
       </div>
 
+      <Section label={t('share.journalExport')} />
+      <div style={PANEL}>
+        <p style={HINT}>{t('share.exportJournalOnly')}</p>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {JOURNAL_EXPORT_FORMATS.map(fmt => (
+            <Btn key={fmt} variant={fmt === 'txt' ? 'solid' : 'ghost'} disabled={journalBusy} aria-label={t('share.exportAs', { format: `.${fmt}` })}
+              onClick={() => void runJournalExport(fmt)}>{`↓ .${fmt}`}</Btn>
+          ))}
+        </div>
+        <p style={{ fontSize: 11, color: 'var(--dim)', marginTop: 6, lineHeight: 1.4 }}>{t('share.perEntryHint')}</p>
+      </div>
+
       <Section label={t('share.importMode')} />
       <div style={PANEL}>
         <div style={{ display: 'flex', gap: 8 }}>
@@ -236,6 +290,8 @@ export default function ImportExportView() {
           </div>
         )}
       </div>
+
+      <ImportSection label={t('share.importJournalEntry')} hint={t('share.importJournalDesc')} action={t('share.pickFile')} importing={importing} onPick={importJournalFile} />
 
       {importOther(t('share.spImport'), t('share.spMergeDesc'), t('share.importFromSP'), () => handleImportSP({ ...ctx, control: beginImport(5) }))}
       {importOther(t('share.importOtherApps'), t('share.importOtherAppsDesc'), t('share.importFromOtherApp'), () => handleImportForeign({ ...ctx, control: beginImport(4) }))}

@@ -16,7 +16,9 @@ import { ViewHost } from './app/ViewHost';
 import { QuickFrontModal } from './app/QuickFrontModal';
 import { SyncDialogs } from './app/SyncDialogs';
 import { FarewellDialog } from './app/FarewellDialog';
+import { LockScreen } from './app/LockScreen';
 import { logError } from './utils/log';
+import { secretSet } from './utils/locks';
 import { dismissModNotice, startMods, useModStore } from './mods/modRuntime';
 
 function AppInner() {
@@ -25,11 +27,13 @@ function AppInner() {
   const [memberFocus, setMemberFocus] = useState<string | null>(null);
   const [mapFocus, setMapFocus] = useState<string | null>(null);
   const [showQuickFront, setShowQuickFront] = useState(false);
+  const [locked, setLocked] = useState(false);
   const [saveError, runSave, clearSaveError] = useSaveGuard();
   const loaded = useAppStore(s => s.loaded);
   const members = useAppStore(s => s.members);
   const front = useAppStore(s => s.front);
   const settings = useAppStore(s => s.settings);
+  const systemName = useAppStore(s => s.system.name);
   useUpdateCheck(loaded);
   const loadError = useStartup();
   useBackgroundServices();
@@ -37,6 +41,7 @@ function AppInner() {
   const syncPrompts = useSyncPrompts();
 
   const isSinglet = settings.accountMode === 'singlet';
+  const appLockOn = secretSet(settings.appLockHash, settings.appLockPassword);
   const viewTitle = useViewTitle(isSinglet);
   const selfMember = isSinglet
     ? findSelfMember(members, settings.selfMemberId)
@@ -90,9 +95,19 @@ function AppInner() {
     );
   }
 
+  if (locked && appLockOn) {
+    return (
+      <div className="app-shell">
+        <TitleBar isSinglet={isSinglet} viewTitle="" />
+        <LockScreen hash={settings.appLockHash} legacy={settings.appLockPassword} systemName={systemName} onUnlock={() => setLocked(false)} />
+      </div>
+    );
+  }
+
   let main = (
     <div className="app-shell">
-      <TitleBar isSinglet={isSinglet} viewTitle={view !== 'dashboard' ? viewTitle(view) : ''} hideViewTitle={view === 'chat'} onOpenProfile={() => setView('system-profile')} />
+      <TitleBar isSinglet={isSinglet} viewTitle={view !== 'dashboard' ? viewTitle(view) : ''} hideViewTitle={view === 'chat'} onOpenProfile={() => setView('system-profile')}
+        canLock={appLockOn} onLock={() => setLocked(true)} />
 
       <UpdateBanner />
 

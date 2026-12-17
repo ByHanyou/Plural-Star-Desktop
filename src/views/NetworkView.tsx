@@ -5,6 +5,7 @@ import { useMinuteTick } from '../hooks/useMinuteTick';
 import { Btn, Hint, Toggle, Section, Modal, ConfirmDialog, SrOnly } from '../components/ui';
 import { useNetwork } from '../network/useNetwork';
 import { NetworkManager } from '../network/NetworkManager';
+import { enteredCodeKind } from '../network/pairing';
 import { Friend } from '../network/types';
 import { friendNotifyLevel } from '../network/friendState';
 import type { MirrorServedFeature } from '../network/mirror/build';
@@ -62,6 +63,7 @@ export default function NetworkView() {
   const codeError = (kind: PairingKind, e: unknown): string => {
     const msg = errorMessage(e).toLowerCase();
     const sync = kind === 'device';
+    if (msg.includes('outdated app')) return t('network.codeFromOldApp');
     if (msg.includes('own')) return t(sync ? 'network.ownSyncCode' : 'network.ownCode');
     if (msg.includes('not found') || msg.includes('expired')) return t('network.notFound');
     if (isOfflineError(msg)) return t('network.publishFailed');
@@ -100,6 +102,11 @@ export default function NetworkView() {
 
   const onEnter = (kind: PairingKind, value: string, clear: () => void) => {
     if (!value.trim()) return;
+    const entered = enteredCodeKind(value);
+    if (entered && entered !== kind) {
+      setError(t(entered === 'device' ? 'network.syncCodeOnFriends' : 'network.friendCodeOnSync'));
+      return;
+    }
     if (cloudBlocksSync(kind)) return;
     if (kind === 'device') {
       setDirectionFor(value.trim());

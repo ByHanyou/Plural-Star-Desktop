@@ -6,6 +6,7 @@ import { Btn, Field, Toggle, Section, Modal, ConfirmDialog, ImageErrorDialog, Ta
 import { ColorCarousel } from '../../components/ColorCarousel';
 import { CustomHexEntry, ProfileBgChip, TransparentAvatarChip } from '../../components/CustomHexEntry';
 import { AvatarField, BannerField } from '../../components/ImageFields';
+import { MarkdownField } from '../../components/MarkdownField';
 import { TagEditor } from '../../components/TagEditor';
 import { useImagePick } from '../../hooks/useImagePick';
 import { useAppStore } from '../../store/appStore';
@@ -146,7 +147,7 @@ export default function MemberEditor({ member, isNew, onClose, onSave, onDelete,
             )}
 
             {(memberTab === 'main' || isNew) && (<>
-              <AvatarField member={f} onPick={() => pick('image', v => set('avatar', v))} onRemove={() => set('avatar', undefined)} onView={() => setViewPfp(true)} />
+              <AvatarField member={f} onPick={() => pick('image', v => set('avatar', v))} onRemove={() => set('avatar', undefined)} onView={() => setViewPfp(true)} onLinked={v => set('avatar', v)} />
               <BannerField banner={f.banner} pickLabel={t('memberProfile.changeBanner')} removeLabel={t('memberProfile.removeBanner')}
                 onPick={() => pick('banner', v => set('banner', v))} onRemove={() => set('banner', undefined)} />
 
@@ -190,7 +191,7 @@ export default function MemberEditor({ member, isNew, onClose, onSave, onDelete,
               <TagEditor tags={f.tags || []} onChange={tags => set('tags', tags)} placeholder={t('modal.memberTagPlaceholder')} suggestFrom={knownTags} input={tagInput} onInput={setTagInput} />
 
               <Section label={t('modal.descriptionBio')} />
-              <Field value={f.description} onChange={v => set('description', v)} placeholder={t('modal.descriptionPlaceholder')} ariaLabel={t('modal.descriptionBio')} multiline pictureTools />
+              <MarkdownField value={f.description} onChange={v => set('description', v)} placeholder={t('modal.descriptionPlaceholder')} ariaLabel={t('modal.descriptionBio')} members={f.isCustomFront ? undefined : members} />
 
               <Toggle label={t('modal.private')} description={t('modal.privateDesc')}
                 value={!!f.private} onChange={v => set('private', v)} />

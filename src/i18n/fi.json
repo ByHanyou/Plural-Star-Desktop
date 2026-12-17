@@ -270,6 +270,9 @@
     "codeCopied": "Kopioitu",
     "expiresIn": "Vanhenee {{time}} kuluttua",
     "notFound": "Koodia ei löytynyt — se on ehkä vanhentunut.",
+    "syncCodeOnFriends": "Tuo on synkronointikoodi. Sillä linkitetään omat laitteesi kohdassa ”Synkronoi laitteesi”. Lisää ystävä hänen ystäväkoodillaan.",
+    "friendCodeOnSync": "Tuo on ystäväkoodi. Se kuuluu kohtaan ”Lisää ystävä”. Linkitä oma laitteesi sen laitteen synkronointikoodilla.",
+    "codeFromOldApp": "Koodi on tehty Plural Starin vanhemmalla versiolla. Pyydä ystävääsi päivittämään sovellus ja lähettämään sinulle uusi koodi.",
     "waitingThem": "Odotetaan, että he syöttävät koodisi",
     "waitingYou": "He syöttivät koodisi — syötä heidän koodinsa yhdistääksesi",
     "needsRefriend": "He eivät ole enää yhteydessä sinuun. Poista tämä ystävä ja vaihtakaa koodit uudelleen.",
@@ -341,7 +344,41 @@
     "strokeCount_one": "{{count}} veto",
     "strokeCount_other": "{{count}} vetoa",
     "brushSizeN": "Siveltimen koko {{size}}",
-    "panHint": "Liiku piirtotaululla nuolinäppäimillä."
+    "panHint": "Liiku piirtotaululla nuolinäppäimillä.",
+    "voPlaceShape": "Sijoita {{shape}} tähän",
+    "voPlacedShape": "{{shape}} sijoitettu",
+    "voPolyPoint": "Lisää kulmapiste tähän",
+    "voPolyFinish": "Viimeistele monikulmio",
+    "voPolyPointAdded": "Kulmapiste lisätty",
+    "voFill": "Täytä kohdistimen kohdalla",
+    "voFillNone": "Tässä ei ole suljettua aluetta täytettäväksi.",
+    "voFilled": "Täytetty.",
+    "voStepValue": "Askel {{px}} pikseliä",
+    "voDrawUp": "Piirrä ylös",
+    "voDrawDown": "Piirrä alas",
+    "voDrawLeft": "Piirrä vasemmalle",
+    "voDrawRight": "Piirrä oikealle",
+    "voMoveUp": "Siirrä ylös",
+    "voMoveDown": "Siirrä alas",
+    "voMoveLeft": "Siirrä vasemmalle",
+    "voMoveRight": "Siirrä oikealle",
+    "voWhere": "Missä olen?",
+    "voRecenter": "Keskitä kynä",
+    "voCommands": "Komentoluettelo",
+    "voUp": "ylös",
+    "voDown": "alas",
+    "voLeft": "vasemmalle",
+    "voRight": "oikealle",
+    "voDrew": "Piirsi {{dir}} {{dist}}",
+    "voMoved": "Siirsi {{dir}} {{dist}}",
+    "voAt": "kohdassa {{h}}, {{v}}",
+    "voPosRight": "{{n}} oikealla",
+    "voPosLeft": "{{n}} vasemmalla",
+    "voPosDown": "{{n}} alhaalla",
+    "voPosUp": "{{n}} ylhäällä",
+    "voEdges": "{{left}} vasempaan reunaan, {{right}} oikeaan reunaan, {{top}} yläreunaan, {{bottom}} alareunaan",
+    "voRecentered": "Kynä keskitetty keskelle",
+    "voTwoParts": "{{a}}. {{b}}"
   },
   "systemMap": {
     "showColors": "Värit",
@@ -381,7 +418,14 @@
     "viewProfile": "Näytä profiili",
     "noneForMember": "Tällä jäsenellä ei ole vielä suhteita.",
     "zoomIn": "Lähennä",
-    "zoomOut": "Loitonna"
+    "zoomOut": "Loitonna",
+    "resetView": "Palauta näkymä",
+    "editRelationship": "Muokkaa suhdetta",
+    "directional": "Suunnattu",
+    "inverseName": "Käänteinen nimike",
+    "notePlaceholder": "Valinnainen muistiinpano…",
+    "depthN_one": "{{count}} yhteyden päässä",
+    "depthN_other": "{{count}} yhteyden päässä"
   },
   "relType": {
     "love": "Rakkaus",
@@ -485,7 +529,8 @@
     "addNamed": "Lisää: {{name}}",
     "labelColon": "{{label}}:",
     "moveUpNamed": "Siirrä ylös: {{name}}",
-    "moveDownNamed": "Siirrä alas: {{name}}"
+    "moveDownNamed": "Siirrä alas: {{name}}",
+    "exportItem": "Vie {{name}}"
   },
   "errorBoundary": {
     "title": "Jotain meni pieleen",
@@ -664,7 +709,28 @@
     "deleteConfirm1": "Haluatko varmasti poistaa tämän merkinnän?",
     "deleteConfirm2": "Tätä ei voi perua. Poistetaanko?",
     "deleteConfirm3": "Lopullinen vahvistus: poistetaanko pysyvästi?",
-    "deleteEntry": "Poista merkintä"
+    "deleteEntry": "Poista merkintä",
+    "editEntry": "Muokkaa",
+    "memberHistory": "Jäsenhistoria",
+    "noMembers": "Ei jäseniä vielä.",
+    "noActivity": "Ei tallennettua toimintaa jäsenelle {{name}}.",
+    "selectMember": "Valitse jäsen",
+    "totalTime": "Kokonaisaika",
+    "sessions": "Istunnot",
+    "topMood": "Yleisin Mieliala",
+    "topLocation": "Yleisin Sijainti",
+    "moodLocationChanged": "Mieliala ja Sijainti Muutettu",
+    "moodChanged": "Mieliala Muutettu",
+    "locationChanged": "Sijainti Muutettu",
+    "noteUpdated": "Muistiinpano Päivitetty",
+    "journalEntry": "Päiväkirjamerkintä",
+    "frontSwitch": "Front-vaihto",
+    "statusChange": "Tilan muutos",
+    "moodLocationChanged_tier": "Mieliala ja Sijainti Muutettu ({{tier}})",
+    "moodChanged_tier": "Mieliala Muutettu ({{tier}})",
+    "locationChanged_tier": "Sijainti Muutettu ({{tier}})",
+    "noteUpdated_tier": "Muistiinpano Päivitetty ({{tier}})",
+    "frontSwitch_tier": "Front-vaihto ({{tier}})"
   },
   "journal": {
     "locked": "Päiväkirja Lukittu",
@@ -699,7 +765,8 @@
     "templateBody": "Merkinnän Sisältö (esiasetus)",
     "pinnedLabel": "Kiinnitetty",
     "lockedLabel": "Lukittu",
-    "pinNamed": "Kiinnitä: {{title}}"
+    "pinNamed": "Kiinnitä: {{title}}",
+    "exportEntry": "Vie Merkintä"
   },
   "share": {
     "notValidSPExport": "Tämä tiedosto ei vaikuta olevan kelvollinen Simply Plural -vienti.",
@@ -817,11 +884,26 @@
     "backupFileSuffix": "varmuuskopio",
     "errUnexpected": "Jotain meni pieleen. Tarkista tiedosto ja yritä uudelleen.",
     "importProgressCount": "{{done}}/{{total}}",
-    "pkImportToken": "PluralKit-tuonti (tunnus)"
+    "pkImportToken": "PluralKit-tuonti (tunnus)",
+    "exportAs": "Vie muodossa {{format}}",
+    "exportTitleLine": "Otsikko: {{title}}",
+    "exportDateLine": "Päivämäärä: {{date}}",
+    "exportAuthorsLine": "Kirjoittajat: {{authors}}",
+    "journalExport": "Päiväkirjan vienti",
+    "exportJournalOnly": "Vie vain päiväkirjamerkinnät.",
+    "perEntryHint": "Merkintäkohtainen vienti: napauta ↑-kuvaketta päiväkirjakortissa.",
+    "exportFailed": "Vienti epäonnistui",
+    "importJournalEntry": "Tuo päiväkirjamerkintä",
+    "importJournalDesc": "Tuo .txt-, .md- tai .json-tiedosto uudeksi merkinnäksi.",
+    "pickFile": "↑ Valitse tuotava tiedosto",
+    "backupLooksLike": "Tämä näyttää varmuuskopiotiedostolta. Käytä Palauta varmuuskopio sen sijaan.",
+    "unsupportedFormat": "Tukematon muoto \".{{ext}}\". Tuetut: .txt, .md, .json",
+    "importedAsEntry": "\"{{title}}\" tuotu uudeksi päiväkirjamerkinnäksi."
   },
   "hub": {
     "supportPS": "Tue Plural Staria",
-    "supportPSBlurb": "Buy Me a Coffee",
+    "supportOriginalDev": "Tue PS:n alkuperäistä kehittäjää",
+    "supportNewDev": "Tue PS:n uutta kehittäjää",
     "overlapMore": "+{{count}} lisää",
     "addHistoryDesc": "Lisää takautuva front-historiamerkintä manuaalisesti.",
     "startTime": "Aloitusaika",
@@ -857,11 +939,13 @@
     "discordBlurb": "Yhteisöchat ja tuki",
     "modManager": "Modien hallinta",
     "modManagerBlurb": "SparkleScript-modit",
-    "overlapEntry": "{{names}} ({{time}})"
+    "overlapEntry": "{{names}} ({{time}})",
+    "editEntry": "Muokkaa merkintää"
   },
   "editor": {
     "urlPlaceholder": "URL tähän",
-    "textPlaceholder": "teksti"
+    "textPlaceholder": "teksti",
+    "linkUrl": "url"
   },
   "markdown": {
     "toolImageLeft": "Kuva vasemmalla, teksti oikealla",
@@ -879,7 +963,13 @@
     "toolBoldShort": "B",
     "toolItalicShort": "I",
     "toolStrikeShort": "S",
-    "toolH1Short": "H"
+    "toolH1Short": "H",
+    "toolH2": "Otsikko 2",
+    "toolH3": "Otsikko 3",
+    "toolLink": "Linkki",
+    "toolImage": "Kuva",
+    "toolNumbered": "Numeroitu luettelo",
+    "toolDivider": "Erotin"
   },
   "modal": {
     "appFont": "Sovelluksen fontti",
@@ -977,7 +1067,14 @@
     "facetName": "Puolen nimi",
     "nickname": "Lempinimi",
     "noteOptional": "Muistiinpano (valinnainen)",
-    "updateFront": "Päivitä front"
+    "updateFront": "Päivitä front",
+    "linkPfp": "Linkitä kuva",
+    "appLockPassword": "Sovelluksen lukitussalasana",
+    "appLockPasswordDesc": "Napauta sovelluksen yläreunan lukkokuvaketta lukitaksesi. Tätä salasanaa kysytään lukituksen avaamiseen.",
+    "appLockPasswordPlaceholder": "Salasana sovelluksen lukituksen avaamiseen",
+    "dateOrder": "Päivämäärän järjestys",
+    "addAppLockPassword": "Lisää sovelluksen lukitussalasana",
+    "removeAppLockPassword": "Poista sovelluksen lukitussalasana"
   },
   "notification": {
     "mood": "Mieliala: {{mood}}",
@@ -989,7 +1086,25 @@
     "coConscious": "Rinnakkais-Tietoinen: {{names}}",
     "cfShort": "RF: {{names}}",
     "ccShort": "RT: {{names}}",
-    "tierLine": "{{tier}}: {{names}}"
+    "tierLine": "{{tier}}: {{names}}",
+    "chatPingTitle": "◆ {{speaker}} pingasi sinua kanavalla #{{channel}}",
+    "chatPingBody": "{{preview}}",
+    "chatPingBodyEmpty": "Napauta nähdäksesi viestin.",
+    "frontCheck": "Front-muistutus",
+    "frontCheckDesc": "Säännöllinen ilmoitus frontin tarkistamiseen.",
+    "statusCheck": "Tilan tarkistus",
+    "statusCheckDesc": "Muistuta minua päivittämään tilani.",
+    "whatsYourStatus": "Mikä on tilasi juuri nyt?",
+    "frontCheckOff": "Pois",
+    "everyNHours_other": "{{count}}h välein",
+    "everyNHours_one": "Tunnin välein",
+    "whosFronting": "Kuka on nyt frontissa?",
+    "noteboard": "Postilaatikon ilmoitukset",
+    "noteboardDesc": "Ilmoita minulle, kun frontissa olevalla jäsenellä on lukematonta postia Postilaatikossaan.",
+    "noteboardUnreadTitle_one": "◇ {{count}} lukematon merkintä",
+    "noteboardUnreadTitle_other": "◇ {{count}} lukematonta merkintää",
+    "noteboardUnreadLine_one": "{{name}}: {{count}} uusi merkintä",
+    "noteboardUnreadLine_other": "{{name}}: {{count}} uutta merkintää"
   },
   "language": {
     "it": "Italiano",
@@ -1146,7 +1261,17 @@
     "reactionCount": "Reaktio {{emoji}}, {{count}}",
     "replyingToName": "Vastataan: {{name}}",
     "cancelReply": "Peruuta vastaus",
-    "cancelEdit": "Peruuta muokkaus"
+    "cancelEdit": "Peruuta muokkaus",
+    "ping": "Pingaa",
+    "imagePreview": "[kuva]",
+    "archiveChannelMsg": "Vie viestit ja arkistoi tämä kanava?",
+    "archiveClose": "Arkistoi ja sulje",
+    "archiveFresh": "Arkistoi ja jatka uutena",
+    "archived": "Arkistoitu",
+    "archivedMsg": "Kanava arkistoitu. Vienti tallennettu nimellä {{filename}}.",
+    "archivedFreshMsg": "Viestit arkistoitu nimellä {{filename}}. Kanava tyhjennetty.",
+    "fileTooLarge": "Liitteen enimmäiskoko on {{mb}} Mt.",
+    "imageFailed": "Kuva epäonnistui"
   },
   "noteboard": {
     "title": "Muistitaulu",
@@ -1360,5 +1485,25 @@
     "errGuide": "SparkleScript-opasta ei voitu avata.",
     "loadOrder": "Modit latautuvat ylhäältä alas. Ota uusi järjestys käyttöön valitsemalla Tallenna ja lataa uudelleen.",
     "saveReload": "Tallenna ja lataa uudelleen"
+  },
+  "a11y": {
+    "lockApp": "Lukitse sovellus"
+  },
+  "dateOrder": {
+    "auto": "Automaattinen",
+    "dmy": "Päivä Kuukausi Vuosi",
+    "mdy": "Kuukausi Päivä Vuosi",
+    "ymd": "Vuosi Kuukausi Päivä"
+  },
+  "lock": {
+    "locked": "Lukittu",
+    "password": "Salasana",
+    "passwordPlaceholder": "Syötä salasana",
+    "subtitle": "Syötä salasanasi jatkaaksesi.",
+    "unlock": "Avaa lukitus",
+    "wrongPassword": "Väärä salasana."
+  },
+  "mention": {
+    "pickMember": "Mainitse jäsen"
   }
 }

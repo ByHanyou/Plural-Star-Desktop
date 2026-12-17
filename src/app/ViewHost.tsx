@@ -16,6 +16,7 @@ import ChatView from '../views/ChatView';
 import CustomFieldsView from '../views/CustomFieldsView';
 import PollsView from '../views/PollsView';
 import CreditsView from '../views/CreditsView';
+import SupportView from '../views/SupportView';
 import SystemManagerView from '../views/SystemManagerView';
 import RetroHistoryView from '../views/RetroHistoryView';
 import StatusView from '../views/StatusView';
@@ -73,6 +74,7 @@ export function ViewHost({ view, isSinglet, selfMember, selfId, statuses, member
     case 'custom-fields': return <CustomFieldsView />;
     case 'polls': return <PollsView />;
     case 'credits': return <CreditsView />;
+    case 'support': return <SupportView />;
     case 'network': return <NetworkView />;
     case 'mailbox': return <MailboxView />;
     case 'whiteboard': return <WhiteboardView />;

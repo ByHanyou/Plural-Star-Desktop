@@ -11,6 +11,7 @@ import { useImagePick } from '../hooks/useImagePick';
 import { useSaveGuard } from '../hooks/useSaveGuard';
 import { CustomHexEntry, ProfileBgChip, TransparentAvatarChip } from '../components/CustomHexEntry';
 import { MarkdownText } from '../components/MarkdownText';
+import { MarkdownField } from '../components/MarkdownField';
 
 type SubTab = 'profile' | 'statuses';
 
@@ -24,6 +25,7 @@ interface Props {
 
 export default function ProfileView({ member, statuses, onEnsureSelf }: Props) {
   const front = useAppStore(s => s.front);
+  const members = useAppStore(s => s.members);
   const { t } = useTranslation();
   const [subTab, setSubTab] = useState<SubTab>('profile');
   const [editingProfile, setEditingProfile] = useState<Member | null>(null);
@@ -159,7 +161,7 @@ export default function ProfileView({ member, statuses, onEnsureSelf }: Props) {
             <Btn variant="solid" disabled={!f.name.trim()} onClick={() => void saveProfile()}>{t('common.save')}</Btn>
           </div>
         }>
-        <AvatarField member={f} onPick={() => pick('image', v => set('avatar', v))} onRemove={() => set('avatar', undefined)} />
+        <AvatarField member={f} onPick={() => pick('image', v => set('avatar', v))} onRemove={() => set('avatar', undefined)} onLinked={v => set('avatar', v)} />
         <BannerField banner={f.banner} pickLabel={t('memberProfile.changeBanner')} removeLabel={t('memberProfile.removeBanner')}
           onPick={() => pick('banner', v => set('banner', v))} onRemove={() => set('banner', undefined)} />
 
@@ -170,7 +172,7 @@ export default function ProfileView({ member, statuses, onEnsureSelf }: Props) {
         <ColorCarousel value={f.color} onChange={v => set('color', v)} />
         <CustomHexEntry value={f.color} onApply={v => set('color', v)}
           leading={<><TransparentAvatarChip value={!!f.avatarTransparent} onChange={v => set('avatarTransparent', v)} /><ProfileBgChip color={f.color} value={!!f.profileBg} onChange={v => set('profileBg', v)} /></>} />
-        <Field label={t('modal.descriptionBio')} value={f.description} onChange={v => set('description', v)} placeholder={t('modal.descriptionPlaceholder')} multiline pictureTools />
+        <MarkdownField label={t('modal.descriptionBio')} value={f.description} onChange={v => set('description', v)} placeholder={t('modal.descriptionPlaceholder')} members={members} />
       </Modal>
 
       <Modal open={!!editingStatus} title={isNewStatus ? t('status.add') : t('status.edit')} onClose={() => setEditingStatus(null)}
@@ -196,7 +198,7 @@ export default function ProfileView({ member, statuses, onEnsureSelf }: Props) {
         <Field label={t('modal.proxy')} value={f.proxy || ''} onChange={v => set('proxy', normalizeMemberProxy(v))} placeholder={t('modal.proxyPlaceholder')} />
         <Section label={t('modal.color')} />
         <ColorCarousel value={f.color} onChange={v => set('color', v)} />
-        <Field label={t('modal.descriptionBio')} value={f.description} onChange={v => set('description', v)} multiline pictureTools />
+        <MarkdownField label={t('modal.descriptionBio')} value={f.description} onChange={v => set('description', v)} />
         <Toggle label={t('modal.private')} description={t('modal.privateDesc')}
           value={!!f.private} onChange={v => set('private', v)} />
       </Modal>

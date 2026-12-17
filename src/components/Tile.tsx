@@ -12,7 +12,7 @@ export function Tile({ glyph, title, onClick, center = false, action, children }
   onClick: () => void;
   center?: boolean;
   action?: { label: string; onClick: () => void };
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }) {
   return (
     <div className={center ? 'tile tile--center' : 'tile'} {...(action ? { onClick } : clickable(onClick))}>

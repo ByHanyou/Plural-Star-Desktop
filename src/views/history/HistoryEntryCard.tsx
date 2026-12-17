@@ -17,12 +17,13 @@ function MemberChip({ member: m }: { member: Member }) {
   );
 }
 
-export function HistoryEntryCard({ entry, end, getMember, chipIds, showCoTiers, onDelete }: {
+export function HistoryEntryCard({ entry, end, getMember, chipIds, showCoTiers, onEdit, onDelete }: {
   entry: HistoryEntry;
   end: number | null;
   getMember: (id: string) => Member | undefined;
   chipIds: string[];
   showCoTiers: boolean;
+  onEdit: () => void;
   onDelete: () => void;
 }) {
   const { t } = useTranslation();
@@ -57,7 +58,11 @@ export function HistoryEntryCard({ entry, end, getMember, chipIds, showCoTiers, 
 
       <TierDetailLine tier={historyTier(entry, 'primary')} style={{ marginTop: 6 }} />
 
-      <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 4 }}>
+      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, marginTop: 4 }}>
+        <button type="button" style={{ ...linkButton('var(--accent)'), opacity: 0.8, padding: '2px 6px' }}
+          aria-label={`${t('history.editEntry')}: ${fmtTime(entry.startTime)}`} onClick={onEdit}>
+          {t('history.editEntry')}
+        </button>
         <button type="button" style={{ ...linkButton('var(--danger)'), opacity: 0.6, padding: '2px 6px' }}
           aria-label={t('history.deleteEntryAt', { time: fmtTime(entry.startTime) })} onClick={onDelete}>
           {t('history.deleteEntry')}

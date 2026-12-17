@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import {
   Member, Relationship, RelationshipTypeDef, uid,
   allRelationshipTypes, relationshipDegrees,
-  DEFAULT_REL_COLOR, getInitials, relTypeLabel, relationshipRoleOfOther, relationshipHops,
+  DEFAULT_REL_COLOR, getInitials, relTypeLabel, relTypeInverseLabel, relationshipRoleOfOther, relationshipHops,
   findDuplicateRelationship, upsertRelationshipType, removeRelationshipType, isRosterMember, isFacetMember, membersByIds,
 } from '../utils';
 import { saveData } from '../store/actions';
@@ -15,6 +15,11 @@ import { useAppStore } from '../store/appStore';
 import { initialOn } from '../theme';
 import { useSaveGuard } from '../hooks/useSaveGuard';
 import { useMapLayout } from './systemMap/useMapLayout';
+
+const PICTURE_NODE_CAP = 250;
+
+type MapDepth = 1 | 2 | 3;
+const DEPTHS: MapDepth[] = [1, 2, 3];
 
 interface Props {
   onViewMember?: (id: string) => void;
@@ -47,8 +52,10 @@ export default function SystemMapView({ onViewMember, focusMemberId }: Props) {
   const customTypes = useAppStore(s => s.relationshipTypes);
   const mapIds = useAppStore(s => s.systemMapMembers);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [depth, setDepth] = useState<MapDepth>(1);
   const [saveError, run, clearSaveError] = useSaveGuard();
   const mapId = useId();
+  const clipId = `${mapId.replace(/[^A-Za-z0-9_-]/g, '')}-pic`;
   const [focusedNode, setFocusedNode] = useState<string | null>(null);
 
   const [showAddMember, setShowAddMember] = useState(false);
@@ -81,7 +88,11 @@ export default function SystemMapView({ onViewMember, focusMemberId }: Props) {
   const mapMembers = useMemo(() => membersByIds(mapIds, memberById).filter(m => (isRosterMember(m) || isFacetMember(m)) && (showArchived || !m.archived) && (showFacets || !m.isFacet)), [mapIds, memberById, showArchived, showFacets]);
   const mapIdSet = useMemo(() => new Set(mapIds), [mapIds]);
   const visibleIdSet = useMemo(() => new Set(mapMembers.map(m => m.id)), [mapMembers]);
-  const { svgRef, pos, extX, extY, lastDragMovedRef, onNodePointerDown, onNodePointerMove, onNodePointerUp, nudgeNode } = useMapLayout(mapMembers, lockPositions, run);
+  const showPictures = mapMembers.length <= PICTURE_NODE_CAP;
+  const {
+    svgRef, pos, viewBox, lastDragMovedRef, onNodePointerDown, onNodePointerMove, onNodePointerUp, nudgeNode,
+    onMapPointerDown, onMapPointerMove, onMapPointerUp, zoomIn, zoomOut, resetView,
+  } = useMapLayout(mapMembers, lockPositions, run);
   const mapRels = useMemo(() => relationships.filter(r => visibleIdSet.has(r.fromId) && visibleIdSet.has(r.toId)), [relationships, visibleIdSet]);
 
   const typeLabel = (td: RelationshipTypeDef): string => relTypeLabel(td, t);
@@ -97,14 +108,26 @@ export default function SystemMapView({ onViewMember, focusMemberId }: Props) {
 
   const addRelationship = async () => {
     if (!relEditor) return;
-    const { from, toIds, typeId, note } = relEditor;
+    const { from, toIds, typeId, note, editId } = relEditor;
     const targets = [...new Set(toIds)].filter(id => id && id !== from);
     if (!from || targets.length === 0) { setRelEditor(null); return; }
     const td = typeById.get(typeId);
+    const trimmedNote = note.trim() || undefined;
+    const editRel = editId ? relationships.find(r => r.id === editId) : undefined;
+    if (editRel) {
+      const to = targets[0];
+      if (findDuplicateRelationship(relationships, td, typeId, from, to, editRel.id)) { setRelDup(true); return; }
+      const entry: Relationship = { id: editRel.id, fromId: from, toId: to, typeId, note: trimmedNote, createdAt: editRel.createdAt };
+      if (!(await saveRelationships(relationships.map(r => (r.id === editRel.id ? entry : r))))) return;
+      const editAdds = [from, to].filter(id => !mapIdSet.has(id));
+      if (editAdds.length > 0 && !(await saveMapIds([...mapIds, ...editAdds]))) return;
+      setRelEditor(null);
+      return;
+    }
     const fresh = targets.filter(to => !findDuplicateRelationship(relationships, td, typeId, from, to));
     if (fresh.length === 0) { setRelDup(true); return; }
     const nowTs = Date.now();
-    const entries: Relationship[] = fresh.map(to => ({ id: uid(), fromId: from, toId: to, typeId, note: note || undefined, createdAt: nowTs }));
+    const entries: Relationship[] = fresh.map(to => ({ id: uid(), fromId: from, toId: to, typeId, note: trimmedNote, createdAt: nowTs }));
     if (!(await saveRelationships([...relationships, ...entries]))) return;
     const mapAdds = [from, ...fresh].filter(id => !mapIdSet.has(id));
     if (mapAdds.length > 0 && !(await saveMapIds([...mapIds, ...mapAdds]))) return;
@@ -113,7 +136,8 @@ export default function SystemMapView({ onViewMember, focusMemberId }: Props) {
 
   const saveTypeDraft = async () => {
     if (typeDraft && typeDraft.name.trim()) {
-      const fields = { name: typeDraft.name.trim(), inverseName: typeDraft.inverseName || undefined, directional: typeDraft.directional, color: typeDraft.color };
+      const name = typeDraft.name.trim();
+      const fields = { name, inverseName: typeDraft.directional ? (typeDraft.inverseName.trim() || name) : undefined, directional: typeDraft.directional, color: typeDraft.color };
       if (!(await saveCustomTypes(upsertRelationshipType(customTypes, typeDraft.id, fields)))) return;
     }
     setTypeDraft(null);
@@ -151,14 +175,23 @@ export default function SystemMapView({ onViewMember, focusMemberId }: Props) {
           {t('systemMap.emptyMap')}
         </div>
       ) : (
-        <div style={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 12, overflow: 'hidden' }}>
-          <svg ref={svgRef} role="group" aria-label={t('systemMap.title')} viewBox={`${-extX} ${-extY} ${extX * 2} ${extY * 2}`} style={{ width: '100%', display: 'block' }} onClick={() => { if (lastDragMovedRef.current) { lastDragMovedRef.current = false; return; } setSelectedId(null); }}>
+        <div style={{ position: 'relative', background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 12, overflow: 'hidden' }}>
+          <svg ref={svgRef} role="group" aria-label={t('systemMap.title')} viewBox={viewBox} style={{ width: '100%', display: 'block', cursor: 'grab' }}
+            onPointerDown={onMapPointerDown} onPointerMove={onMapPointerMove} onPointerUp={onMapPointerUp}
+            onClick={() => { if (lastDragMovedRef.current) { lastDragMovedRef.current = false; return; } setSelectedId(null); }}>
+            {showPictures && (
+              <defs>
+                <clipPath id={clipId} clipPathUnits="objectBoundingBox">
+                  <circle cx={0.5} cy={0.5} r={0.5} />
+                </clipPath>
+              </defs>
+            )}
             {mapRels.map(r => {
               const a = pos.get(r.fromId), b = pos.get(r.toId);
               if (!a || !b) return null;
               const da = dist?.get(r.fromId);
               const db = dist?.get(r.toId);
-              const active = da !== undefined && db !== undefined && Math.abs(da - db) === 1;
+              const active = da !== undefined && db !== undefined && da <= depth && db <= depth && Math.abs(da - db) === 1;
               const ty = typeById.get(r.typeId);
               const color = (selectedId ? active : false) || colorAll ? (ty?.color || DEFAULT_REL_COLOR) : DEFAULT_REL_COLOR;
               const opacity = !selectedId ? 0.5 : active ? 0.95 : 0.12;
@@ -168,8 +201,12 @@ export default function SystemMapView({ onViewMember, focusMemberId }: Props) {
               const p = pos.get(mem.id);
               if (!p) return null;
               const d = dist?.get(mem.id);
-              const dim = selectedId && d === undefined && mem.id !== selectedId;
+              const dim = selectedId && (d === undefined || d > depth) && mem.id !== selectedId;
               const isSel = mem.id === selectedId;
+              const nodeR = isSel ? 26 : 22;
+              const ring = isSel ? 3 : 1.5;
+              const inner = nodeR - ring / 2;
+              const pic = showPictures ? mem.avatar : undefined;
               return (
                 <g key={mem.id} style={{ cursor: 'pointer' }} opacity={dim ? 0.3 : mem.archived ? 0.55 : 1}
                   role="button" tabIndex={0} aria-label={nodeLabel(mem, d)} aria-pressed={isSel}
@@ -181,12 +218,15 @@ export default function SystemMapView({ onViewMember, focusMemberId }: Props) {
                   onPointerMove={onNodePointerMove}
                   onPointerUp={onNodePointerUp}
                   onClick={e => { e.stopPropagation(); if (lastDragMovedRef.current) { lastDragMovedRef.current = false; return; } setSelectedId(isSel ? null : mem.id); }}>
-                  <circle cx={p.x} cy={p.y} r={isSel ? 26 : 22} fill={mem.color || 'var(--accent)'}
-                    stroke={isSel ? '#fff' : 'rgba(255,255,255,0.25)'} strokeWidth={isSel ? 3 : 1.5} />
-                  {focusedNode === mem.id && (
-                    <circle cx={p.x} cy={p.y} r={(isSel ? 26 : 22) + 5} fill="none" stroke="var(--accent)" strokeWidth={2} />
+                  <circle cx={p.x} cy={p.y} r={nodeR} fill={pic && mem.avatarTransparent ? 'var(--card)' : mem.color || 'var(--accent)'}
+                    stroke={isSel ? '#fff' : 'rgba(255,255,255,0.25)'} strokeWidth={ring} />
+                  {pic && (
+                    <image href={pic} x={p.x - inner} y={p.y - inner} width={inner * 2} height={inner * 2} preserveAspectRatio="xMidYMid slice" clipPath={`url(#${clipId})`} />
                   )}
-                  <text x={p.x} y={p.y + 4} textAnchor="middle" fontSize={12} fontWeight={700} fill={initialOn(mem.color)}>{getInitials(mem.name)}</text>
+                  {focusedNode === mem.id && (
+                    <circle cx={p.x} cy={p.y} r={nodeR + 5} fill="none" stroke="var(--accent)" strokeWidth={2} />
+                  )}
+                  {!pic && <text x={p.x} y={p.y + 4} textAnchor="middle" fontSize={12} fontWeight={700} fill={initialOn(mem.color)}>{getInitials(mem.name)}</text>}
                   <text x={p.x} y={p.y + 40} textAnchor="middle" fontSize={11} fill="var(--text)">{mem.name}</text>
                   {selectedId && d !== undefined && d > 0 && (
                     <text x={p.x + 20} y={p.y - 18} textAnchor="middle" fontSize={10} fontWeight={700} fill="var(--accent)">{d}</text>
@@ -195,6 +235,11 @@ export default function SystemMapView({ onViewMember, focusMemberId }: Props) {
               );
             })}
           </svg>
+          <div style={{ position: 'absolute', top: 10, right: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <button className="btn btn--ghost" style={{ background: 'var(--card)' }} aria-label={t('systemMap.zoomIn')} title={t('systemMap.zoomIn')} onClick={zoomIn}>＋</button>
+            <button className="btn btn--ghost" style={{ background: 'var(--card)' }} aria-label={t('systemMap.zoomOut')} title={t('systemMap.zoomOut')} onClick={zoomOut}>－</button>
+            <button className="btn btn--ghost" style={{ background: 'var(--card)' }} aria-label={t('systemMap.resetView')} title={t('systemMap.resetView')} onClick={resetView}>⟲</button>
+          </div>
           <SrOnly id={`${mapId}-movehint`}>{t('systemMap.moveHint')}</SrOnly>
         </div>
       )}
@@ -202,6 +247,12 @@ export default function SystemMapView({ onViewMember, focusMemberId }: Props) {
       {selected && (
         <div style={{ marginTop: 12, background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 12, padding: 14 }}>
           <div style={{ display: 'flex', gap: 8, marginBottom: 10, flexWrap: 'wrap' }}>
+            <div role="group" style={{ display: 'flex', gap: 4 }}>
+              {DEPTHS.map(d => (
+                <button key={d} type="button" aria-pressed={depth === d} aria-label={t('systemMap.depthN', { count: d })} title={t('systemMap.depthN', { count: d })}
+                  onClick={() => setDepth(d)} className={depth === d ? 'btn btn--solid' : 'btn btn--ghost'}>{d}</button>
+              ))}
+            </div>
             {onViewMember && <Btn variant="ghost" onClick={() => onViewMember(selected.id)}>{t('systemMap.viewProfile')}</Btn>}
             <Btn variant="ghost" onClick={() => { void saveMapIds(mapIds.filter(id => id !== selected.id)); setSelectedId(null); }}>{t('systemMap.removeFromMap')}</Btn>
             <Btn variant="ghost" onClick={() => setSelectedId(null)}>{t('common.close')}</Btn>
@@ -221,8 +272,13 @@ export default function SystemMapView({ onViewMember, focusMemberId }: Props) {
               <div key={r.id} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '5px 0', borderTop: '1px solid var(--border)' }}>
                 <span style={{ width: 8, height: 8, borderRadius: 4, background: ty?.color || DEFAULT_REL_COLOR }} />
                 <span style={{ fontSize: 12, color: 'var(--dim)', minWidth: 70 }}>{relationshipRoleOfOther(ty, r, selected.id, t)}</span>
-                <span style={{ flex: 1, fontSize: 13, color: 'var(--text)', cursor: onViewMember ? 'pointer' : 'default' }}
-                  {...(onViewMember ? clickable(() => onViewMember(otherId), other?.name) : {})}>{other?.name || '?'}</span>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <span style={{ fontSize: 13, color: 'var(--text)', cursor: onViewMember ? 'pointer' : 'default' }}
+                    {...(onViewMember ? clickable(() => onViewMember(otherId), other?.name) : {})}>{other?.name || '?'}</span>
+                  {r.note && <div style={{ fontSize: 11, color: 'var(--muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.note}</div>}
+                </div>
+                <button onClick={() => setRelEditor({ from: r.fromId, toIds: [r.toId], typeId: r.typeId, note: r.note || '', editId: r.id })}
+                  aria-label={`${t('systemMap.editRelationship')}: ${other?.name || '?'}`} style={linkButton('var(--accent)')}>{t('common.edit')}</button>
                 <button onClick={() => setConfirmDelRel(r.id)} aria-label={t('systemMap.deleteRelationshipWith', { name: other?.name || '?' })} style={linkButton('var(--danger)', 12)}>✕</button>
               </div>
             );
@@ -233,18 +289,22 @@ export default function SystemMapView({ onViewMember, focusMemberId }: Props) {
       <AddToMapModal open={showAddMember} members={off} facets={offFacets} onClose={() => setShowAddMember(false)}
         onAdd={id => { void saveMapIds([...mapIds, id]); setShowAddMember(false); }} />
 
-      <RelationshipEditor draft={relEditor} onChange={setRelEditor} onSave={() => void addRelationship()} onClose={() => setRelEditor(null)}
+      <RelationshipEditor draft={relEditor} onChange={setRelEditor} onSave={() => void addRelationship()} onClose={() => setRelEditor(null)} onDelete={setConfirmDelRel}
         fromIds={[...mapIds, ...off.map(m => m.id), ...offFacets.map(m => m.id)]}
         toMembers={[...membersByIds(mapIds, memberById), ...off]} toFacets={offFacets}
         memberById={memberById} types={types} duplicate={relDup} />
 
       <TypesModal open={showTypes} types={types} onClose={() => setShowTypes(false)} onNew={() => setTypeDraft(newTypeDraft())}
-        onEdit={ty => setTypeDraft(typeDraftOf(ty, typeLabel(ty)))} onDelete={setConfirmDelType} />
+        onEdit={ty => setTypeDraft(typeDraftOf(ty, typeLabel(ty), relTypeInverseLabel(ty, t)))} onDelete={setConfirmDelType} />
 
       <TypeDraftModal draft={typeDraft} onChange={setTypeDraft} onSave={() => void saveTypeDraft()} onClose={() => setTypeDraft(null)} />
 
       <ConfirmDialog open={!!confirmDelRel} title={t('systemMap.deleteRelationship')} message={t('systemMap.deleteRelationshipMsg')}
-        danger onConfirm={() => { if (confirmDelRel) void saveRelationships(relationships.filter(r => r.id !== confirmDelRel)); setConfirmDelRel(null); }}
+        danger onConfirm={() => {
+          if (confirmDelRel) void saveRelationships(relationships.filter(r => r.id !== confirmDelRel));
+          if (relEditor?.editId === confirmDelRel) setRelEditor(null);
+          setConfirmDelRel(null);
+        }}
         onCancel={() => setConfirmDelRel(null)} />
 
       <ConfirmDialog open={!!confirmDelType} title={t('systemMap.deleteType')} message={t('systemMap.deleteTypeMsg')}

@@ -269,6 +269,9 @@
     "codeCopied": "Đã sao chép",
     "expiresIn": "Hết hạn sau {{time}}",
     "notFound": "Không tìm thấy mã — có thể đã hết hạn.",
+    "syncCodeOnFriends": "Đó là mã đồng bộ. Mã này dùng để liên kết các thiết bị của chính bạn trong \"Đồng bộ các thiết bị của bạn\". Để thêm bạn, hãy dùng mã kết bạn của họ.",
+    "friendCodeOnSync": "Đó là mã kết bạn. Hãy nhập mã này trong \"Thêm bạn\". Để liên kết thiết bị của chính bạn, hãy dùng mã đồng bộ từ thiết bị đó.",
+    "codeFromOldApp": "Mã đó được tạo từ phiên bản cũ của Plural Star. Hãy nhờ bạn của bạn cập nhật ứng dụng và gửi cho bạn mã mới.",
     "waitingThem": "Đang chờ họ nhập mã của bạn",
     "waitingYou": "Họ đã nhập mã của bạn — nhập mã của họ để kết nối",
     "needsRefriend": "Họ không còn kết nối với bạn. Hãy xóa bạn bè này và trao đổi mã lại.",
@@ -374,7 +377,8 @@
     "notInExport": "Không có trong bản xuất",
     "ok": "OK",
     "errorCode": "Mã lỗi: {{code}}",
-    "search": "Tìm kiếm…"
+    "search": "Tìm kiếm…",
+    "exportItem": "Xuất {{name}}"
   },
   "errorBoundary": {
     "title": "Đã xảy ra lỗi",
@@ -549,7 +553,28 @@
     "deleteConfirm1": "Bạn có chắc muốn xóa mục này?",
     "deleteConfirm2": "Không thể hoàn tác. Thật sự xóa?",
     "deleteConfirm3": "Xác nhận lần cuối: xóa vĩnh viễn mục này?",
-    "allMembers": "Tất cả thành viên"
+    "allMembers": "Tất cả thành viên",
+    "memberHistory": "Lịch sử Thành viên",
+    "noMembers": "Chưa thêm thành viên nào.",
+    "noActivity": "Chưa có hoạt động nào được ghi lại cho {{name}}.",
+    "selectMember": "Chọn một thành viên",
+    "totalTime": "Tổng Thời gian",
+    "sessions": "Phiên",
+    "topMood": "Tâm trạng Hàng đầu",
+    "topLocation": "Vị trí Hàng đầu",
+    "moodLocationChanged": "Đã đổi Tâm trạng và Vị trí",
+    "moodChanged": "Đã đổi Tâm trạng",
+    "locationChanged": "Đã đổi Vị trí",
+    "noteUpdated": "Đã cập nhật Ghi chú",
+    "journalEntry": "Bài Nhật ký",
+    "frontSwitch": "Chuyển Front",
+    "statusChange": "Thay đổi Trạng thái",
+    "editEntry": "Sửa",
+    "moodLocationChanged_tier": "Đã đổi Tâm trạng và Vị trí ({{tier}})",
+    "moodChanged_tier": "Đã đổi Tâm trạng ({{tier}})",
+    "locationChanged_tier": "Đã đổi Vị trí ({{tier}})",
+    "noteUpdated_tier": "Đã cập nhật Ghi chú ({{tier}})",
+    "frontSwitch_tier": "Chuyển Front ({{tier}})"
   },
   "journal": {
     "locked": "Nhật ký Đã khóa",
@@ -584,7 +609,8 @@
     "templateBody": "Nội dung Bài (đặt sẵn)",
     "pinnedLabel": "Đã ghim",
     "lockedLabel": "Đã khóa",
-    "pinNamed": "Ghim {{title}}"
+    "pinNamed": "Ghim {{title}}",
+    "exportEntry": "Xuất Bài"
   },
   "share": {
     "notValidSPExport": "Tệp này có vẻ không phải bản xuất Simply Plural hợp lệ.",
@@ -696,11 +722,26 @@
     "journalCount": "{{count}} bài nhật ký",
     "membersCountSimple": "{{count}} thành viên",
     "restoreDesc": "Tải một bản sao lưu đã xuất trước đó.",
-    "spMergeDesc": "Gộp dữ liệu sao lưu Simply Plural vào hệ thống hiện tại của bạn."
+    "spMergeDesc": "Gộp dữ liệu sao lưu Simply Plural vào hệ thống hiện tại của bạn.",
+    "journalExport": "Xuất Nhật ký",
+    "exportJournalOnly": "Chỉ xuất các bài nhật ký của bạn.",
+    "perEntryHint": "Xuất từng bài: nhấn biểu tượng ↑ trên bất kỳ thẻ nhật ký nào.",
+    "exportFailed": "Xuất Thất bại",
+    "importJournalEntry": "Nhập Bài Nhật ký",
+    "importJournalDesc": "Nhập tệp .txt, .md hoặc .json thành bài nhật ký mới.",
+    "pickFile": "↑ Chọn Tệp để Nhập",
+    "backupLooksLike": "Tệp này có vẻ là tệp sao lưu. Hãy dùng Khôi phục Sao lưu.",
+    "unsupportedFormat": "Định dạng không hỗ trợ \".{{ext}}\". Hỗ trợ: .txt, .md, .json",
+    "importedAsEntry": "Đã nhập \"{{title}}\" thành bài nhật ký mới.",
+    "exportAs": "Xuất dưới dạng {{format}}",
+    "exportTitleLine": "Tiêu đề: {{title}}",
+    "exportDateLine": "Ngày: {{date}}",
+    "exportAuthorsLine": "Tác giả: {{authors}}"
   },
   "hub": {
     "creditsBlurb": "Người đóng góp cộng đồng",
-    "supportPSBlurb": "Buy Me a Coffee",
+    "supportOriginalDev": "Ủng hộ nhà phát triển gốc của PS",
+    "supportNewDev": "Ủng hộ nhà phát triển mới của PS",
     "overlapMore": "+{{count}} nữa",
     "addHistoryDesc": "Thêm thủ công một mục lịch sử front trong quá khứ.",
     "startTime": "Thời gian Bắt đầu",
@@ -736,11 +777,13 @@
     "dashboard": "← Bảng điều khiển",
     "credits": "Ghi công",
     "creditIos": "Bản port iOS của Plural Star",
-    "supportPS": "Ủng hộ PS"
+    "supportPS": "Ủng hộ PS",
+    "editEntry": "Sửa Mục"
   },
   "editor": {
     "urlPlaceholder": "URL ở đây",
-    "textPlaceholder": "văn bản"
+    "textPlaceholder": "văn bản",
+    "linkUrl": "url"
   },
   "markdown": {
     "toolImageLeft": "Hình ảnh bên trái, văn bản bên phải",
@@ -758,7 +801,13 @@
     "toolBoldShort": "B",
     "toolItalicShort": "I",
     "toolStrikeShort": "S",
-    "toolH1Short": "H"
+    "toolH1Short": "H",
+    "toolH2": "Tiêu đề 2",
+    "toolH3": "Tiêu đề 3",
+    "toolLink": "Liên kết",
+    "toolImage": "Hình ảnh",
+    "toolNumbered": "Danh sách đánh số",
+    "toolDivider": "Đường phân cách"
   },
   "modal": {
     "read": "Xem",
@@ -856,7 +905,14 @@
     "cropResizeTopRight": "Đổi kích thước từ góc trên bên phải (phím mũi tên)",
     "cropResizeBottomLeft": "Đổi kích thước từ góc dưới bên trái (phím mũi tên)",
     "cropResizeBottomRight": "Đổi kích thước từ góc dưới bên phải (phím mũi tên)",
-    "fontDefault": "Mặc định"
+    "fontDefault": "Mặc định",
+    "linkPfp": "Liên kết ảnh",
+    "appLockPassword": "Mật khẩu Khóa Ứng dụng",
+    "appLockPasswordDesc": "Nhấn biểu tượng khóa ở đầu ứng dụng để khóa. Bạn sẽ được hỏi mật khẩu này để mở.",
+    "appLockPasswordPlaceholder": "Mật khẩu để mở khóa ứng dụng",
+    "dateOrder": "Thứ tự ngày",
+    "addAppLockPassword": "Thêm mật khẩu khóa ứng dụng",
+    "removeAppLockPassword": "Gỡ mật khẩu khóa ứng dụng"
   },
   "notification": {
     "mood": "Tâm trạng: {{mood}}",
@@ -868,7 +924,22 @@
     "coConscious": "Đồng Ý thức: {{names}}",
     "cfShort": "ĐF: {{names}}",
     "ccShort": "ĐY: {{names}}",
-    "tierLine": "{{tier}}: {{names}}"
+    "tierLine": "{{tier}}: {{names}}",
+    "frontCheck": "Kiểm tra Front",
+    "frontCheckDesc": "Nhắc tôi kiểm tra ai đang front.",
+    "statusCheck": "Kiểm tra Trạng thái",
+    "statusCheckDesc": "Nhắc tôi cập nhật trạng thái.",
+    "whatsYourStatus": "Trạng thái của bạn lúc này là gì?",
+    "frontCheckOff": "Tắt",
+    "everyNHours_other": "Mỗi {{count}} giờ",
+    "whosFronting": "Ai đang front lúc này?",
+    "noteboard": "Thông báo Hộp thư",
+    "noteboardDesc": "Báo tôi khi thành viên đang front có thư chưa đọc trong Hộp thư của họ.",
+    "noteboardUnreadTitle_other": "◇ {{count}} ghi chú chưa đọc",
+    "noteboardUnreadLine_other": "{{name}}: {{count}} ghi chú mới",
+    "chatPingTitle": "◆ {{speaker}} đã ping bạn trong #{{channel}}",
+    "chatPingBody": "{{preview}}",
+    "chatPingBodyEmpty": "Nhấn để xem tin nhắn."
   },
   "language": {
     "en": "English",
@@ -1012,7 +1083,17 @@
     "reactionCount": "Cảm xúc {{emoji}}, {{count}}",
     "replyingToName": "Đang trả lời {{name}}",
     "cancelReply": "Hủy trả lời",
-    "cancelEdit": "Hủy chỉnh sửa"
+    "cancelEdit": "Hủy chỉnh sửa",
+    "archiveChannelMsg": "Xuất tin nhắn và lưu trữ kênh này?",
+    "archiveClose": "Lưu trữ và Đóng",
+    "archiveFresh": "Lưu trữ và Bắt đầu Mới",
+    "archived": "Đã lưu trữ",
+    "archivedMsg": "Kênh đã được lưu trữ. Bản xuất lưu thành {{filename}}.",
+    "archivedFreshMsg": "Tin nhắn đã lưu trữ thành {{filename}}. Kênh đã được dọn sạch.",
+    "fileTooLarge": "Có thể đính kèm tệp tối đa {{mb}} MB.",
+    "imageFailed": "Ảnh Lỗi",
+    "ping": "Ping",
+    "imagePreview": "[ảnh]"
   },
   "systemManager": {
     "subsystemsCount": "{{count}} hệ thống con",
@@ -1087,7 +1168,41 @@
     "bucket": "Thùng sơn",
     "strokeCount_other": "{{count}} nét vẽ",
     "brushSizeN": "Cỡ cọ {{size}}",
-    "panHint": "Dùng các phím mũi tên để di chuyển quanh bảng."
+    "panHint": "Dùng các phím mũi tên để di chuyển quanh bảng.",
+    "voPlaceShape": "Đặt {{shape}} ở đây",
+    "voPlacedShape": "Đã đặt {{shape}}",
+    "voPolyPoint": "Thêm đỉnh ở đây",
+    "voPolyFinish": "Hoàn thành đa giác",
+    "voPolyPointAdded": "Đã thêm đỉnh",
+    "voFill": "Tô màu tại con trỏ",
+    "voFillNone": "Không có vùng khép kín nào để tô ở đây.",
+    "voFilled": "Đã tô màu.",
+    "voStepValue": "Bước {{px}} điểm ảnh",
+    "voDrawUp": "Vẽ lên",
+    "voDrawDown": "Vẽ xuống",
+    "voDrawLeft": "Vẽ sang trái",
+    "voDrawRight": "Vẽ sang phải",
+    "voMoveUp": "Di chuyển lên",
+    "voMoveDown": "Di chuyển xuống",
+    "voMoveLeft": "Di chuyển sang trái",
+    "voMoveRight": "Di chuyển sang phải",
+    "voWhere": "Tôi đang ở đâu?",
+    "voRecenter": "Đưa bút về giữa",
+    "voCommands": "Danh sách lệnh",
+    "voUp": "lên",
+    "voDown": "xuống",
+    "voLeft": "sang trái",
+    "voRight": "sang phải",
+    "voDrew": "Đã vẽ {{dir}} {{dist}}",
+    "voMoved": "Đã di chuyển {{dir}} {{dist}}",
+    "voAt": "tại {{h}}, {{v}}",
+    "voPosRight": "{{n}} bên phải",
+    "voPosLeft": "{{n}} bên trái",
+    "voPosDown": "{{n}} bên dưới",
+    "voPosUp": "{{n}} bên trên",
+    "voEdges": "{{left}} đến mép trái, {{right}} đến phải, {{top}} đến trên, {{bottom}} đến dưới",
+    "voRecentered": "Bút đã về chính giữa",
+    "voTwoParts": "{{a}}. {{b}}"
   },
   "systemMap": {
     "showColors": "Màu sắc",
@@ -1124,7 +1239,13 @@
     "viewProfile": "Xem Hồ sơ",
     "noneForMember": "Thành viên này chưa có mối quan hệ nào.",
     "zoomIn": "Phóng to",
-    "zoomOut": "Thu nhỏ"
+    "zoomOut": "Thu nhỏ",
+    "resetView": "Đặt lại khung nhìn",
+    "editRelationship": "Sửa Mối quan hệ",
+    "directional": "Có hướng",
+    "inverseName": "Nhãn Ngược",
+    "notePlaceholder": "Ghi chú tùy chọn…",
+    "depthN_other": "{{count}} bước kết nối"
   },
   "relType": {
     "love": "Tình yêu",
@@ -1337,5 +1458,25 @@
     "errGuide": "Không thể mở hướng dẫn SparkleScript.",
     "loadOrder": "Mod được tải từ trên xuống dưới. Dùng Lưu và tải lại để áp dụng thứ tự mới.",
     "saveReload": "Lưu và tải lại"
+  },
+  "a11y": {
+    "lockApp": "Khóa ứng dụng"
+  },
+  "dateOrder": {
+    "auto": "Tự động",
+    "dmy": "Ngày Tháng Năm",
+    "mdy": "Tháng Ngày Năm",
+    "ymd": "Năm Tháng Ngày"
+  },
+  "lock": {
+    "locked": "Đã khóa",
+    "password": "Mật khẩu",
+    "passwordPlaceholder": "Nhập mật khẩu",
+    "subtitle": "Nhập mật khẩu của bạn để tiếp tục.",
+    "unlock": "Mở khóa",
+    "wrongPassword": "Mật khẩu sai."
+  },
+  "mention": {
+    "pickMember": "Nhắc đến một thành viên"
   }
 }

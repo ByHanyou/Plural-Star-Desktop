@@ -4,6 +4,8 @@ import { CustomFieldDef, CustomFieldValue, Member, getLocale, fieldInputValue, f
 import { EmptyState, Field, ImageErrorDialog, linkButton, Toggle } from '../../components/ui';
 import { useImagePick } from '../../hooks/useImagePick';
 import { CLOUD_MEDIA_MARK } from '../../cloud/cloudKeys';
+import { MarkdownField } from '../../components/MarkdownField';
+import { useAppStore } from '../../store/appStore';
 
 type FieldValue = CustomFieldValue['value'];
 
@@ -25,6 +27,7 @@ const FieldInput = ({ fd, val, setVal, pickImage }: {
   fd: CustomFieldDef; val: FieldValue; setVal: (v: FieldValue) => void; pickImage: () => void;
 }) => {
   const { t } = useTranslation();
+  const members = useAppStore(s => s.members);
   switch (fd.type) {
     case 'toggle':
       return <Toggle label={fd.name} value={!!val} onChange={v => setVal(v)} />;
@@ -96,10 +99,12 @@ const FieldInput = ({ fd, val, setVal, pickImage }: {
           <span style={{ fontSize: 12, color: 'var(--dim)' }}>{t('customFields.addImage')}</span>
         </button>
       ));
+    case 'markdown':
+      return <MarkdownField label={fd.name} value={String(val || '')} onChange={v => setVal(v)} placeholder={fd.name} members={members} />;
     default:
       return (
         <Field label={fd.name} value={String(val || '')} onChange={v => setVal(v)}
-          placeholder={fd.name} multiline={fd.type === 'markdown'} pictureTools={fd.type === 'markdown'} />
+          placeholder={fd.name} />
       );
   }
 };

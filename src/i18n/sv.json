@@ -112,7 +112,8 @@
     "addNamed": "Lägg till {{name}}",
     "labelColon": "{{label}}:",
     "moveUpNamed": "Flytta upp {{name}}",
-    "moveDownNamed": "Flytta ned {{name}}"
+    "moveDownNamed": "Flytta ned {{name}}",
+    "exportItem": "Exportera {{name}}"
   },
   "errorBoundary": {
     "title": "Något gick fel",
@@ -292,7 +293,28 @@
     "tlSpan": "{{start}} → {{end}} ({{dur}})",
     "tlRange": "{{start}} → {{end}}",
     "deleteEntryAt": "Radera post från {{time}}",
-    "deleteEntryStep": "Radera post ({{step}}/{{total}})"
+    "deleteEntryStep": "Radera post ({{step}}/{{total}})",
+    "memberHistory": "Medlemshistorik",
+    "noMembers": "Inga medlemmar tillagda ännu.",
+    "noActivity": "Ingen registrerad aktivitet för {{name}} ännu.",
+    "selectMember": "Välj en medlem",
+    "totalTime": "Total tid",
+    "sessions": "Sessioner",
+    "topMood": "Vanligaste humör",
+    "topLocation": "Vanligaste plats",
+    "moodLocationChanged": "Humör & plats ändrade",
+    "moodChanged": "Humör ändrat",
+    "locationChanged": "Plats ändrad",
+    "noteUpdated": "Anteckning uppdaterad",
+    "journalEntry": "Dagboksinlägg",
+    "frontSwitch": "Frontbyte",
+    "statusChange": "Statusändring",
+    "editEntry": "Redigera",
+    "moodLocationChanged_tier": "Humör & plats ändrade ({{tier}})",
+    "moodChanged_tier": "Humör ändrat ({{tier}})",
+    "locationChanged_tier": "Plats ändrad ({{tier}})",
+    "noteUpdated_tier": "Anteckning uppdaterad ({{tier}})",
+    "frontSwitch_tier": "Frontbyte ({{tier}})"
   },
   "journal": {
     "locked": "Dagboken är låst",
@@ -327,7 +349,8 @@
     "templateBody": "Inläggstext (förinställd)",
     "pinnedLabel": "Fäst",
     "lockedLabel": "Låst",
-    "pinNamed": "Fäst {{title}}"
+    "pinNamed": "Fäst {{title}}",
+    "exportEntry": "Exportera inlägg"
   },
   "share": {
     "notValidSPExport": "Filen verkar inte vara en giltig Simply Plural-export.",
@@ -445,7 +468,21 @@
     "backupFileSuffix": "säkerhetskopia",
     "errUnexpected": "Något gick fel. Kontrollera filen och försök igen.",
     "importProgressCount": "{{done}}/{{total}}",
-    "pkImportToken": "PluralKit-import (token)"
+    "pkImportToken": "PluralKit-import (token)",
+    "journalExport": "Dagboksexport",
+    "exportJournalOnly": "Exportera endast dina dagboksinlägg.",
+    "perEntryHint": "Export per inlägg: tryck på ↑-ikonen på valfritt dagbokskort.",
+    "exportFailed": "Exporten misslyckades",
+    "importJournalEntry": "Importera dagboksinlägg",
+    "importJournalDesc": "Importera en .txt-, .md- eller .json-fil som ett nytt dagboksinlägg.",
+    "pickFile": "↑ Välj fil att importera",
+    "backupLooksLike": "Det där ser ut som en säkerhetskopia. Använd Återställ säkerhetskopia i stället.",
+    "unsupportedFormat": "Formatet \".{{ext}}\" stöds inte. Stöds: .txt, .md, .json",
+    "importedAsEntry": "\"{{title}}\" importerades som ett nytt dagboksinlägg.",
+    "exportAs": "Exportera som {{format}}",
+    "exportTitleLine": "Titel: {{title}}",
+    "exportDateLine": "Datum: {{date}}",
+    "exportAuthorsLine": "Författare: {{authors}}"
   },
   "hub": {
     "addHistoryDesc": "Lägg till en retroaktiv fronthistorikpost manuellt.",
@@ -471,7 +508,8 @@
     "systemChat": "Systemchatt",
     "dashboard": "← Instrumentpanel",
     "supportPS": "Stötta Plural Star",
-    "supportPSBlurb": "Buy Me a Coffee",
+    "supportOriginalDev": "Stöd den ursprungliga PS-utvecklaren",
+    "supportNewDev": "Stöd den nya PS-utvecklaren",
     "credits": "Tack till",
     "creditIos": "Plural Star iOS-port",
     "creditsBlurb": "Bidragsgivare från communityn",
@@ -485,11 +523,13 @@
     "discordBlurb": "Communitychatt och support",
     "modManager": "Modhanterare",
     "modManagerBlurb": "SparkleScript-moddar",
-    "overlapEntry": "{{names}} ({{time}})"
+    "overlapEntry": "{{names}} ({{time}})",
+    "editEntry": "Redigera post"
   },
   "editor": {
     "urlPlaceholder": "URL här",
-    "textPlaceholder": "text"
+    "textPlaceholder": "text",
+    "linkUrl": "url"
   },
   "markdown": {
     "toolImageLeft": "Bild till vänster, text till höger",
@@ -507,7 +547,13 @@
     "toolBoldShort": "B",
     "toolItalicShort": "I",
     "toolStrikeShort": "S",
-    "toolH1Short": "H"
+    "toolH1Short": "H",
+    "toolH2": "Rubrik 2",
+    "toolH3": "Rubrik 3",
+    "toolLink": "Länk",
+    "toolImage": "Bild",
+    "toolNumbered": "Numrerad lista",
+    "toolDivider": "Avdelare"
   },
   "modal": {
     "changePfp": "Byt profilbild",
@@ -605,7 +651,14 @@
     "cropResizeTopRight": "Ändra storlek från övre högra hörnet (piltangenter)",
     "cropResizeBottomLeft": "Ändra storlek från nedre vänstra hörnet (piltangenter)",
     "cropResizeBottomRight": "Ändra storlek från nedre högra hörnet (piltangenter)",
-    "fontDefault": "Standard"
+    "fontDefault": "Standard",
+    "linkPfp": "Länka bild",
+    "appLockPassword": "Lösenord för applås",
+    "appLockPasswordDesc": "Tryck på låsikonen högst upp i appen för att låsa. Lösenordet krävs sedan för att låsa upp.",
+    "appLockPasswordPlaceholder": "Lösenord för att låsa upp appen",
+    "dateOrder": "Datumordning",
+    "addAppLockPassword": "Lägg till lösenord för applås",
+    "removeAppLockPassword": "Ta bort lösenord för applås"
   },
   "notification": {
     "mood": "Humör: {{mood}}",
@@ -617,7 +670,25 @@
     "coConscious": "Co-medveten: {{names}}",
     "cfShort": "CF: {{names}}",
     "ccShort": "CM: {{names}}",
-    "tierLine": "{{tier}}: {{names}}"
+    "tierLine": "{{tier}}: {{names}}",
+    "frontCheck": "Frontkoll",
+    "frontCheckDesc": "Påminn mig att kolla vem som frontar.",
+    "statusCheck": "Statuskoll",
+    "statusCheckDesc": "Påminn mig att uppdatera min status.",
+    "whatsYourStatus": "Vad är din status just nu?",
+    "frontCheckOff": "Av",
+    "everyNHours_other": "Var {{count}}:e timme",
+    "everyNHours_one": "Varje timme",
+    "whosFronting": "Vem frontar just nu?",
+    "noteboard": "Brevlådeaviseringar",
+    "noteboardDesc": "Meddela mig när en frontande medlem har oläst post i sin Brevlåda.",
+    "noteboardUnreadTitle_one": "◇ {{count}} oläst anteckning",
+    "noteboardUnreadTitle_other": "◇ {{count}} olästa anteckningar",
+    "noteboardUnreadLine_one": "{{name}}: {{count}} ny anteckning",
+    "noteboardUnreadLine_other": "{{name}}: {{count}} nya anteckningar",
+    "chatPingTitle": "◆ {{speaker}} pingade dig i #{{channel}}",
+    "chatPingBody": "{{preview}}",
+    "chatPingBodyEmpty": "Tryck för att se meddelandet."
   },
   "language": {
     "en": "English",
@@ -910,6 +981,9 @@
     "codeCopied": "Kopierad",
     "expiresIn": "Går ut om {{time}}",
     "notFound": "Koden hittades inte — den kan ha gått ut.",
+    "syncCodeOnFriends": "Det där är en synkkod. Den länkar dina egna enheter under \"Synka dina enheter\". Använd din väns vänkod för att lägga till en vän.",
+    "friendCodeOnSync": "Det där är en vänkod. Den hör hemma under \"Lägg till en vän\". Använd en synkkod från den enheten för att länka din egen enhet.",
+    "codeFromOldApp": "Den koden kommer från en äldre version av Plural Star. Be din vän att uppdatera appen och skicka en ny kod till dig.",
     "waitingThem": "Väntar på att de ska ange din kod",
     "waitingYou": "De angav din kod — ange deras för att ansluta",
     "needsRefriend": "De är inte längre kopplade till dig. Ta bort vännen och utbyt koder igen.",
@@ -981,7 +1055,41 @@
     "strokeCount_one": "{{count}} penseldrag",
     "strokeCount_other": "{{count}} penseldrag",
     "brushSizeN": "Penselstorlek {{size}}",
-    "panHint": "Använd piltangenterna för att flytta runt på tavlan."
+    "panHint": "Använd piltangenterna för att flytta runt på tavlan.",
+    "voPlaceShape": "Placera {{shape}} här",
+    "voPlacedShape": "{{shape}} placerad",
+    "voPolyPoint": "Lägg till ett hörn här",
+    "voPolyFinish": "Slutför polygonen",
+    "voPolyPointAdded": "Hörn tillagt",
+    "voFill": "Fyll vid markören",
+    "voFillNone": "Ingen sluten yta att fylla här.",
+    "voFilled": "Fyllt.",
+    "voStepValue": "Steg {{px}} pixlar",
+    "voDrawUp": "Rita uppåt",
+    "voDrawDown": "Rita nedåt",
+    "voDrawLeft": "Rita åt vänster",
+    "voDrawRight": "Rita åt höger",
+    "voMoveUp": "Flytta uppåt",
+    "voMoveDown": "Flytta nedåt",
+    "voMoveLeft": "Flytta åt vänster",
+    "voMoveRight": "Flytta åt höger",
+    "voWhere": "Var är jag?",
+    "voRecenter": "Centrera pennan",
+    "voCommands": "Kommandolista",
+    "voUp": "uppåt",
+    "voDown": "nedåt",
+    "voLeft": "åt vänster",
+    "voRight": "åt höger",
+    "voDrew": "Ritade {{dir}} {{dist}}",
+    "voMoved": "Flyttade {{dir}} {{dist}}",
+    "voAt": "vid {{h}}, {{v}}",
+    "voPosRight": "{{n}} till höger",
+    "voPosLeft": "{{n}} till vänster",
+    "voPosDown": "{{n}} nedåt",
+    "voPosUp": "{{n}} uppåt",
+    "voEdges": "{{left}} till vänsterkanten, {{right}} till högerkanten, {{top}} till överkanten, {{bottom}} till underkanten",
+    "voRecentered": "Pennan centrerad i mitten",
+    "voTwoParts": "{{a}}. {{b}}"
   },
   "systemMap": {
     "showColors": "Färger",
@@ -1021,7 +1129,14 @@
     "nodeHops_other": "{{name}}, {{count}} steg bort",
     "deleteRelationshipWith": "Radera relation med {{name}}",
     "zoomIn": "Zooma in",
-    "zoomOut": "Zooma ut"
+    "zoomOut": "Zooma ut",
+    "resetView": "Återställ vyn",
+    "editRelationship": "Redigera relation",
+    "directional": "Riktad",
+    "inverseName": "Omvänd etikett",
+    "notePlaceholder": "Valfri anteckning…",
+    "depthN_one": "{{count}} koppling utåt",
+    "depthN_other": "{{count}} kopplingar utåt"
   },
   "relType": {
     "love": "Kärlek",
@@ -1149,7 +1264,17 @@
     "reactionCount": "{{emoji}}-reaktion, {{count}}",
     "replyingToName": "Svarar på {{name}}",
     "cancelReply": "Avbryt svar",
-    "cancelEdit": "Avbryt redigering"
+    "cancelEdit": "Avbryt redigering",
+    "archiveChannelMsg": "Exportera meddelandena och arkivera kanalen?",
+    "archiveClose": "Arkivera & stäng",
+    "archiveFresh": "Arkivera & börja om",
+    "archived": "Arkiverad",
+    "archivedMsg": "Kanalen arkiverades. Exporten sparades som {{filename}}.",
+    "archivedFreshMsg": "Meddelandena arkiverades som {{filename}}. Kanalen tömdes.",
+    "fileTooLarge": "Filer upp till {{mb}} MB kan bifogas.",
+    "imageFailed": "Bilden misslyckades",
+    "ping": "Pinga",
+    "imagePreview": "[bild]"
   },
   "customFields": {
     "title": "Anpassade fält",
@@ -1364,5 +1489,25 @@
     "errGuide": "SparkleScript-guiden kunde inte öppnas.",
     "loadOrder": "Moddar laddas uppifrån och ned. Använd Spara och ladda om för att tillämpa en ny ordning.",
     "saveReload": "Spara och ladda om"
+  },
+  "a11y": {
+    "lockApp": "Lås appen"
+  },
+  "dateOrder": {
+    "auto": "Automatiskt",
+    "dmy": "Dag Månad År",
+    "mdy": "Månad Dag År",
+    "ymd": "År Månad Dag"
+  },
+  "lock": {
+    "locked": "Låst",
+    "password": "Lösenord",
+    "passwordPlaceholder": "Ange lösenord",
+    "subtitle": "Ange ditt lösenord för att fortsätta.",
+    "unlock": "Lås upp",
+    "wrongPassword": "Fel lösenord."
+  },
+  "mention": {
+    "pickMember": "Nämn en medlem"
   }
 }

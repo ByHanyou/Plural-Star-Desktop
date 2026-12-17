@@ -4,7 +4,7 @@ import { saveData } from '../store/actions';
 import { useAppStore } from '../store/appStore';
 import { Btn, Field, Section, ConfirmDialog, ImageErrorDialog, clickable, linkButton, StatusMsg } from '../components/ui';
 import SystemProfileCard from '../components/SystemProfileCard';
-import { BannerField } from '../components/ImageFields';
+import { AvatarLink, BannerField } from '../components/ImageFields';
 import { useImagePick } from '../hooks/useImagePick';
 import { useFlash } from '../hooks/useFlash';
 import { logError } from '../utils/log';
@@ -105,6 +105,9 @@ export default function SystemProfileView() {
                   onClick={() => pick('image', setAvatar)}>{t('systemProfile.changeAvatar')}</button>
                 {avatar && <button style={linkButton('var(--danger)', 10)}
                   onClick={() => setAvatar('')}>{t('systemProfile.removeAvatar')}</button>}
+              </div>
+              <div style={{ marginTop: 4 }}>
+                <AvatarLink onLinked={setAvatar} fontSize={10} />
               </div>
             </div>
             <BannerField banner={banner} pickLabel={t('systemProfile.changeBanner')} removeLabel={t('systemProfile.removeBanner')}

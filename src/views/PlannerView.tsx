@@ -5,7 +5,7 @@ import { Btn, ConfirmDialog, Toggle, SaveErrorDialog } from '../components/ui';
 import { saveData } from '../store/actions';
 import { useAppStore } from '../store/appStore';
 import { useSaveGuard } from '../hooks/useSaveGuard';
-import { PlannerAppointment, PlannerData, PlannerReminder, getLocale, fmtClockHHMM, fmtList } from '../utils';
+import { PlannerAppointment, PlannerData, PlannerReminder, formatDate, fmtClockHHMM, fmtList } from '../utils';
 import { apptClock, appointmentsOn, remindKey, removeAppointment, removeReminder, repeatKey, sortedReminders, toggleReminder } from '../planner/planner';
 import { AppointmentForm } from './planner/AppointmentForm';
 import { ReminderForm } from './planner/ReminderForm';
@@ -23,7 +23,6 @@ const ROW_TITLE: CSSProperties = { fontSize: 14, fontWeight: 600, color: 'var(--
 
 export default function PlannerView() {
   const { t } = useTranslation();
-  const locale = getLocale();
   const planner = useAppStore(s => s.planner);
   const [viewMonth, setViewMonth] = useState<Date>(() => {
     const now = new Date();
@@ -79,7 +78,7 @@ export default function PlannerView() {
     );
   }
 
-  const selectedLabel = selected.toLocaleDateString(locale, { weekday: 'long', month: 'long', day: 'numeric' });
+  const selectedLabel = formatDate(selected, { weekday: 'long', month: 'long', day: 'numeric' });
   const dayAppts = appointmentsOn(planner, selected);
   const listHeading = (label: string, live = false) => (
     <h3 aria-live={live ? 'polite' : undefined} style={{ fontSize: 15, fontWeight: 600, color: 'var(--text)', margin: '16px 0 8px' }}>{label}</h3>

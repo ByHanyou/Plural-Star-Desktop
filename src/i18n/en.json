@@ -112,7 +112,8 @@
     "addNamed": "Add {{name}}",
     "labelColon": "{{label}}:",
     "moveUpNamed": "Move {{name}} up",
-    "moveDownNamed": "Move {{name}} down"
+    "moveDownNamed": "Move {{name}} down",
+    "exportItem": "Export {{name}}"
   },
   "errorBoundary": {
     "title": "Something went wrong",
@@ -291,7 +292,28 @@
     "tlSpan": "{{start}} → {{end}} ({{dur}})",
     "tlRange": "{{start}} → {{end}}",
     "deleteEntryAt": "Delete entry from {{time}}",
-    "deleteEntryStep": "Delete entry ({{step}}/{{total}})"
+    "deleteEntryStep": "Delete entry ({{step}}/{{total}})",
+    "memberHistory": "Member History",
+    "noMembers": "No members added yet.",
+    "noActivity": "No recorded activity for {{name}} yet.",
+    "selectMember": "Select a member",
+    "totalTime": "Total Time",
+    "sessions": "Sessions",
+    "topMood": "Top Mood",
+    "topLocation": "Top Location",
+    "moodLocationChanged": "Mood & Location Changed",
+    "moodChanged": "Mood Changed",
+    "locationChanged": "Location Changed",
+    "noteUpdated": "Note Updated",
+    "journalEntry": "Journal Entry",
+    "frontSwitch": "Front Switch",
+    "statusChange": "Status Change",
+    "editEntry": "Edit",
+    "moodLocationChanged_tier": "Mood & Location Changed ({{tier}})",
+    "moodChanged_tier": "Mood Changed ({{tier}})",
+    "locationChanged_tier": "Location Changed ({{tier}})",
+    "noteUpdated_tier": "Note Updated ({{tier}})",
+    "frontSwitch_tier": "Front Switch ({{tier}})"
   },
   "journal": {
     "locked": "Journal Locked",
@@ -326,7 +348,8 @@
     "templateBody": "Entry Body (preset)",
     "pinnedLabel": "Pinned",
     "lockedLabel": "Locked",
-    "pinNamed": "Pin {{title}}"
+    "pinNamed": "Pin {{title}}",
+    "exportEntry": "Export Entry"
   },
   "share": {
     "notValidSPExport": "This file doesn't appear to be a valid Simply Plural export.",
@@ -444,7 +467,21 @@
     "backupFileSuffix": "backup",
     "errUnexpected": "Something went wrong. Please check the file and try again.",
     "importProgressCount": "{{done}}/{{total}}",
-    "pkImportToken": "PluralKit Import (Token)"
+    "pkImportToken": "PluralKit Import (Token)",
+    "journalExport": "Journal Export",
+    "exportJournalOnly": "Export only your journal entries.",
+    "perEntryHint": "Per-entry export: tap the ↑ icon on any journal card.",
+    "exportFailed": "Export Failed",
+    "importJournalEntry": "Import Journal Entry",
+    "importJournalDesc": "Import a .txt, .md, or .json file as a new journal entry.",
+    "pickFile": "↑ Pick File to Import",
+    "backupLooksLike": "That looks like a backup file. Use Restore Backup instead.",
+    "unsupportedFormat": "Unsupported format \".{{ext}}\". Supported: .txt, .md, .json",
+    "importedAsEntry": "\"{{title}}\" imported as a new journal entry.",
+    "exportAs": "Export as {{format}}",
+    "exportTitleLine": "Title: {{title}}",
+    "exportDateLine": "Date: {{date}}",
+    "exportAuthorsLine": "Authors: {{authors}}"
   },
   "hub": {
     "addHistoryDesc": "Manually add a retroactive front history entry.",
@@ -470,7 +507,8 @@
     "systemChat": "System Chat",
     "dashboard": "← Dashboard",
     "supportPS": "Support Plural Star",
-    "supportPSBlurb": "Buy Me a Coffee",
+    "supportOriginalDev": "Support the Original PS Dev",
+    "supportNewDev": "Support the New PS Dev",
     "credits": "Credits",
     "creditIos": "Plural Star iOS Port",
     "creditsBlurb": "Community contributors",
@@ -484,11 +522,13 @@
     "discordBlurb": "Community chat & support",
     "modManager": "Mod Manager",
     "modManagerBlurb": "SparkleScript mods",
-    "overlapEntry": "{{names}} ({{time}})"
+    "overlapEntry": "{{names}} ({{time}})",
+    "editEntry": "Edit Entry"
   },
   "editor": {
     "urlPlaceholder": "URL Here",
-    "textPlaceholder": "text"
+    "textPlaceholder": "text",
+    "linkUrl": "url"
   },
   "markdown": {
     "toolImageLeft": "Image left, text right",
@@ -506,7 +546,13 @@
     "toolBoldShort": "B",
     "toolItalicShort": "I",
     "toolStrikeShort": "S",
-    "toolH1Short": "H"
+    "toolH1Short": "H",
+    "toolH2": "Heading 2",
+    "toolH3": "Heading 3",
+    "toolLink": "Link",
+    "toolImage": "Image",
+    "toolNumbered": "Numbered list",
+    "toolDivider": "Divider"
   },
   "modal": {
     "changePfp": "Change profile picture",
@@ -604,7 +650,14 @@
     "cropResizeTopRight": "Resize from top-right corner (arrow keys)",
     "cropResizeBottomLeft": "Resize from bottom-left corner (arrow keys)",
     "cropResizeBottomRight": "Resize from bottom-right corner (arrow keys)",
-    "fontDefault": "Default"
+    "fontDefault": "Default",
+    "linkPfp": "Link image",
+    "appLockPassword": "App Lock Password",
+    "appLockPasswordDesc": "Tap the lock icon at the top of the app to lock. You'll be prompted for this password to unlock.",
+    "appLockPasswordPlaceholder": "Password to unlock the app",
+    "dateOrder": "Date order",
+    "addAppLockPassword": "Add app lock password",
+    "removeAppLockPassword": "Remove app lock password"
   },
   "notification": {
     "mood": "Mood: {{mood}}",
@@ -616,7 +669,25 @@
     "coConscious": "Co-Conscious: {{names}}",
     "cfShort": "CF: {{names}}",
     "ccShort": "CC: {{names}}",
-    "tierLine": "{{tier}}: {{names}}"
+    "tierLine": "{{tier}}: {{names}}",
+    "frontCheck": "Front Check",
+    "frontCheckDesc": "Remind me to check who is fronting.",
+    "statusCheck": "Status Check",
+    "statusCheckDesc": "Remind me to update my status.",
+    "whatsYourStatus": "What's your status right now?",
+    "frontCheckOff": "Off",
+    "everyNHours_other": "Every {{count}} hours",
+    "everyNHours_one": "Every hour",
+    "whosFronting": "Who's fronting right now?",
+    "noteboard": "Mailbox Notifications",
+    "noteboardDesc": "Notify me when a fronting member has unread mail in their Mailbox.",
+    "noteboardUnreadTitle_one": "◇ {{count}} unread note",
+    "noteboardUnreadTitle_other": "◇ {{count}} unread notes",
+    "noteboardUnreadLine_one": "{{name}}: {{count}} new note",
+    "noteboardUnreadLine_other": "{{name}}: {{count}} new notes",
+    "chatPingTitle": "◆ {{speaker}} pinged you in #{{channel}}",
+    "chatPingBody": "{{preview}}",
+    "chatPingBodyEmpty": "Tap to view the message."
   },
   "language": {
     "en": "English",
@@ -907,6 +978,9 @@
     "codeCopied": "Copied",
     "expiresIn": "Expires in {{time}}",
     "notFound": "That code wasn't found. It may have expired.",
+    "syncCodeOnFriends": "That's a sync code. It's for linking your own devices under \"Sync your devices\". To add a friend, use their friend code.",
+    "friendCodeOnSync": "That's a friend code. It goes under \"Add a friend\". To link your own device, use a sync code from that device.",
+    "codeFromOldApp": "That code came from an older version of Plural Star. Ask your friend to update the app and send you a new code.",
     "waitingThem": "Waiting for them to enter your code",
     "waitingYou": "They entered your code. Enter theirs to connect",
     "needsRefriend": "They're no longer connected to you. Remove this friend and exchange codes again.",
@@ -978,7 +1052,41 @@
     "strokeCount_one": "{{count}} stroke",
     "strokeCount_other": "{{count}} strokes",
     "brushSizeN": "Brush size {{size}}",
-    "panHint": "Use the arrow keys to move around the board."
+    "panHint": "Use the arrow keys to move around the board.",
+    "voPlaceShape": "Place {{shape}} here",
+    "voPlacedShape": "{{shape}} placed",
+    "voPolyPoint": "Add a corner here",
+    "voPolyFinish": "Finish the polygon",
+    "voPolyPointAdded": "Corner added",
+    "voFill": "Fill at cursor",
+    "voFillNone": "Nothing enclosed to fill here.",
+    "voFilled": "Filled.",
+    "voStepValue": "Step {{px}} pixels",
+    "voDrawUp": "Draw up",
+    "voDrawDown": "Draw down",
+    "voDrawLeft": "Draw left",
+    "voDrawRight": "Draw right",
+    "voMoveUp": "Move up",
+    "voMoveDown": "Move down",
+    "voMoveLeft": "Move left",
+    "voMoveRight": "Move right",
+    "voWhere": "Where am I?",
+    "voRecenter": "Recenter pen",
+    "voCommands": "Command list",
+    "voUp": "up",
+    "voDown": "down",
+    "voLeft": "left",
+    "voRight": "right",
+    "voDrew": "Drew {{dir}} {{dist}}",
+    "voMoved": "Moved {{dir}} {{dist}}",
+    "voAt": "at {{h}}, {{v}}",
+    "voPosRight": "{{n}} right",
+    "voPosLeft": "{{n}} left",
+    "voPosDown": "{{n}} down",
+    "voPosUp": "{{n}} up",
+    "voEdges": "{{left}} to left edge, {{right}} to right, {{top}} to top, {{bottom}} to bottom",
+    "voRecentered": "Pen recentered in the middle",
+    "voTwoParts": "{{a}}. {{b}}"
   },
   "systemMap": {
     "showColors": "Colors",
@@ -1013,12 +1121,19 @@
     "relationships_one": "{{count}} relationship",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
+    "resetView": "Reset view",
     "relationships_other": "{{count}} relationships",
     "moveHint": "Use the arrow keys to move this member on the map.",
     "nodeArchived": "{{name}} (archived)",
     "nodeHops_one": "{{name}}, {{count}} step away",
     "nodeHops_other": "{{name}}, {{count}} steps away",
-    "deleteRelationshipWith": "Delete relationship with {{name}}"
+    "deleteRelationshipWith": "Delete relationship with {{name}}",
+    "editRelationship": "Edit Relationship",
+    "directional": "Directional",
+    "inverseName": "Inverse Label",
+    "notePlaceholder": "Optional note…",
+    "depthN_one": "{{count}} connection out",
+    "depthN_other": "{{count}} connections out"
   },
   "relType": {
     "love": "Love",
@@ -1146,7 +1261,17 @@
     "reactionCount": "{{emoji}} reaction, {{count}}",
     "replyingToName": "Replying to {{name}}",
     "cancelReply": "Cancel reply",
-    "cancelEdit": "Cancel editing"
+    "cancelEdit": "Cancel editing",
+    "archiveChannelMsg": "Export messages and archive this channel?",
+    "archiveClose": "Archive & Close",
+    "archiveFresh": "Archive & Continue Fresh",
+    "archived": "Archived",
+    "archivedMsg": "Channel archived. Export saved as {{filename}}.",
+    "archivedFreshMsg": "Messages archived as {{filename}}. Channel cleared.",
+    "fileTooLarge": "Files up to {{mb}} MB can be attached.",
+    "imageFailed": "Image Failed",
+    "ping": "Ping",
+    "imagePreview": "[image]"
   },
   "customFields": {
     "title": "Custom Fields",
@@ -1359,5 +1484,25 @@
     "errGuide": "The SparkleScript guide couldn't be opened.",
     "loadOrder": "Mods load from top to bottom. Use Save & Reload to apply a new order.",
     "saveReload": "Save & Reload"
+  },
+  "a11y": {
+    "lockApp": "Lock app"
+  },
+  "dateOrder": {
+    "auto": "Automatic",
+    "dmy": "Day Month Year",
+    "mdy": "Month Day Year",
+    "ymd": "Year Month Day"
+  },
+  "lock": {
+    "locked": "Locked",
+    "password": "Password",
+    "passwordPlaceholder": "Enter password",
+    "subtitle": "Enter your password to continue.",
+    "unlock": "Unlock",
+    "wrongPassword": "Incorrect password."
+  },
+  "mention": {
+    "pickMember": "Mention a member"
   }
 }

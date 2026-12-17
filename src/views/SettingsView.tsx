@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { logError } from '../utils/log';
 import { Field, Toggle, Dropdown, Section, ChipList, AddRow, Btn, StatusBanner, StatusMsg } from '../components/ui';
-import { TextScale, TEXT_SCALE_OPTIONS, fontChoiceOf, hexOr, uid, upsertById } from '../utils';
+import { TextScale, TEXT_SCALE_OPTIONS, DATE_ORDER_OPTIONS, DateOrderSetting, fontChoiceOf, hexOr, uid, upsertById } from '../utils';
 import { CustomPalette, BUILTIN_PALETTES, DARK_PALETTE, LIGHT_PALETTE, MAX_CUSTOM_PALETTES, deriveTheme, FONT_OPTIONS, FontChoice } from '../theme';
 import { saveData, saveSettings, savePalettes } from '../store/actions';
 import { useAppStore } from '../store/appStore';
@@ -20,6 +20,11 @@ interface Props {
   onOpenProfile: () => void;
 }
 
+const FRONT_CHECK_HOURS = ['0', '1', '2', '3', '4', '6', '8', '12'] as const;
+type FrontCheckHours = typeof FRONT_CHECK_HOURS[number];
+const frontCheckOption = (hours: number | undefined): FrontCheckHours =>
+  FRONT_CHECK_HOURS.find(h => Number(h) === (hours || 0)) || '0';
+
 export default function SettingsView({ onOpenProfile }: Props) {
   const system = useAppStore(s => s.system);
   const settings = useAppStore(s => s.settings);
@@ -32,6 +37,11 @@ export default function SettingsView({ onOpenProfile }: Props) {
   const [sysName, setSysName] = useState(system.name || '');
   const [sysDesc, setSysDesc] = useState(system.description || '');
   const [showPw, setShowPw] = useState(secretSet(system.journalPasswordHash, system.journalPassword));
+  const [appLockPw, setAppLockPw] = useState('');
+  const [showAppLockPw, setShowAppLockPw] = useState(secretSet(settings.appLockHash, settings.appLockPassword));
+  const [frontCheck, setFrontCheck] = useState<FrontCheckHours>(frontCheckOption(settings.frontCheckInterval));
+  const [noteboardNotifs, setNoteboardNotifs] = useState(settings.noteboardNotifications ?? false);
+  const [dateOrder, setDateOrderChoice] = useState<DateOrderSetting>(settings.dateOrder || 'auto');
 
   const [locs, setLocs] = useState(settings.locations);
   const [moods, setMoods] = useState(settings.customMoods);
@@ -132,11 +142,14 @@ export default function SettingsView({ onOpenProfile }: Props) {
         journalPassword: undefined,
         journalPasswordHash: await nextSecretHash(showPw, journalPw, system.journalPasswordHash, system.journalPassword),
       });
+      const appLockHash = await nextSecretHash(showAppLockPw, appLockPw, settings.appLockHash, settings.appLockPassword);
       await saveSettings({
-        ...settings, accountMode: singletMode ? 'singlet' : 'system', locations: locs, customMoods: moods, language: lang,
+        ...settings, accountMode: singletMode ? 'singlet' : 'system', locations: locs, customMoods: moods, language: lang, dateOrder,
         notificationsEnabled: notif, textScale, activePaletteId, fontChoice, useDyslexicFont: fontChoice === 'opendyslexic',
+        frontCheckInterval: Number(frontCheck), noteboardNotifications: noteboardNotifs,
         terminology: termMap,
         tierNames: tierMap,
+        appLockPassword: undefined, appLockHash,
       });
       flashSave({ msg: t('common.settingsSaved'), error: false });
     } catch (e) {
@@ -236,7 +249,29 @@ export default function SettingsView({ onOpenProfile }: Props) {
       </div>
       {showPw && <Field ariaLabel={t('modal.lockJournal')} value={journalPw} onChange={setJournalPw} placeholder={secretSet(system.journalPasswordHash, system.journalPassword) ? '••••••••' : t('modal.lockJournal')} type="password" />}
 
+      <Section label={t('modal.appLockPassword')} />
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 8 }}>
+        <span style={{ fontSize: 12, color: 'var(--dim)' }}>{t('modal.appLockPasswordDesc')}</span>
+        <Btn variant={showAppLockPw ? 'danger' : 'primary'} aria-label={showAppLockPw ? t('modal.removeAppLockPassword') : t('modal.addAppLockPassword')}
+          onClick={() => { setShowAppLockPw(!showAppLockPw); if (showAppLockPw) setAppLockPw(''); }}>
+          {showAppLockPw ? t('common.remove') : t('common.add')}
+        </Btn>
+      </div>
+      {showAppLockPw && <Field ariaLabel={t('modal.appLockPasswordPlaceholder')} value={appLockPw} onChange={setAppLockPw} placeholder={secretSet(settings.appLockHash, settings.appLockPassword) ? '••••••••' : t('modal.appLockPasswordPlaceholder')} type="password" />}
+
       <Toggle label={t('modal.notifications')} description={t('modal.notificationsDesc')} value={notif} onChange={setNotif} />
+      <Section label={singletMode ? t('notification.statusCheck') : t('notification.frontCheck')} />
+      <div style={{ fontSize: 11, color: 'var(--muted)', marginBottom: 8 }}>{singletMode ? t('notification.statusCheckDesc') : t('notification.frontCheckDesc')}</div>
+      <Dropdown
+        value={frontCheck}
+        options={FRONT_CHECK_HOURS}
+        onChange={setFrontCheck}
+        ariaLabel={singletMode ? t('notification.statusCheck') : t('notification.frontCheck')}
+        renderOption={v => v === '0' ? t('notification.frontCheckOff') : t('notification.everyNHours', { count: Number(v) })}
+      />
+      {!singletMode && (
+        <Toggle label={t('notification.noteboard')} description={t('notification.noteboardDesc')} value={noteboardNotifs} onChange={setNoteboardNotifs} />
+      )}
       <Section label={t('modal.appFont')} />
       <Dropdown
         value={fontChoice}
@@ -259,6 +294,15 @@ export default function SettingsView({ onOpenProfile }: Props) {
         onChange={setLang}
         ariaLabel={t('modal.language')}
         renderOption={v => t(`language.${v}`)}
+      />
+
+      <Section label={t('modal.dateOrder')} />
+      <Dropdown
+        value={dateOrder}
+        options={DATE_ORDER_OPTIONS}
+        onChange={setDateOrderChoice}
+        ariaLabel={t('modal.dateOrder')}
+        renderOption={v => t(`dateOrder.${v}`)}
       />
 
       <Section label={t('modal.textSize')} />

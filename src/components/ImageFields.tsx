@@ -1,14 +1,52 @@
-import type { CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Member } from '../utils';
-import { clickable, linkButton } from './ui';
+import { AddRow, ImageErrorDialog, clickable, linkButton } from './ui';
 import { MemberAvatar } from './MemberAvatar';
+import { errorMessage } from '../utils/log';
 
-export function AvatarField({ member, onPick, onRemove, onView }: {
+export function AvatarLink({ onLinked, fontSize }: { onLinked: (dataUrl: string) => void; fontSize?: number }) {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const [input, setInput] = useState('');
+  const [linking, setLinking] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const apply = async () => {
+    const url = input.trim();
+    if (linking || !url) return;
+    if (!/^https?:\/\//i.test(url)) { setError(''); return; }
+    setLinking(true);
+    try {
+      const uri = await window.electronAPI.net.fetchImage(url);
+      if (uri) { onLinked(uri); setOpen(false); setInput(''); }
+      else setError('');
+    } catch (e) {
+      setError(errorMessage(e));
+    } finally {
+      setLinking(false);
+    }
+  };
+  return (
+    <>
+      <button type="button" aria-expanded={open} style={linkButton('var(--accent)', fontSize)} onClick={() => setOpen(!open)}>
+        <span aria-hidden>🔗 </span>{t('modal.linkPfp')}
+      </button>
+      {open && (
+        <div style={{ marginTop: 8, textAlign: 'left' }}>
+          <AddRow value={input} onChange={setInput} onAdd={() => void apply()} placeholder="https://…" label={t('modal.linkPfp')} />
+        </div>
+      )}
+      <ImageErrorDialog error={error} onClose={() => setError(null)} />
+    </>
+  );
+}
+
+export function AvatarField({ member, onPick, onRemove, onView, onLinked }: {
   member: Pick<Member, 'name' | 'color' | 'avatar' | 'avatarTransparent'>;
   onPick: () => void;
   onRemove: () => void;
   onView?: () => void;
+  onLinked: (dataUrl: string) => void;
 }) {
   const { t } = useTranslation();
   return (
@@ -23,6 +61,9 @@ export function AvatarField({ member, onPick, onRemove, onView }: {
         {member.avatar && (
           <button type="button" style={linkButton('var(--danger)')} onClick={onRemove}>{t('modal.removePfp')}</button>
         )}
+      </div>
+      <div style={{ marginTop: 6 }}>
+        <AvatarLink onLinked={onLinked} />
       </div>
     </div>
   );

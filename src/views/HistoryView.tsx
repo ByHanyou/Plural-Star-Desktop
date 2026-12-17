@@ -9,7 +9,10 @@ import FrontTimeline from '../components/FrontTimeline';
 import { useAppStore } from '../store/appStore';
 import { useSaveGuard } from '../hooks/useSaveGuard';
 import { HistoryEntryCard } from './history/HistoryEntryCard';
+import { MemberHistory } from './history/MemberHistory';
+import RetroHistoryView from './RetroHistoryView';
 import { pickerPool } from '../picker/memberPicker';
+import { secretSet } from '../utils/locks';
 
 interface Props {
   singlet?: boolean;
@@ -28,10 +31,13 @@ export default function HistoryView({ singlet = false, selfId }: Props) {
   const { t } = useTranslation();
   const history = useAppStore(s => s.history);
   const members = useAppStore(s => s.members);
+  const journal = useAppStore(s => s.journal);
+  const journalLockOn = useAppStore(s => secretSet(s.system.journalPasswordHash, s.system.journalPassword));
   const [search, setSearch] = useState('');
   const [range, setRange] = useState<TimeRange>('all');
   const [memberFilter, setMemberFilter] = useState('');
-  const [viewMode, setViewMode] = useState<'list' | 'timeline'>('list');
+  const [viewMode, setViewMode] = useState<'list' | 'member' | 'timeline'>('list');
+  const [editing, setEditing] = useState<{ entry: HistoryEntry; index: number } | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<HistoryEntry | null>(null);
   const [deleteStep, setDeleteStep] = useState(0);
   const [saveError, run, clearSaveError] = useSaveGuard();
@@ -89,6 +95,17 @@ export default function HistoryView({ singlet = false, selfId }: Props) {
     setDeleteStep(0);
   };
 
+  const liveIndexOf = (target: HistoryEntry): number => {
+    const live = useAppStore.getState().history;
+    const idx = live.indexOf(target);
+    return idx >= 0 ? idx : live.findIndex(e => historyEntryKey(e) === historyEntryKey(target) && e.endTime === target.endTime);
+  };
+
+  const startEdit = (entry: HistoryEntry) => {
+    const index = liveIndexOf(entry);
+    if (index >= 0) setEditing({ entry: useAppStore.getState().history[index], index });
+  };
+
   const advanceDelete = async () => {
     if (deleteStep < DELETE_STEPS.length) {
       setDeleteStep(deleteStep + 1);
@@ -98,21 +115,30 @@ export default function HistoryView({ singlet = false, selfId }: Props) {
     closeDelete();
     if (!target) return;
     const live = useAppStore.getState().history;
-    let idx = live.indexOf(target);
-    if (idx < 0) idx = live.findIndex(e => historyEntryKey(e) === historyEntryKey(target) && e.endTime === target.endTime);
+    const idx = liveIndexOf(target);
     if (idx >= 0) await run(() => saveData('history', live.filter((_, i) => i !== idx)));
   };
 
   const optionsOf = (list: Member[]) => list.map(m => <option key={m.id} value={m.id}>{m.name}</option>);
 
+  const modeLabel = (v: 'list' | 'member' | 'timeline'): string => {
+    if (v === 'list') return singlet ? t('history.statusHistory') : t('history.frontHistory');
+    if (v === 'member') return singlet ? t('history.byStatus') : t('history.memberHistory');
+    return t('history.timeline');
+  };
+
+  if (editing) {
+    return <RetroHistoryView key={`edit-${editing.index}`} editEntry={editing.entry} editIndex={editing.index} onDone={() => setEditing(null)} singlet={singlet} selfId={selfId} />;
+  }
+
   return (
     <div style={{ maxWidth: 800, margin: '0 auto' }}>
       <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginBottom: 16, flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', gap: 4 }}>
-          {(['list', 'timeline'] as const).map(v => (
+          {(['list', 'member', 'timeline'] as const).map(v => (
             <button key={v} type="button" className={`btn ${viewMode === v ? 'btn--primary' : 'btn--ghost'}`}
               style={{ padding: '7px 10px', fontSize: 12 }} aria-pressed={viewMode === v} onClick={() => setViewMode(v)}>
-              {v === 'list' ? (singlet ? t('history.statusHistory') : t('history.frontHistory')) : t('history.timeline')}
+              {modeLabel(v)}
             </button>
           ))}
         </div>
@@ -141,6 +167,8 @@ export default function HistoryView({ singlet = false, selfId }: Props) {
 
       {viewMode === 'timeline' ? (
         <FrontTimeline history={history} members={members} singlet={singlet} />
+      ) : viewMode === 'member' ? (
+        <MemberHistory history={history} journal={journal} members={members} singlet={singlet} selfId={selfId} journalLockOn={journalLockOn} effEnd={effEnd} />
       ) : (
         <>
           <div role="status" style={{ fontSize: 11, color: 'var(--muted)', marginBottom: 12 }}>{t('history.entryCount', { count: filtered.length })}</div>
@@ -156,7 +184,7 @@ export default function HistoryView({ singlet = false, selfId }: Props) {
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                 {group.entries.map((entry, i) => (
                   <HistoryEntryCard key={`${historyEntryKey(entry)}-${i}`} entry={entry} end={entry.endTime ?? effEnd(entry)} getMember={getMember}
-                    chipIds={chipIdsFor(entry)} showCoTiers={!singlet} onDelete={() => { setDeleteTarget(entry); setDeleteStep(1); }} />
+                    chipIds={chipIdsFor(entry)} showCoTiers={!singlet} onEdit={() => startEdit(entry)} onDelete={() => { setDeleteTarget(entry); setDeleteStep(1); }} />
                 ))}
               </div>
             </div>

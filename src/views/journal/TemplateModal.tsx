@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { JournalTemplate } from '../../utils';
 import { EditFooter, Field, Section, Modal, ConfirmDialog } from '../../components/ui';
 import { TagEditor } from '../../components/TagEditor';
+import { MarkdownField } from '../../components/MarkdownField';
 
 export function TemplateModal({ template, isNew, onClose, onSave, onDelete }: {
   template: JournalTemplate;
@@ -28,7 +29,7 @@ export function TemplateModal({ template, isNew, onClose, onSave, onDelete }: {
         footer={<EditFooter onDelete={isNew ? undefined : () => setConfirmDelete(true)} onCancel={onClose} onSave={save} saveDisabled={!name.trim()} />}>
         <Field label={t('journal.templateName')} value={name} onChange={setName} placeholder={t('journal.templateNamePlaceholder')} />
         <Field label={t('journal.templateTitle')} value={title} onChange={setTitle} placeholder={t('modal.entryTitlePlaceholder')} />
-        <Field label={t('journal.templateBody')} value={body} onChange={setBody} placeholder={t('modal.writeHere')} multiline pictureTools />
+        <MarkdownField label={t('journal.templateBody')} value={body} onChange={setBody} placeholder={t('modal.writeHere')} />
         <Section label={t('modal.tags')} />
         <TagEditor tags={tags} onChange={setTags} placeholder={t('modal.topic')} />
       </Modal>

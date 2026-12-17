@@ -271,6 +271,9 @@
     "codeCopied": "Kopiert",
     "expiresIn": "Utløper om {{time}}",
     "notFound": "Fant ikke koden — den kan ha utløpt.",
+    "syncCodeOnFriends": "Det er en synkroniseringskode. Den kobler sammen dine egne enheter under «Synkroniser enhetene dine». For å legge til en venn, bruk vennekoden deres.",
+    "friendCodeOnSync": "Det er en vennekode. Den hører hjemme under «Legg til en venn». For å koble til din egen enhet, bruk en synkroniseringskode fra den enheten.",
+    "codeFromOldApp": "Den koden kommer fra en eldre versjon av Plural Star. Be vennen din oppdatere appen og sende deg en ny kode.",
     "waitingThem": "Venter på at de skriver inn koden din",
     "waitingYou": "De skrev inn koden din — skriv inn deres for å koble til",
     "needsRefriend": "De er ikke lenger koblet til deg. Fjern denne vennen og utveksl koder på nytt.",
@@ -342,7 +345,41 @@
     "strokeCount_one": "{{count}} strøk",
     "strokeCount_other": "{{count}} strøk",
     "brushSizeN": "Penselstørrelse {{size}}",
-    "panHint": "Bruk piltastene for å bevege deg rundt på tavlen."
+    "panHint": "Bruk piltastene for å bevege deg rundt på tavlen.",
+    "voPlaceShape": "Plasser {{shape}} her",
+    "voPlacedShape": "{{shape}} plassert",
+    "voPolyPoint": "Legg til et hjørne her",
+    "voPolyFinish": "Fullfør polygonet",
+    "voPolyPointAdded": "Hjørne lagt til",
+    "voFill": "Fyll ved markøren",
+    "voFillNone": "Ingen lukket flate å fylle her.",
+    "voFilled": "Fylt.",
+    "voStepValue": "Trinn {{px}} piksler",
+    "voDrawUp": "Tegn oppover",
+    "voDrawDown": "Tegn nedover",
+    "voDrawLeft": "Tegn til venstre",
+    "voDrawRight": "Tegn til høyre",
+    "voMoveUp": "Flytt oppover",
+    "voMoveDown": "Flytt nedover",
+    "voMoveLeft": "Flytt til venstre",
+    "voMoveRight": "Flytt til høyre",
+    "voWhere": "Hvor er jeg?",
+    "voRecenter": "Sentrer pennen",
+    "voCommands": "Kommandoliste",
+    "voUp": "oppover",
+    "voDown": "nedover",
+    "voLeft": "til venstre",
+    "voRight": "til høyre",
+    "voDrew": "Tegnet {{dir}} {{dist}}",
+    "voMoved": "Flyttet {{dir}} {{dist}}",
+    "voAt": "ved {{h}}, {{v}}",
+    "voPosRight": "{{n}} til høyre",
+    "voPosLeft": "{{n}} til venstre",
+    "voPosDown": "{{n}} ned",
+    "voPosUp": "{{n}} opp",
+    "voEdges": "{{left}} til venstre kant, {{right}} til høyre, {{top}} til topp, {{bottom}} til bunn",
+    "voRecentered": "Pennen sentrert på midten",
+    "voTwoParts": "{{a}}. {{b}}"
   },
   "systemMap": {
     "showColors": "Farger",
@@ -382,7 +419,14 @@
     "viewProfile": "Vis profil",
     "noneForMember": "Dette medlemmet har ingen relasjoner ennå.",
     "zoomIn": "Zoom inn",
-    "zoomOut": "Zoom ut"
+    "zoomOut": "Zoom ut",
+    "resetView": "Tilbakestill visning",
+    "editRelationship": "Rediger relasjon",
+    "directional": "Rettet",
+    "inverseName": "Omvendt etikett",
+    "notePlaceholder": "Valgfritt notat…",
+    "depthN_one": "{{count}} forbindelse unna",
+    "depthN_other": "{{count}} forbindelser unna"
   },
   "relType": {
     "love": "Kjærlighet",
@@ -486,7 +530,8 @@
     "addNamed": "Legg til {{name}}",
     "labelColon": "{{label}}:",
     "moveUpNamed": "Flytt {{name}} opp",
-    "moveDownNamed": "Flytt {{name}} ned"
+    "moveDownNamed": "Flytt {{name}} ned",
+    "exportItem": "Eksporter {{name}}"
   },
   "errorBoundary": {
     "title": "Noe gikk galt",
@@ -665,7 +710,28 @@
     "deleteConfirm1": "Er du sikker på at du vil slette denne oppføringen?",
     "deleteConfirm2": "Dette kan ikke angres. Slette for alvor?",
     "deleteConfirm3": "Endelig bekreftelse: slette permanent?",
-    "deleteEntry": "Slett oppføring"
+    "deleteEntry": "Slett oppføring",
+    "editEntry": "Rediger",
+    "memberHistory": "Medlemshistorikk",
+    "noMembers": "Ingen medlemmer lagt til ennå.",
+    "noActivity": "Ingen registrert aktivitet for {{name}}.",
+    "selectMember": "Velg et medlem",
+    "totalTime": "Total Tid",
+    "sessions": "Økter",
+    "topMood": "Topp Humør",
+    "topLocation": "Topp Sted",
+    "moodLocationChanged": "Humør og Sted Endret",
+    "moodChanged": "Humør Endret",
+    "locationChanged": "Sted Endret",
+    "noteUpdated": "Notat Oppdatert",
+    "journalEntry": "Dagbokinnlegg",
+    "frontSwitch": "Frontbytte",
+    "statusChange": "Statusendring",
+    "moodLocationChanged_tier": "Humør og Sted Endret ({{tier}})",
+    "moodChanged_tier": "Humør Endret ({{tier}})",
+    "locationChanged_tier": "Sted Endret ({{tier}})",
+    "noteUpdated_tier": "Notat Oppdatert ({{tier}})",
+    "frontSwitch_tier": "Frontbytte ({{tier}})"
   },
   "journal": {
     "locked": "Dagbok Låst",
@@ -700,7 +766,8 @@
     "templateBody": "Oppføringsinnhold (forhåndsinnstilt)",
     "pinnedLabel": "Festet",
     "lockedLabel": "Låst",
-    "pinNamed": "Fest {{title}}"
+    "pinNamed": "Fest {{title}}",
+    "exportEntry": "Eksporter Innlegg"
   },
   "share": {
     "notValidSPExport": "Denne filen ser ikke ut til å være en gyldig Simply Plural-eksport.",
@@ -818,11 +885,26 @@
     "backupFileSuffix": "sikkerhetskopi",
     "errUnexpected": "Noe gikk galt. Sjekk filen og prøv igjen.",
     "importProgressCount": "{{done}}/{{total}}",
-    "pkImportToken": "PluralKit-import (token)"
+    "pkImportToken": "PluralKit-import (token)",
+    "exportAs": "Eksporter som {{format}}",
+    "exportTitleLine": "Tittel: {{title}}",
+    "exportDateLine": "Dato: {{date}}",
+    "exportAuthorsLine": "Forfattere: {{authors}}",
+    "journalExport": "Dagbok-eksport",
+    "exportJournalOnly": "Eksporter kun dagbokoppføringer.",
+    "perEntryHint": "Per-oppføring eksport: trykk ↑-ikonet på et dagbokkort.",
+    "exportFailed": "Eksport mislyktes",
+    "importJournalEntry": "Importer dagbokoppføring",
+    "importJournalDesc": "Importer .txt-, .md- eller .json-fil som ny oppføring.",
+    "pickFile": "↑ Velg fil å importere",
+    "backupLooksLike": "Dette ser ut som en sikkerhetskopi. Bruk Gjenopprett sikkerhetskopi i stedet.",
+    "unsupportedFormat": "Formatet \".{{ext}}\" støttes ikke. Støttede: .txt, .md, .json",
+    "importedAsEntry": "\"{{title}}\" importert som ny dagbokoppføring."
   },
   "hub": {
     "supportPS": "Støtt Plural Star",
-    "supportPSBlurb": "Buy Me a Coffee",
+    "supportOriginalDev": "Støtt den opprinnelige PS-utvikleren",
+    "supportNewDev": "Støtt den nye PS-utvikleren",
     "overlapMore": "+{{count}} til",
     "addHistoryDesc": "Legg til en retroaktiv front-historikkoppføring manuelt.",
     "startTime": "Starttid",
@@ -858,11 +940,13 @@
     "discordBlurb": "Fellesskapschat og støtte",
     "modManager": "Modbehandler",
     "modManagerBlurb": "SparkleScript-modder",
-    "overlapEntry": "{{names}} ({{time}})"
+    "overlapEntry": "{{names}} ({{time}})",
+    "editEntry": "Rediger oppføring"
   },
   "editor": {
     "urlPlaceholder": "URL her",
-    "textPlaceholder": "tekst"
+    "textPlaceholder": "tekst",
+    "linkUrl": "url"
   },
   "markdown": {
     "toolImageLeft": "Bilde til venstre, tekst til høyre",
@@ -880,7 +964,13 @@
     "toolBoldShort": "B",
     "toolItalicShort": "I",
     "toolStrikeShort": "S",
-    "toolH1Short": "H"
+    "toolH1Short": "H",
+    "toolH2": "Overskrift 2",
+    "toolH3": "Overskrift 3",
+    "toolLink": "Lenke",
+    "toolImage": "Bilde",
+    "toolNumbered": "Nummerert liste",
+    "toolDivider": "Skillelinje"
   },
   "modal": {
     "appFont": "App-skrifttype",
@@ -978,7 +1068,14 @@
     "facetName": "Navn på fasett",
     "nickname": "Kallenavn",
     "noteOptional": "Notat (valgfritt)",
-    "updateFront": "Oppdater front"
+    "updateFront": "Oppdater front",
+    "linkPfp": "Koble til bilde",
+    "appLockPassword": "Passord for applås",
+    "appLockPasswordDesc": "Trykk på låsikonet øverst i appen for å låse. Du blir bedt om dette passordet for å låse opp.",
+    "appLockPasswordPlaceholder": "Passord for å låse opp appen",
+    "dateOrder": "Datorekkefølge",
+    "addAppLockPassword": "Legg til passord for applås",
+    "removeAppLockPassword": "Fjern passord for applås"
   },
   "notification": {
     "mood": "Humør: {{mood}}",
@@ -990,7 +1087,25 @@
     "coConscious": "Co-Bevisst: {{names}}",
     "cfShort": "CF: {{names}}",
     "ccShort": "CB: {{names}}",
-    "tierLine": "{{tier}}: {{names}}"
+    "tierLine": "{{tier}}: {{names}}",
+    "chatPingTitle": "◆ {{speaker}} pinget deg i #{{channel}}",
+    "chatPingBody": "{{preview}}",
+    "chatPingBodyEmpty": "Trykk for å se meldingen.",
+    "frontCheck": "Front-påminnelse",
+    "frontCheckDesc": "Periodisk varsel for å sjekke hvem som fronter.",
+    "statusCheck": "Statussjekk",
+    "statusCheckDesc": "Minn meg på å oppdatere statusen min.",
+    "whatsYourStatus": "Hva er statusen din akkurat nå?",
+    "frontCheckOff": "Av",
+    "everyNHours_other": "Hver {{count}}.t",
+    "everyNHours_one": "Hver time",
+    "whosFronting": "Hvem fronter nå?",
+    "noteboard": "Postkasse-varsler",
+    "noteboardDesc": "Varsle meg når et frontende medlem har ulest post i Postkassen sin.",
+    "noteboardUnreadTitle_one": "◇ {{count}} ulest notat",
+    "noteboardUnreadTitle_other": "◇ {{count}} uleste notater",
+    "noteboardUnreadLine_one": "{{name}}: {{count}} nytt notat",
+    "noteboardUnreadLine_other": "{{name}}: {{count}} nye notater"
   },
   "language": {
     "it": "Italiano",
@@ -1147,7 +1262,17 @@
     "reactionCount": "{{emoji}}-reaksjon, {{count}}",
     "replyingToName": "Svarer {{name}}",
     "cancelReply": "Avbryt svar",
-    "cancelEdit": "Avbryt redigering"
+    "cancelEdit": "Avbryt redigering",
+    "ping": "Ping",
+    "imagePreview": "[bilde]",
+    "archiveChannelMsg": "Eksporter meldinger og arkiver denne kanalen?",
+    "archiveClose": "Arkiver og lukk",
+    "archiveFresh": "Arkiver og fortsett ny",
+    "archived": "Arkivert",
+    "archivedMsg": "Kanal arkivert. Eksport lagret som {{filename}}.",
+    "archivedFreshMsg": "Meldinger arkivert som {{filename}}. Kanal tømt.",
+    "fileTooLarge": "Filer på opptil {{mb}} MB kan legges ved.",
+    "imageFailed": "Bilde feilet"
   },
   "noteboard": {
     "title": "Notattavle",
@@ -1361,5 +1486,25 @@
     "errGuide": "SparkleScript-veiledningen kunne ikke åpnes.",
     "loadOrder": "Modder lastes ovenfra og ned. Bruk Lagre og last inn på nytt for å ta i bruk en ny rekkefølge.",
     "saveReload": "Lagre og last inn på nytt"
+  },
+  "a11y": {
+    "lockApp": "Lås appen"
+  },
+  "dateOrder": {
+    "auto": "Automatisk",
+    "dmy": "Dag Måned År",
+    "mdy": "Måned Dag År",
+    "ymd": "År Måned Dag"
+  },
+  "lock": {
+    "locked": "Låst",
+    "password": "Passord",
+    "passwordPlaceholder": "Skriv inn passord",
+    "subtitle": "Skriv inn passordet ditt for å fortsette.",
+    "unlock": "Lås opp",
+    "wrongPassword": "Feil passord."
+  },
+  "mention": {
+    "pickMember": "Nevn et medlem"
   }
 }

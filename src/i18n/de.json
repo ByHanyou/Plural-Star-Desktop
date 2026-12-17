@@ -270,6 +270,9 @@
     "codeCopied": "Kopiert",
     "expiresIn": "Läuft ab in {{time}}",
     "notFound": "Code nicht gefunden — er ist vielleicht abgelaufen.",
+    "syncCodeOnFriends": "Das ist ein Sync-Code. Damit verknüpfst du deine eigenen Geräte unter „Geräte synchronisieren“. Um eine Freund*in hinzuzufügen, nutze ihren Freundschaftscode.",
+    "friendCodeOnSync": "Das ist ein Freundschaftscode. Er gehört unter „Freund*in hinzufügen“. Um dein eigenes Gerät zu verknüpfen, nutze einen Sync-Code von diesem Gerät.",
+    "codeFromOldApp": "Dieser Code stammt aus einer älteren Version von Plural Star. Bitte deine Freund*in, die App zu aktualisieren und dir einen neuen Code zu schicken.",
     "waitingThem": "Warte, bis sie deinen Code eingeben",
     "waitingYou": "Dein Code wurde eingegeben — gib jetzt ihren ein",
     "needsRefriend": "Die Verbindung besteht auf ihrer Seite nicht mehr. Entferne die Freundschaft und tauscht die Codes erneut aus.",
@@ -341,7 +344,41 @@
     "strokeCount_one": "{{count}} Strich",
     "strokeCount_other": "{{count}} Striche",
     "brushSizeN": "Pinselgröße {{size}}",
-    "panHint": "Bewege dich mit den Pfeiltasten über das Whiteboard."
+    "panHint": "Bewege dich mit den Pfeiltasten über das Whiteboard.",
+    "voPlaceShape": "{{shape}} hier platzieren",
+    "voPlacedShape": "{{shape}} platziert",
+    "voPolyPoint": "Ecke hier hinzufügen",
+    "voPolyFinish": "Polygon abschließen",
+    "voPolyPointAdded": "Ecke hinzugefügt",
+    "voFill": "Am Cursor füllen",
+    "voFillNone": "Hier ist keine geschlossene Fläche zum Füllen.",
+    "voFilled": "Gefüllt.",
+    "voStepValue": "Schritt {{px}} Pixel",
+    "voDrawUp": "Nach oben zeichnen",
+    "voDrawDown": "Nach unten zeichnen",
+    "voDrawLeft": "Nach links zeichnen",
+    "voDrawRight": "Nach rechts zeichnen",
+    "voMoveUp": "Nach oben bewegen",
+    "voMoveDown": "Nach unten bewegen",
+    "voMoveLeft": "Nach links bewegen",
+    "voMoveRight": "Nach rechts bewegen",
+    "voWhere": "Wo bin ich?",
+    "voRecenter": "Stift zentrieren",
+    "voCommands": "Befehlsliste",
+    "voUp": "nach oben",
+    "voDown": "nach unten",
+    "voLeft": "nach links",
+    "voRight": "nach rechts",
+    "voDrew": "Gezeichnet {{dir}} {{dist}}",
+    "voMoved": "Bewegt {{dir}} {{dist}}",
+    "voAt": "bei {{h}}, {{v}}",
+    "voPosRight": "{{n}} rechts",
+    "voPosLeft": "{{n}} links",
+    "voPosDown": "{{n}} unten",
+    "voPosUp": "{{n}} oben",
+    "voEdges": "{{left}} zum linken Rand, {{right}} zum rechten, {{top}} zum oberen, {{bottom}} zum unteren",
+    "voRecentered": "Stift wieder in der Mitte zentriert",
+    "voTwoParts": "{{a}}. {{b}}"
   },
   "systemMap": {
     "showColors": "Farben",
@@ -381,7 +418,14 @@
     "viewProfile": "Profil ansehen",
     "noneForMember": "Dieses Mitglied hat noch keine Beziehungen.",
     "zoomIn": "Vergrößern",
-    "zoomOut": "Verkleinern"
+    "zoomOut": "Verkleinern",
+    "resetView": "Ansicht zurücksetzen",
+    "editRelationship": "Beziehung bearbeiten",
+    "directional": "Gerichtet",
+    "inverseName": "Umgekehrte Bezeichnung",
+    "notePlaceholder": "Optionale Notiz…",
+    "depthN_one": "{{count}} Verbindung entfernt",
+    "depthN_other": "{{count}} Verbindungen entfernt"
   },
   "relType": {
     "love": "Liebe",
@@ -485,7 +529,8 @@
     "addNamed": "{{name}} hinzufügen",
     "labelColon": "{{label}}:",
     "moveUpNamed": "{{name}} nach oben verschieben",
-    "moveDownNamed": "{{name}} nach unten verschieben"
+    "moveDownNamed": "{{name}} nach unten verschieben",
+    "exportItem": "{{name}} exportieren"
   },
   "errorBoundary": {
     "title": "Etwas ist schiefgelaufen",
@@ -664,7 +709,28 @@
     "deleteConfirm1": "Diesen Eintrag wirklich löschen?",
     "deleteConfirm2": "Das kann nicht rückgängig gemacht werden. Wirklich löschen?",
     "deleteConfirm3": "Letzte Bestätigung: endgültig löschen?",
-    "deleteEntry": "Eintrag löschen"
+    "deleteEntry": "Eintrag löschen",
+    "editEntry": "Bearbeiten",
+    "memberHistory": "Mitglieder-Verlauf",
+    "noMembers": "Noch keine Mitglieder hinzugefügt.",
+    "noActivity": "Keine aufgezeichnete Aktivität für {{name}}.",
+    "selectMember": "Mitglied auswählen",
+    "totalTime": "Gesamtzeit",
+    "sessions": "Sitzungen",
+    "topMood": "Häufigste Stimmung",
+    "topLocation": "Häufigster Ort",
+    "moodLocationChanged": "Stimmung & Ort Geändert",
+    "moodChanged": "Stimmung Geändert",
+    "locationChanged": "Ort Geändert",
+    "noteUpdated": "Notiz Aktualisiert",
+    "journalEntry": "Tagebucheintrag",
+    "frontSwitch": "Front-Wechsel",
+    "statusChange": "Statusänderung",
+    "moodLocationChanged_tier": "Stimmung & Ort Geändert ({{tier}})",
+    "moodChanged_tier": "Stimmung Geändert ({{tier}})",
+    "locationChanged_tier": "Ort Geändert ({{tier}})",
+    "noteUpdated_tier": "Notiz Aktualisiert ({{tier}})",
+    "frontSwitch_tier": "Front-Wechsel ({{tier}})"
   },
   "journal": {
     "locked": "Tagebuch Gesperrt",
@@ -699,7 +765,8 @@
     "templateBody": "Eintragstext (voreingestellt)",
     "pinnedLabel": "Angeheftet",
     "lockedLabel": "Gesperrt",
-    "pinNamed": "{{title}} anheften"
+    "pinNamed": "{{title}} anheften",
+    "exportEntry": "Eintrag Exportieren"
   },
   "share": {
     "notValidSPExport": "Diese Datei scheint kein gültiger Simply Plural Export zu sein.",
@@ -817,11 +884,26 @@
     "backupFileSuffix": "sicherung",
     "errUnexpected": "Etwas ist schiefgelaufen. Bitte überprüfe die Datei und versuche es erneut.",
     "importProgressCount": "{{done}}/{{total}}",
-    "pkImportToken": "PluralKit Import (Token)"
+    "pkImportToken": "PluralKit Import (Token)",
+    "exportAs": "Als {{format}} exportieren",
+    "exportTitleLine": "Titel: {{title}}",
+    "exportDateLine": "Datum: {{date}}",
+    "exportAuthorsLine": "Autoren: {{authors}}",
+    "journalExport": "Tagebuch-Export",
+    "exportJournalOnly": "Exportiere nur deine Tagebucheinträge.",
+    "perEntryHint": "Export pro Eintrag: Tippe auf das ↑-Symbol auf jeder Tagebuchkarte.",
+    "exportFailed": "Export Fehlgeschlagen",
+    "importJournalEntry": "Tagebucheintrag Importieren",
+    "importJournalDesc": "Importiere eine .txt-, .md- oder .json-Datei als neuen Tagebucheintrag.",
+    "pickFile": "↑ Datei Auswählen",
+    "backupLooksLike": "Das sieht nach einer Sicherungsdatei aus. Verwende stattdessen Sicherung Wiederherstellen.",
+    "unsupportedFormat": "Nicht unterstütztes Format \".{{ext}}\". Unterstützt: .txt, .md, .json",
+    "importedAsEntry": "\"{{title}}\" als neuer Tagebucheintrag importiert."
   },
   "editor": {
     "urlPlaceholder": "URL hier",
-    "textPlaceholder": "Text"
+    "textPlaceholder": "Text",
+    "linkUrl": "url"
   },
   "markdown": {
     "toolImageLeft": "Bild links, Text rechts",
@@ -839,7 +921,13 @@
     "toolBoldShort": "B",
     "toolItalicShort": "I",
     "toolStrikeShort": "S",
-    "toolH1Short": "H"
+    "toolH1Short": "H",
+    "toolH2": "Überschrift 2",
+    "toolH3": "Überschrift 3",
+    "toolLink": "Link",
+    "toolImage": "Bild",
+    "toolNumbered": "Nummerierte Liste",
+    "toolDivider": "Trennlinie"
   },
   "modal": {
     "appFont": "App-Schriftart",
@@ -937,7 +1025,14 @@
     "cropResizeTopRight": "Größe über die obere rechte Ecke ändern (Pfeiltasten)",
     "cropResizeBottomLeft": "Größe über die untere linke Ecke ändern (Pfeiltasten)",
     "cropResizeBottomRight": "Größe über die untere rechte Ecke ändern (Pfeiltasten)",
-    "fontDefault": "Standard"
+    "fontDefault": "Standard",
+    "linkPfp": "Bild verknüpfen",
+    "appLockPassword": "App-Sperrpasswort",
+    "appLockPasswordDesc": "Tippe oben in der App auf das Schloss-Symbol, um zu sperren. Dieses Passwort wird zum Entsperren abgefragt.",
+    "appLockPasswordPlaceholder": "Passwort zum Entsperren der App",
+    "dateOrder": "Datumsreihenfolge",
+    "addAppLockPassword": "App-Sperrpasswort hinzufügen",
+    "removeAppLockPassword": "App-Sperrpasswort entfernen"
   },
   "notification": {
     "mood": "Stimmung: {{mood}}",
@@ -949,7 +1044,25 @@
     "coConscious": "Co-Bewusst: {{names}}",
     "cfShort": "CF: {{names}}",
     "ccShort": "CB: {{names}}",
-    "tierLine": "{{tier}}: {{names}}"
+    "tierLine": "{{tier}}: {{names}}",
+    "chatPingTitle": "◆ {{speaker}} hat dich in #{{channel}} angepingt",
+    "chatPingBody": "{{preview}}",
+    "chatPingBodyEmpty": "Tippe, um die Nachricht anzuzeigen.",
+    "frontCheck": "Front-Erinnerung",
+    "frontCheckDesc": "Regelmäßige Benachrichtigung, um den aktuellen Fronter zu prüfen.",
+    "statusCheck": "Status-Check",
+    "statusCheckDesc": "Erinnere mich daran, meinen Status zu aktualisieren.",
+    "whatsYourStatus": "Wie ist dein Status gerade?",
+    "frontCheckOff": "Aus",
+    "everyNHours_other": "Alle {{count}}h",
+    "everyNHours_one": "Jede Stunde",
+    "whosFronting": "Wer ist gerade am Front?",
+    "noteboard": "Postfach-Benachrichtigungen",
+    "noteboardDesc": "Mich benachrichtigen, wenn ein frontendes Mitglied ungelesene Post in seinem Postfach hat.",
+    "noteboardUnreadTitle_one": "◇ {{count}} ungelesene Notiz",
+    "noteboardUnreadTitle_other": "◇ {{count}} ungelesene Notizen",
+    "noteboardUnreadLine_one": "{{name}}: {{count}} neue Notiz",
+    "noteboardUnreadLine_other": "{{name}}: {{count}} neue Notizen"
   },
   "language": {
     "it": "Italiano",
@@ -1029,7 +1142,8 @@
   },
   "hub": {
     "supportPS": "Plural Star unterstützen",
-    "supportPSBlurb": "Buy Me a Coffee",
+    "supportOriginalDev": "Die Person unterstützen, die PS entwickelt hat",
+    "supportNewDev": "Die Person unterstützen, die PS jetzt entwickelt",
     "addHistoryDesc": "Manuell einen rückwirkenden Front-Verlaufseintrag hinzufügen.",
     "startTime": "Startzeit",
     "endTime": "Endzeit",
@@ -1065,7 +1179,8 @@
     "discordBlurb": "Community-Chat & Support",
     "modManager": "Mod-Manager",
     "modManagerBlurb": "SparkleScript-Mods",
-    "overlapEntry": "{{names}} ({{time}})"
+    "overlapEntry": "{{names}} ({{time}})",
+    "editEntry": "Eintrag bearbeiten"
   },
   "stats": {
     "last90": "90 Tage",
@@ -1146,7 +1261,17 @@
     "reactionCount": "{{emoji}}-Reaktion, {{count}}",
     "replyingToName": "Antwort an {{name}}",
     "cancelReply": "Antwort abbrechen",
-    "cancelEdit": "Bearbeiten abbrechen"
+    "cancelEdit": "Bearbeiten abbrechen",
+    "ping": "Anpingen",
+    "imagePreview": "[Bild]",
+    "archiveChannelMsg": "Nachrichten exportieren und Kanal archivieren?",
+    "archiveClose": "Archivieren & Schließen",
+    "archiveFresh": "Archivieren & Neu Starten",
+    "archived": "Archiviert",
+    "archivedMsg": "Kanal archiviert. Export gespeichert als {{filename}}.",
+    "archivedFreshMsg": "Nachrichten archiviert als {{filename}}. Kanal geleert.",
+    "fileTooLarge": "Es können Dateien bis {{mb}} MB angehängt werden.",
+    "imageFailed": "Bild Fehlgeschlagen"
   },
   "noteboard": {
     "title": "Notiztafel",
@@ -1359,5 +1484,25 @@
     "errGuide": "Die SparkleScript-Anleitung konnte nicht geöffnet werden.",
     "loadOrder": "Mods werden von oben nach unten geladen. Mit Speichern & neu laden wendest du eine neue Reihenfolge an.",
     "saveReload": "Speichern & neu laden"
+  },
+  "a11y": {
+    "lockApp": "App sperren"
+  },
+  "dateOrder": {
+    "auto": "Automatisch",
+    "dmy": "Tag Monat Jahr",
+    "mdy": "Monat Tag Jahr",
+    "ymd": "Jahr Monat Tag"
+  },
+  "lock": {
+    "locked": "Gesperrt",
+    "password": "Passwort",
+    "passwordPlaceholder": "Passwort eingeben",
+    "subtitle": "Gib dein Passwort ein, um fortzufahren.",
+    "unlock": "Entsperren",
+    "wrongPassword": "Falsches Passwort."
+  },
+  "mention": {
+    "pickMember": "Ein Mitglied erwähnen"
   }
 }

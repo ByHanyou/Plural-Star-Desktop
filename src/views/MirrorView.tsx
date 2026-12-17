@@ -15,6 +15,7 @@ import { MirrorJournal } from './mirror/MirrorJournal';
 import { MirrorPlanner } from './mirror/MirrorPlanner';
 import { MirrorWhiteboard } from './mirror/MirrorWhiteboard';
 import { groupsPayload, useMirrorFeed } from './mirror/useMirrorFeed';
+import { openWithSecret } from '../utils/secrets';
 
 interface Props {
   open: boolean;
@@ -32,30 +33,39 @@ export function MirrorView({ open, peerId, displayName, feature, online, onClose
   const [pwInput, setPwInput] = useState('');
   const [pwError, setPwError] = useState(false);
   const [unlocked, setUnlocked] = useState<ReadonlySet<string>>(new Set());
+  const [opened, setOpened] = useState<ReadonlyMap<string, string>>(new Map());
+  const [checking, setChecking] = useState(false);
 
   useEffect(() => {
     if (!open) return;
     setOpenEntry(null);
     setUnlocked(new Set());
+    setOpened(new Map());
   }, [open, peerId, feature, request]);
 
   const media = useMemo(() => new Map(Object.entries(entry?.media || {})), [entry]);
   const groupsOf = (id: string) => (groupCache ? groupCache.groups.filter(g => (groupCache.membership.get(g.id) || []).some(x => x.id === id)) : []);
 
   const openJournalEntry = (e: JournalEntry) => {
-    if (e.locked) return;
+    if (e.locked && !e.sealedBody) return;
     setPwInput('');
     setPwError(false);
     setOpenEntry(e);
   };
 
-  const unlockEntry = () => {
-    if (openEntry && pwInput === openEntry.password) {
-      setUnlocked(new Set(unlocked).add(openEntry.id));
-      setPwError(false);
-    } else {
+  const unlockEntry = async () => {
+    const e = openEntry;
+    if (!e || checking) return;
+    setChecking(true);
+    const body = e.sealedBody ? await openWithSecret(pwInput, e.sealedBody) : pwInput === e.password ? e.body : null;
+    setChecking(false);
+    if (body === null) {
       setPwError(true);
+      return;
     }
+    setOpened(prev => new Map(prev).set(e.id, body));
+    setUnlocked(prev => new Set(prev).add(e.id));
+    setPwError(false);
   };
 
   const body = () => {
@@ -75,7 +85,7 @@ export function MirrorView({ open, peerId, displayName, feature, online, onClose
     }
   };
 
-  const locked = !!openEntry?.password && !unlocked.has(openEntry.id);
+  const locked = !!openEntry && (!!openEntry.password || !!openEntry.sealedBody) && !unlocked.has(openEntry.id);
 
   return (
     <>
@@ -95,12 +105,12 @@ export function MirrorView({ open, peerId, displayName, feature, online, onClose
             <p style={mutedText}>{t('journal.passwordPrompt')}</p>
             <Field label={t('journal.password')} value={pwInput} onChange={v => { setPwInput(v); setPwError(false); }} placeholder={t('journal.password')} type="password" />
             {pwError && <p role="alert" style={{ fontSize: 12, color: 'var(--danger)' }}>{t('journal.wrongPassword')}</p>}
-            <Btn onClick={unlockEntry} disabled={!pwInput}>{t('common.unlock')}</Btn>
+            <Btn onClick={() => void unlockEntry()} disabled={!pwInput || checking}>{t('common.unlock')}</Btn>
           </>
         ) : (
           <>
             {openEntry?.timestamp ? <p style={mutedText}>{fmtTime(openEntry.timestamp)}</p> : null}
-            <MarkdownText text={openEntry?.body || ''} />
+            <MarkdownText text={(openEntry && opened.get(openEntry.id)) || openEntry?.body || ''} />
           </>
         )}
       </Modal>

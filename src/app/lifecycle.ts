@@ -12,6 +12,8 @@ import { loadAll, reloadKeys } from '../store/boot';
 import { startMedicalReminders } from '../services/medicalReminders';
 import { startPlannerReminders } from '../services/plannerReminders';
 import { startFriendAlerts } from '../services/friendAlerts';
+import { startFrontCheck } from '../services/frontCheck';
+import { startNoteboardAlerts } from '../services/noteboardAlerts';
 import { checkForUpdate } from '../updateCheck';
 import type { ViewId } from './views';
 
@@ -41,6 +43,8 @@ export const useBackgroundServices = (): void => {
   useEffect(() => startMedicalReminders(), []);
   useEffect(() => startPlannerReminders(), []);
   useEffect(() => startFriendAlerts(), []);
+  useEffect(() => startFrontCheck(), []);
+  useEffect(() => startNoteboardAlerts(), []);
   useEffect(() => {
     NetworkManager.init()
       .catch(e => log.error('network', 'init failed:', e))

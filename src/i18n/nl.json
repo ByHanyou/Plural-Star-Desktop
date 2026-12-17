@@ -112,7 +112,8 @@
     "addNamed": "{{name}} toevoegen",
     "labelColon": "{{label}}:",
     "moveUpNamed": "{{name}} omhoog verplaatsen",
-    "moveDownNamed": "{{name}} omlaag verplaatsen"
+    "moveDownNamed": "{{name}} omlaag verplaatsen",
+    "exportItem": "{{name}} exporteren"
   },
   "errorBoundary": {
     "title": "Er ging iets mis",
@@ -291,7 +292,28 @@
     "tlSpan": "{{start}} → {{end}} ({{dur}})",
     "tlRange": "{{start}} → {{end}}",
     "deleteEntryAt": "Item van {{time}} verwijderen",
-    "deleteEntryStep": "Item verwijderen ({{step}}/{{total}})"
+    "deleteEntryStep": "Item verwijderen ({{step}}/{{total}})",
+    "memberHistory": "Ledengeschiedenis",
+    "noMembers": "Nog geen leden toegevoegd.",
+    "noActivity": "Nog geen activiteit vastgelegd voor {{name}}.",
+    "selectMember": "Kies een lid",
+    "totalTime": "Totale tijd",
+    "sessions": "Sessies",
+    "topMood": "Topstemming",
+    "topLocation": "Toplocatie",
+    "moodLocationChanged": "Stemming en locatie gewijzigd",
+    "moodChanged": "Stemming gewijzigd",
+    "locationChanged": "Locatie gewijzigd",
+    "noteUpdated": "Notitie bijgewerkt",
+    "journalEntry": "Dagboeknotitie",
+    "frontSwitch": "Frontwissel",
+    "statusChange": "Statuswijziging",
+    "editEntry": "Bewerken",
+    "moodLocationChanged_tier": "Stemming en locatie gewijzigd ({{tier}})",
+    "moodChanged_tier": "Stemming gewijzigd ({{tier}})",
+    "locationChanged_tier": "Locatie gewijzigd ({{tier}})",
+    "noteUpdated_tier": "Notitie bijgewerkt ({{tier}})",
+    "frontSwitch_tier": "Frontwissel ({{tier}})"
   },
   "journal": {
     "locked": "Dagboek vergrendeld",
@@ -326,7 +348,8 @@
     "templateBody": "Notitietekst (vooraf ingevuld)",
     "pinnedLabel": "Vastgezet",
     "lockedLabel": "Vergrendeld",
-    "pinNamed": "{{title}} vastzetten"
+    "pinNamed": "{{title}} vastzetten",
+    "exportEntry": "Notitie exporteren"
   },
   "share": {
     "notValidSPExport": "Dit bestand lijkt geen geldige Simply Plural-export.",
@@ -444,7 +467,21 @@
     "backupFileSuffix": "back-up",
     "errUnexpected": "Er ging iets mis. Controleer het bestand en probeer het opnieuw.",
     "importProgressCount": "{{done}}/{{total}}",
-    "pkImportToken": "PluralKit-import (token)"
+    "pkImportToken": "PluralKit-import (token)",
+    "journalExport": "Dagboekexport",
+    "exportJournalOnly": "Exporteer alleen je dagboeknotities.",
+    "perEntryHint": "Export per notitie: tik op het ↑-icoon op een dagboekkaart.",
+    "exportFailed": "Export mislukt",
+    "importJournalEntry": "Dagboeknotitie importeren",
+    "importJournalDesc": "Importeer een .txt-, .md- of .json-bestand als nieuwe dagboeknotitie.",
+    "pickFile": "↑ Kies bestand om te importeren",
+    "backupLooksLike": "Dat lijkt een back-upbestand. Gebruik Back-up herstellen.",
+    "unsupportedFormat": "Niet-ondersteund formaat \".{{ext}}\". Ondersteund: .txt, .md, .json",
+    "importedAsEntry": "\"{{title}}\" geïmporteerd als nieuwe dagboeknotitie.",
+    "exportAs": "Exporteren als {{format}}",
+    "exportTitleLine": "Titel: {{title}}",
+    "exportDateLine": "Datum: {{date}}",
+    "exportAuthorsLine": "Auteurs: {{authors}}"
   },
   "hub": {
     "addHistoryDesc": "Voeg handmatig een frontregistratie met terugwerkende kracht toe.",
@@ -470,7 +507,8 @@
     "systemChat": "Systeemchat",
     "dashboard": "← Dashboard",
     "supportPS": "Steun Plural Star",
-    "supportPSBlurb": "Buy Me a Coffee",
+    "supportOriginalDev": "Steun de oorspronkelijke PS-ontwikkelaar",
+    "supportNewDev": "Steun de nieuwe PS-ontwikkelaar",
     "credits": "Credits",
     "creditIos": "Plural Star iOS-port",
     "creditsBlurb": "Communitybijdragers",
@@ -484,11 +522,13 @@
     "discordBlurb": "Communitychat & ondersteuning",
     "modManager": "Modbeheer",
     "modManagerBlurb": "SparkleScript-mods",
-    "overlapEntry": "{{names}} ({{time}})"
+    "overlapEntry": "{{names}} ({{time}})",
+    "editEntry": "Item bewerken"
   },
   "editor": {
     "urlPlaceholder": "URL hier",
-    "textPlaceholder": "tekst"
+    "textPlaceholder": "tekst",
+    "linkUrl": "url"
   },
   "markdown": {
     "toolImageLeft": "Afbeelding links, tekst rechts",
@@ -506,7 +546,13 @@
     "toolBoldShort": "B",
     "toolItalicShort": "I",
     "toolStrikeShort": "S",
-    "toolH1Short": "H"
+    "toolH1Short": "H",
+    "toolH2": "Kop 2",
+    "toolH3": "Kop 3",
+    "toolLink": "Link",
+    "toolImage": "Afbeelding",
+    "toolNumbered": "Genummerde lijst",
+    "toolDivider": "Scheidingslijn"
   },
   "modal": {
     "changePfp": "Profielfoto wijzigen",
@@ -604,7 +650,14 @@
     "cropResizeTopRight": "Formaat wijzigen vanuit de rechterbovenhoek (pijltjestoetsen)",
     "cropResizeBottomLeft": "Formaat wijzigen vanuit de linkeronderhoek (pijltjestoetsen)",
     "cropResizeBottomRight": "Formaat wijzigen vanuit de rechteronderhoek (pijltjestoetsen)",
-    "fontDefault": "Standaard"
+    "fontDefault": "Standaard",
+    "linkPfp": "Afbeelding koppelen",
+    "appLockPassword": "App-vergrendelwachtwoord",
+    "appLockPasswordDesc": "Tik op het slot-icoon bovenin de app om te vergrendelen. Je krijgt dit wachtwoord gevraagd om te ontgrendelen.",
+    "appLockPasswordPlaceholder": "Wachtwoord om de app te ontgrendelen",
+    "dateOrder": "Datumvolgorde",
+    "addAppLockPassword": "App-vergrendelwachtwoord toevoegen",
+    "removeAppLockPassword": "App-vergrendelwachtwoord verwijderen"
   },
   "notification": {
     "mood": "Stemming: {{mood}}",
@@ -616,7 +669,25 @@
     "coConscious": "Co-bewust: {{names}}",
     "cfShort": "CF: {{names}}",
     "ccShort": "CB: {{names}}",
-    "tierLine": "{{tier}}: {{names}}"
+    "tierLine": "{{tier}}: {{names}}",
+    "frontCheck": "Frontcheck",
+    "frontCheckDesc": "Herinner me eraan te checken wie er front.",
+    "statusCheck": "Statuscheck",
+    "statusCheckDesc": "Herinner me eraan mijn status bij te werken.",
+    "whatsYourStatus": "Wat is je status op dit moment?",
+    "frontCheckOff": "Uit",
+    "everyNHours_other": "Elke {{count}} uur",
+    "everyNHours_one": "Elk uur",
+    "whosFronting": "Wie front er op dit moment?",
+    "noteboard": "Brievenbus-meldingen",
+    "noteboardDesc": "Waarschuw me wanneer een frontend lid ongelezen post in de Brievenbus heeft.",
+    "noteboardUnreadTitle_one": "◇ {{count}} ongelezen notitie",
+    "noteboardUnreadTitle_other": "◇ {{count}} ongelezen notities",
+    "noteboardUnreadLine_one": "{{name}}: {{count}} nieuwe notitie",
+    "noteboardUnreadLine_other": "{{name}}: {{count}} nieuwe notities",
+    "chatPingTitle": "◆ {{speaker}} heeft je gepingd in #{{channel}}",
+    "chatPingBody": "{{preview}}",
+    "chatPingBodyEmpty": "Tik om het bericht te bekijken."
   },
   "language": {
     "en": "English",
@@ -907,6 +978,9 @@
     "codeCopied": "Gekopieerd",
     "expiresIn": "Verloopt over {{time}}",
     "notFound": "Die code is niet gevonden — mogelijk is die verlopen.",
+    "syncCodeOnFriends": "Dat is een synccode. Die is om je eigen apparaten te koppelen onder \"Synchroniseer je apparaten\". Gebruik de vriendcode van je vriend om een vriend toe te voegen.",
+    "friendCodeOnSync": "Dat is een vriendcode. Die hoort onder \"Vriend toevoegen\". Gebruik een synccode van dat apparaat om je eigen apparaat te koppelen.",
+    "codeFromOldApp": "Die code komt uit een oudere versie van Plural Star. Vraag je vriend om de app bij te werken en je een nieuwe code te sturen.",
     "waitingThem": "Wachten tot ze jouw code invoeren",
     "waitingYou": "Ze hebben jouw code ingevoerd — voer die van hen in om te verbinden",
     "needsRefriend": "Ze zijn niet meer met je verbonden. Verwijder deze vriend en wissel opnieuw codes uit.",
@@ -978,7 +1052,41 @@
     "strokeCount_one": "{{count}} streek",
     "strokeCount_other": "{{count}} streken",
     "brushSizeN": "Penseelgrootte {{size}}",
-    "panHint": "Gebruik de pijltjestoetsen om over het whiteboard te bewegen."
+    "panHint": "Gebruik de pijltjestoetsen om over het whiteboard te bewegen.",
+    "voPlaceShape": "Plaats {{shape}} hier",
+    "voPlacedShape": "{{shape}} geplaatst",
+    "voPolyPoint": "Voeg hier een hoekpunt toe",
+    "voPolyFinish": "Veelhoek voltooien",
+    "voPolyPointAdded": "Hoekpunt toegevoegd",
+    "voFill": "Vullen bij cursor",
+    "voFillNone": "Geen gesloten vlak om hier te vullen.",
+    "voFilled": "Gevuld.",
+    "voStepValue": "Stap {{px}} pixels",
+    "voDrawUp": "Teken omhoog",
+    "voDrawDown": "Teken omlaag",
+    "voDrawLeft": "Teken naar links",
+    "voDrawRight": "Teken naar rechts",
+    "voMoveUp": "Beweeg omhoog",
+    "voMoveDown": "Beweeg omlaag",
+    "voMoveLeft": "Beweeg naar links",
+    "voMoveRight": "Beweeg naar rechts",
+    "voWhere": "Waar ben ik?",
+    "voRecenter": "Pen centreren",
+    "voCommands": "Commandolijst",
+    "voUp": "omhoog",
+    "voDown": "omlaag",
+    "voLeft": "links",
+    "voRight": "rechts",
+    "voDrew": "{{dist}} {{dir}} getekend",
+    "voMoved": "{{dist}} {{dir}} bewogen",
+    "voAt": "op {{h}}, {{v}}",
+    "voPosRight": "{{n}} rechts",
+    "voPosLeft": "{{n}} links",
+    "voPosDown": "{{n}} omlaag",
+    "voPosUp": "{{n}} omhoog",
+    "voEdges": "{{left}} tot linkerrand, {{right}} tot rechts, {{top}} tot boven, {{bottom}} tot onder",
+    "voRecentered": "Pen weer in het midden gezet",
+    "voTwoParts": "{{a}}. {{b}}"
   },
   "systemMap": {
     "showColors": "Kleuren",
@@ -1018,7 +1126,14 @@
     "nodeHops_other": "{{name}}, {{count}} stappen verwijderd",
     "deleteRelationshipWith": "Relatie met {{name}} verwijderen",
     "zoomIn": "Inzoomen",
-    "zoomOut": "Uitzoomen"
+    "zoomOut": "Uitzoomen",
+    "resetView": "Weergave herstellen",
+    "editRelationship": "Relatie bewerken",
+    "directional": "Gericht",
+    "inverseName": "Omgekeerd label",
+    "notePlaceholder": "Optionele notitie…",
+    "depthN_one": "{{count}} verbinding ver",
+    "depthN_other": "{{count}} verbindingen ver"
   },
   "relType": {
     "love": "Liefde",
@@ -1146,7 +1261,17 @@
     "reactionCount": "{{emoji}}-reactie, {{count}}",
     "replyingToName": "Antwoord op {{name}}",
     "cancelReply": "Antwoord annuleren",
-    "cancelEdit": "Bewerken annuleren"
+    "cancelEdit": "Bewerken annuleren",
+    "archiveChannelMsg": "Berichten exporteren en dit kanaal archiveren?",
+    "archiveClose": "Archiveren & sluiten",
+    "archiveFresh": "Archiveren & opnieuw beginnen",
+    "archived": "Gearchiveerd",
+    "archivedMsg": "Kanaal gearchiveerd. Export opgeslagen als {{filename}}.",
+    "archivedFreshMsg": "Berichten gearchiveerd als {{filename}}. Kanaal geleegd.",
+    "fileTooLarge": "Bestanden tot {{mb}} MB kunnen worden bijgevoegd.",
+    "imageFailed": "Afbeelding mislukt",
+    "ping": "Ping",
+    "imagePreview": "[afbeelding]"
   },
   "customFields": {
     "title": "Aangepaste velden",
@@ -1359,5 +1484,25 @@
     "errGuide": "De SparkleScript-handleiding kon niet worden geopend.",
     "loadOrder": "Mods laden van boven naar beneden. Gebruik Opslaan en herladen om een nieuwe volgorde toe te passen.",
     "saveReload": "Opslaan en herladen"
+  },
+  "a11y": {
+    "lockApp": "App vergrendelen"
+  },
+  "dateOrder": {
+    "auto": "Automatisch",
+    "dmy": "Dag Maand Jaar",
+    "mdy": "Maand Dag Jaar",
+    "ymd": "Jaar Maand Dag"
+  },
+  "lock": {
+    "locked": "Vergrendeld",
+    "password": "Wachtwoord",
+    "passwordPlaceholder": "Voer wachtwoord in",
+    "subtitle": "Voer je wachtwoord in om door te gaan.",
+    "unlock": "Ontgrendelen",
+    "wrongPassword": "Onjuist wachtwoord."
+  },
+  "mention": {
+    "pickMember": "Noem een lid"
   }
 }

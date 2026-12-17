@@ -7,6 +7,12 @@ import type { SaveRun } from '../../hooks/useSaveGuard';
 
 const MAP_HALF = 2000;
 const MAP_ASPECT = 560 / 900;
+const ZOOM_STEP = 1.3;
+const MIN_ZOOM = 0.5;
+const MAX_ZOOM = 8;
+const WHEEL_ZOOM_RATE = 0.005;
+const WHEEL_DELTA_CAP = 50;
+const HOME_VIEW = { zoom: 1, cx: 0, cy: 0 };
 
 export function useMapLayout(mapMembers: Member[], lockPositions: boolean, run: SaveRun) {
   const savedPositions = useAppStore(s => s.systemMapPositions);
@@ -16,7 +22,11 @@ export function useMapLayout(mapMembers: Member[], lockPositions: boolean, run: 
   posRef.current = posOverrides;
   const svgRef = useRef<SVGSVGElement>(null);
   const dragRef = useRef<{ id: string; pointerId: number; startX: number; startY: number; origX: number; origY: number; moved: boolean } | null>(null);
+  const panRef = useRef<{ pointerId: number; startX: number; startY: number; origX: number; origY: number; moved: boolean } | null>(null);
   const lastDragMovedRef = useRef(false);
+  const [view, setView] = useState(HOME_VIEW);
+  const viewRef = useRef(view);
+  viewRef.current = view;
 
   const clampMap = (v: number) => clamp(Math.round(v), -MAP_HALF, MAP_HALF);
   const n = mapMembers.length;
@@ -39,6 +49,7 @@ export function useMapLayout(mapMembers: Member[], lockPositions: boolean, run: 
     ex = Math.max(ex, ey / MAP_ASPECT);
     return [ex, ex * MAP_ASPECT];
   }, [pos, radius]);
+  const viewBox = `${view.cx - extX / view.zoom} ${view.cy - extY / view.zoom} ${(extX * 2) / view.zoom} ${(extY * 2) / view.zoom}`;
 
   const persistPositions = (next: Record<string, { x: number; y: number }>) => {
     void run(() => saveData('systemMapPositions', next));
@@ -47,8 +58,37 @@ export function useMapLayout(mapMembers: Member[], lockPositions: boolean, run: 
     const el = svgRef.current;
     if (!el) return 1;
     const r = el.getBoundingClientRect();
-    return r.width > 0 ? (extX * 2) / r.width : 1;
+    return r.width > 0 ? (extX * 2) / viewRef.current.zoom / r.width : 1;
   };
+  const zoomAt = (factor: number, clientX?: number, clientY?: number) => {
+    const el = svgRef.current;
+    const r = el ? el.getBoundingClientRect() : null;
+    setView(v => {
+      const zoom = clamp(v.zoom * factor, MIN_ZOOM, MAX_ZOOM);
+      if (!r || r.width <= 0 || clientX === undefined || clientY === undefined) return { ...v, zoom };
+      const shift = ((extX * 2) / r.width) * (1 / v.zoom - 1 / zoom);
+      return { zoom, cx: v.cx + (clientX - r.left - r.width / 2) * shift, cy: v.cy + (clientY - r.top - r.height / 2) * shift };
+    });
+  };
+  const zoomAtRef = useRef(zoomAt);
+  zoomAtRef.current = zoomAt;
+  const zoomIn = () => zoomAt(ZOOM_STEP);
+  const zoomOut = () => zoomAt(1 / ZOOM_STEP);
+  const resetView = () => setView(HOME_VIEW);
+
+  const hasMap = n > 0;
+  useEffect(() => {
+    const el = svgRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      zoomAtRef.current(Math.exp(-clamp(e.deltaY, -WHEEL_DELTA_CAP, WHEEL_DELTA_CAP) * WHEEL_ZOOM_RATE), e.clientX, e.clientY);
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, [hasMap]);
+
   const onNodePointerDown = (id: string, p: { x: number; y: number }) => (e: React.PointerEvent) => {
     if (e.button !== 0 || lockPositions) return;
     (e.target as Element).setPointerCapture?.(e.pointerId);
@@ -86,5 +126,33 @@ export function useMapLayout(mapMembers: Member[], lockPositions: boolean, run: 
     persistPositions(posRef.current);
   };
 
-  return { svgRef, pos, extX, extY, lastDragMovedRef, onNodePointerDown, onNodePointerMove, onNodePointerUp, nudgeNode };
+  const onMapPointerDown = (e: React.PointerEvent) => {
+    if (e.button !== 0 || dragRef.current) return;
+    panRef.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, origX: viewRef.current.cx, origY: viewRef.current.cy, moved: false };
+  };
+  const onMapPointerMove = (e: React.PointerEvent) => {
+    const p = panRef.current;
+    if (!p || e.pointerId !== p.pointerId) return;
+    if (!(e.buttons & 1)) { panRef.current = null; return; }
+    if (!p.moved) {
+      if (Math.hypot(e.clientX - p.startX, e.clientY - p.startY) < 4) return;
+      p.moved = true;
+      svgRef.current?.setPointerCapture?.(e.pointerId);
+    }
+    const s = worldPerPixel();
+    const cx = p.origX - (e.clientX - p.startX) * s;
+    const cy = p.origY - (e.clientY - p.startY) * s;
+    setView(v => ({ ...v, cx, cy }));
+  };
+  const onMapPointerUp = (e: React.PointerEvent) => {
+    const p = panRef.current;
+    if (!p || e.pointerId !== p.pointerId) return;
+    panRef.current = null;
+    if (p.moved) lastDragMovedRef.current = true;
+  };
+
+  return {
+    svgRef, pos, viewBox, lastDragMovedRef, onNodePointerDown, onNodePointerMove, onNodePointerUp, nudgeNode,
+    onMapPointerDown, onMapPointerMove, onMapPointerUp, zoomIn, zoomOut, resetView,
+  };
 }

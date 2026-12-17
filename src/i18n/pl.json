@@ -112,7 +112,8 @@
     "addNamed": "Dodaj: {{name}}",
     "labelColon": "{{label}}:",
     "moveUpNamed": "Przenieś w górę: {{name}}",
-    "moveDownNamed": "Przenieś w dół: {{name}}"
+    "moveDownNamed": "Przenieś w dół: {{name}}",
+    "exportItem": "Eksportuj: {{name}}"
   },
   "errorBoundary": {
     "title": "Coś poszło nie tak",
@@ -299,7 +300,28 @@
     "tlSpan": "{{start}} → {{end}} ({{dur}})",
     "tlRange": "{{start}} → {{end}}",
     "deleteEntryAt": "Usuń wpis z {{time}}",
-    "deleteEntryStep": "Usuń wpis ({{step}}/{{total}})"
+    "deleteEntryStep": "Usuń wpis ({{step}}/{{total}})",
+    "memberHistory": "Historia członka",
+    "noMembers": "Nie dodano jeszcze członków.",
+    "noActivity": "Brak zapisanej aktywności dla {{name}}.",
+    "selectMember": "Wybierz członka",
+    "totalTime": "Łączny czas",
+    "sessions": "Sesje",
+    "topMood": "Najczęstszy nastrój",
+    "topLocation": "Najczęstsza lokalizacja",
+    "moodLocationChanged": "Zmieniono nastrój i lokalizację",
+    "moodChanged": "Zmieniono nastrój",
+    "locationChanged": "Zmieniono lokalizację",
+    "noteUpdated": "Zaktualizowano notatkę",
+    "journalEntry": "Wpis w dzienniku",
+    "frontSwitch": "Zmiana frontu",
+    "statusChange": "Zmiana statusu",
+    "editEntry": "Edytuj",
+    "moodLocationChanged_tier": "Zmieniono nastrój i lokalizację ({{tier}})",
+    "moodChanged_tier": "Zmieniono nastrój ({{tier}})",
+    "locationChanged_tier": "Zmieniono lokalizację ({{tier}})",
+    "noteUpdated_tier": "Zaktualizowano notatkę ({{tier}})",
+    "frontSwitch_tier": "Zmiana frontu ({{tier}})"
   },
   "journal": {
     "locked": "Dziennik zablokowany",
@@ -334,7 +356,8 @@
     "templateBody": "Treść wpisu (wstępnie)",
     "pinnedLabel": "Przypięty",
     "lockedLabel": "Zablokowany",
-    "pinNamed": "Przypnij: {{title}}"
+    "pinNamed": "Przypnij: {{title}}",
+    "exportEntry": "Eksportuj wpis"
   },
   "share": {
     "notValidSPExport": "Ten plik nie wygląda na prawidłowy eksport Simply Plural.",
@@ -464,7 +487,21 @@
     "backupFileSuffix": "kopia-zapasowa",
     "errUnexpected": "Coś poszło nie tak. Sprawdź plik i spróbuj ponownie.",
     "importProgressCount": "{{done}}/{{total}}",
-    "pkImportToken": "Import z PluralKit (token)"
+    "pkImportToken": "Import z PluralKit (token)",
+    "journalExport": "Eksport dziennika",
+    "exportJournalOnly": "Wyeksportuj tylko wpisy dziennika.",
+    "perEntryHint": "Eksport pojedynczego wpisu: dotknij ikony ↑ na karcie dziennika.",
+    "exportFailed": "Eksport nie powiódł się",
+    "importJournalEntry": "Importuj wpis dziennika",
+    "importJournalDesc": "Zaimportuj plik .txt, .md lub .json jako nowy wpis dziennika.",
+    "pickFile": "↑ Wybierz plik do importu",
+    "backupLooksLike": "To wygląda na plik kopii. Użyj Przywróć kopię.",
+    "unsupportedFormat": "Nieobsługiwany format \".{{ext}}\". Obsługiwane: .txt, .md, .json",
+    "importedAsEntry": "\"{{title}}\" zaimportowano jako nowy wpis dziennika.",
+    "exportAs": "Eksportuj jako {{format}}",
+    "exportTitleLine": "Tytuł: {{title}}",
+    "exportDateLine": "Data: {{date}}",
+    "exportAuthorsLine": "Autorzy: {{authors}}"
   },
   "hub": {
     "addHistoryDesc": "Ręcznie dodaj wsteczny wpis historii frontu.",
@@ -490,7 +527,8 @@
     "systemChat": "Czat systemu",
     "dashboard": "← Pulpit",
     "supportPS": "Wesprzyj Plural Star",
-    "supportPSBlurb": "Buy Me a Coffee",
+    "supportOriginalDev": "Wesprzyj osobę, która stworzyła PS",
+    "supportNewDev": "Wesprzyj osobę, która teraz rozwija PS",
     "credits": "Podziękowania",
     "creditIos": "Port Plural Star na iOS",
     "creditsBlurb": "Współtwórcy ze społeczności",
@@ -504,11 +542,13 @@
     "discordBlurb": "Czat społeczności i wsparcie",
     "modManager": "Menedżer modów",
     "modManagerBlurb": "Mody SparkleScript",
-    "overlapEntry": "{{names}} ({{time}})"
+    "overlapEntry": "{{names}} ({{time}})",
+    "editEntry": "Edytuj wpis"
   },
   "editor": {
     "urlPlaceholder": "Tutaj URL",
-    "textPlaceholder": "tekst"
+    "textPlaceholder": "tekst",
+    "linkUrl": "url"
   },
   "markdown": {
     "toolImageLeft": "Obraz po lewej, tekst po prawej",
@@ -526,7 +566,13 @@
     "toolBoldShort": "B",
     "toolItalicShort": "I",
     "toolStrikeShort": "S",
-    "toolH1Short": "H"
+    "toolH1Short": "H",
+    "toolH2": "Nagłówek 2",
+    "toolH3": "Nagłówek 3",
+    "toolLink": "Link",
+    "toolImage": "Obraz",
+    "toolNumbered": "Lista numerowana",
+    "toolDivider": "Separator"
   },
   "modal": {
     "changePfp": "Zmień zdjęcie profilowe",
@@ -624,7 +670,14 @@
     "cropResizeTopRight": "Zmień rozmiar od prawego górnego rogu (klawisze strzałek)",
     "cropResizeBottomLeft": "Zmień rozmiar od lewego dolnego rogu (klawisze strzałek)",
     "cropResizeBottomRight": "Zmień rozmiar od prawego dolnego rogu (klawisze strzałek)",
-    "fontDefault": "Domyślna"
+    "fontDefault": "Domyślna",
+    "linkPfp": "Podlinkuj obraz",
+    "appLockPassword": "Hasło blokady aplikacji",
+    "appLockPasswordDesc": "Dotknij ikony kłódki u góry aplikacji, aby zablokować. Przy odblokowaniu zostaniesz poproszony o to hasło.",
+    "appLockPasswordPlaceholder": "Hasło do odblokowania aplikacji",
+    "dateOrder": "Kolejność daty",
+    "addAppLockPassword": "Dodaj hasło blokady aplikacji",
+    "removeAppLockPassword": "Usuń hasło blokady aplikacji"
   },
   "notification": {
     "mood": "Nastrój: {{mood}}",
@@ -636,7 +689,31 @@
     "coConscious": "Współświadomość: {{names}}",
     "cfShort": "WF: {{names}}",
     "ccShort": "WŚ: {{names}}",
-    "tierLine": "{{tier}}: {{names}}"
+    "tierLine": "{{tier}}: {{names}}",
+    "frontCheck": "Sprawdzenie frontu",
+    "frontCheckDesc": "Przypominaj mi, żeby sprawdzić, kto frontuje.",
+    "statusCheck": "Sprawdzenie statusu",
+    "statusCheckDesc": "Przypominaj mi o aktualizacji statusu.",
+    "whatsYourStatus": "Jaki jest teraz twój status?",
+    "frontCheckOff": "Wyłączone",
+    "everyNHours_other": "Co {{count}} godz.",
+    "everyNHours_one": "Co godzinę",
+    "everyNHours_few": "Co {{count}} godziny",
+    "everyNHours_many": "Co {{count}} godzin",
+    "whosFronting": "Kto teraz frontuje?",
+    "noteboard": "Powiadomienia Skrzynki",
+    "noteboardDesc": "Powiadom mnie, gdy frontujący członek ma nieprzeczytaną pocztę w swojej Skrzynce.",
+    "noteboardUnreadTitle_one": "◇ Nieprzeczytane notatki: {{count}}",
+    "noteboardUnreadTitle_few": "◇ Nieprzeczytane notatki: {{count}}",
+    "noteboardUnreadTitle_many": "◇ Nieprzeczytane notatki: {{count}}",
+    "noteboardUnreadTitle_other": "◇ Nieprzeczytane notatki: {{count}}",
+    "noteboardUnreadLine_one": "{{name}}: nowe notatki: {{count}}",
+    "noteboardUnreadLine_few": "{{name}}: nowe notatki: {{count}}",
+    "noteboardUnreadLine_many": "{{name}}: nowe notatki: {{count}}",
+    "noteboardUnreadLine_other": "{{name}}: nowe notatki: {{count}}",
+    "chatPingTitle": "◆ {{speaker}} pingnął cię na #{{channel}}",
+    "chatPingBody": "{{preview}}",
+    "chatPingBodyEmpty": "Dotknij, aby zobaczyć wiadomość."
   },
   "language": {
     "en": "English",
@@ -938,6 +1015,9 @@
     "codeCopied": "Skopiowano",
     "expiresIn": "Wygasa za {{time}}",
     "notFound": "Nie znaleziono tego kodu — mógł wygasnąć.",
+    "syncCodeOnFriends": "To kod synchronizacji. Służy do łączenia twoich własnych urządzeń w sekcji „Zsynchronizuj swoje urządzenia”. Aby dodać znajomego, użyj jego kodu znajomego.",
+    "friendCodeOnSync": "To kod znajomego. Wpisz go w sekcji „Dodaj znajomego”. Aby połączyć własne urządzenie, użyj kodu synchronizacji z tego urządzenia.",
+    "codeFromOldApp": "Ten kod pochodzi ze starszej wersji Plural Star. Poproś znajomego, żeby zaktualizował aplikację i wysłał ci nowy kod.",
     "waitingThem": "Czekamy, aż wpiszą twój kod",
     "waitingYou": "Wpisali twój kod — wpisz ich kod, aby się połączyć",
     "needsRefriend": "Nie są już z tobą połączeni. Usuń tego znajomego i wymieńcie się kodami ponownie.",
@@ -1011,7 +1091,41 @@
     "strokeCount_many": "{{count}} pociągnięć",
     "strokeCount_other": "{{count}} pociągnięcia",
     "brushSizeN": "Rozmiar pędzla {{size}}",
-    "panHint": "Użyj klawiszy strzałek, aby poruszać się po tablicy."
+    "panHint": "Użyj klawiszy strzałek, aby poruszać się po tablicy.",
+    "voPlaceShape": "Umieść {{shape}} tutaj",
+    "voPlacedShape": "Umieszczono {{shape}}",
+    "voPolyPoint": "Dodaj wierzchołek tutaj",
+    "voPolyFinish": "Zakończ wielokąt",
+    "voPolyPointAdded": "Dodano wierzchołek",
+    "voFill": "Wypełnij przy kursorze",
+    "voFillNone": "Nie ma tu zamkniętego obszaru do wypełnienia.",
+    "voFilled": "Wypełniono.",
+    "voStepValue": "Krok {{px}} pikseli",
+    "voDrawUp": "Rysuj w górę",
+    "voDrawDown": "Rysuj w dół",
+    "voDrawLeft": "Rysuj w lewo",
+    "voDrawRight": "Rysuj w prawo",
+    "voMoveUp": "Przesuń w górę",
+    "voMoveDown": "Przesuń w dół",
+    "voMoveLeft": "Przesuń w lewo",
+    "voMoveRight": "Przesuń w prawo",
+    "voWhere": "Gdzie jestem?",
+    "voRecenter": "Wyśrodkuj pióro",
+    "voCommands": "Lista poleceń",
+    "voUp": "w górę",
+    "voDown": "w dół",
+    "voLeft": "w lewo",
+    "voRight": "w prawo",
+    "voDrew": "Narysowano {{dir}} o {{dist}}",
+    "voMoved": "Przesunięto {{dir}} o {{dist}}",
+    "voAt": "na {{h}}, {{v}}",
+    "voPosRight": "{{n}} w prawo",
+    "voPosLeft": "{{n}} w lewo",
+    "voPosDown": "{{n}} w dół",
+    "voPosUp": "{{n}} w górę",
+    "voEdges": "{{left}} do lewej krawędzi, {{right}} do prawej, {{top}} do góry, {{bottom}} do dołu",
+    "voRecentered": "Pióro wyśrodkowane",
+    "voTwoParts": "{{a}}. {{b}}"
   },
   "systemMap": {
     "showColors": "Kolory",
@@ -1057,7 +1171,16 @@
     "nodeHops_other": "{{name}}, {{count}} kroku stąd",
     "deleteRelationshipWith": "Usuń relację z: {{name}}",
     "zoomIn": "Powiększ",
-    "zoomOut": "Pomniejsz"
+    "zoomOut": "Pomniejsz",
+    "resetView": "Zresetuj widok",
+    "editRelationship": "Edytuj relację",
+    "directional": "Kierunkowa",
+    "inverseName": "Etykieta odwrotna",
+    "notePlaceholder": "Notatka (opcjonalnie)…",
+    "depthN_one": "Zasięg połączeń: {{count}}",
+    "depthN_few": "Zasięg połączeń: {{count}}",
+    "depthN_many": "Zasięg połączeń: {{count}}",
+    "depthN_other": "Zasięg połączeń: {{count}}"
   },
   "relType": {
     "love": "Miłość",
@@ -1191,7 +1314,17 @@
     "reactionCount": "Reakcja {{emoji}}, {{count}}",
     "replyingToName": "Odpowiedź do: {{name}}",
     "cancelReply": "Anuluj odpowiedź",
-    "cancelEdit": "Anuluj edycję"
+    "cancelEdit": "Anuluj edycję",
+    "archiveChannelMsg": "Wyeksportować wiadomości i zarchiwizować ten kanał?",
+    "archiveClose": "Archiwizuj i zamknij",
+    "archiveFresh": "Archiwizuj i zacznij od nowa",
+    "archived": "Zarchiwizowany",
+    "archivedMsg": "Kanał zarchiwizowany. Eksport zapisano jako {{filename}}.",
+    "archivedFreshMsg": "Wiadomości zarchiwizowano jako {{filename}}. Kanał wyczyszczono.",
+    "fileTooLarge": "Można załączyć pliki do {{mb}} MB.",
+    "imageFailed": "Nie udało się wczytać obrazu",
+    "ping": "Ping",
+    "imagePreview": "[obraz]"
   },
   "customFields": {
     "title": "Pola własne",
@@ -1406,5 +1539,25 @@
     "errGuide": "Nie udało się otworzyć przewodnika po SparkleScript.",
     "loadOrder": "Mody wczytują się od góry do dołu. Użyj opcji Zapisz i wczytaj ponownie, aby zastosować nową kolejność.",
     "saveReload": "Zapisz i wczytaj ponownie"
+  },
+  "a11y": {
+    "lockApp": "Zablokuj aplikację"
+  },
+  "dateOrder": {
+    "auto": "Automatycznie",
+    "dmy": "Dzień Miesiąc Rok",
+    "mdy": "Miesiąc Dzień Rok",
+    "ymd": "Rok Miesiąc Dzień"
+  },
+  "lock": {
+    "locked": "Zablokowane",
+    "password": "Hasło",
+    "passwordPlaceholder": "Wpisz hasło",
+    "subtitle": "Wpisz hasło, aby kontynuować.",
+    "unlock": "Odblokuj",
+    "wrongPassword": "Nieprawidłowe hasło."
+  },
+  "mention": {
+    "pickMember": "Wspomnij członka"
   }
 }

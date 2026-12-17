@@ -269,6 +269,9 @@
     "codeCopied": "コピーしました",
     "expiresIn": "有効期限：あと{{time}}",
     "notFound": "コードが見つかりません。期限切れの可能性があります。",
+    "syncCodeOnFriends": "これは同期コードです。「デバイスを同期」で自分のデバイス同士をリンクするためのものです。フレンドを追加するには、相手のフレンドコードを使ってください。",
+    "friendCodeOnSync": "これはフレンドコードです。「フレンドを追加」で入力してください。自分のデバイスをリンクするには、そのデバイスの同期コードを使ってください。",
+    "codeFromOldApp": "このコードは古いバージョンのPlural Starで作られました。フレンドにアプリを更新して、新しいコードを送ってもらってください。",
     "waitingThem": "相手があなたのコードを入力するのを待っています",
     "waitingYou": "相手があなたのコードを入力しました。相手のコードを入力すると接続します",
     "needsRefriend": "相手側の接続がなくなっています。この友達を削除して、もう一度コードを交換してください。",
@@ -339,7 +342,41 @@
     "bucket": "塗りつぶし",
     "strokeCount_other": "{{count}} ストローク",
     "brushSizeN": "ブラシサイズ {{size}}",
-    "panHint": "矢印キーでボード内を移動できます。"
+    "panHint": "矢印キーでボード内を移動できます。",
+    "voPlaceShape": "ここに{{shape}}を配置",
+    "voPlacedShape": "{{shape}}を配置しました",
+    "voPolyPoint": "ここに頂点を追加",
+    "voPolyFinish": "多角形を完成",
+    "voPolyPointAdded": "頂点を追加しました",
+    "voFill": "カーソル位置を塗りつぶす",
+    "voFillNone": "ここには塗りつぶせる閉じた領域がありません。",
+    "voFilled": "塗りつぶしました。",
+    "voStepValue": "ステップ {{px}} ピクセル",
+    "voDrawUp": "上に描く",
+    "voDrawDown": "下に描く",
+    "voDrawLeft": "左に描く",
+    "voDrawRight": "右に描く",
+    "voMoveUp": "上に移動",
+    "voMoveDown": "下に移動",
+    "voMoveLeft": "左に移動",
+    "voMoveRight": "右に移動",
+    "voWhere": "現在位置は？",
+    "voRecenter": "ペンを中央に戻す",
+    "voCommands": "コマンド一覧",
+    "voUp": "上",
+    "voDown": "下",
+    "voLeft": "左",
+    "voRight": "右",
+    "voDrew": "{{dir}}に{{dist}}描画",
+    "voMoved": "{{dir}}に{{dist}}移動",
+    "voAt": "位置 {{h}}、{{v}}",
+    "voPosRight": "{{n}} 右",
+    "voPosLeft": "{{n}} 左",
+    "voPosDown": "{{n}} 下",
+    "voPosUp": "{{n}} 上",
+    "voEdges": "左端まで{{left}}、右まで{{right}}、上まで{{top}}、下まで{{bottom}}",
+    "voRecentered": "ペンを中央に戻しました",
+    "voTwoParts": "{{a}}。{{b}}"
   },
   "systemMap": {
     "showColors": "カラー",
@@ -376,7 +413,13 @@
     "viewProfile": "プロフィールを見る",
     "noneForMember": "このメンバーにはまだ関係がありません。",
     "zoomIn": "拡大",
-    "zoomOut": "縮小"
+    "zoomOut": "縮小",
+    "resetView": "表示をリセット",
+    "editRelationship": "関係を編集",
+    "directional": "方向あり",
+    "inverseName": "逆方向のラベル",
+    "notePlaceholder": "メモ（任意）…",
+    "depthN_other": "つながりの距離 {{count}}"
   },
   "relType": {
     "love": "恋愛",
@@ -480,7 +523,8 @@
     "addNamed": "{{name}} を追加",
     "labelColon": "{{label}}：",
     "moveUpNamed": "{{name}} を上へ移動",
-    "moveDownNamed": "{{name}} を下へ移動"
+    "moveDownNamed": "{{name}} を下へ移動",
+    "exportItem": "{{name}} をエクスポート"
   },
   "errorBoundary": {
     "title": "問題が発生しました",
@@ -655,7 +699,28 @@
     "tlSpan": "{{start}} → {{end}} ({{dur}})",
     "tlRange": "{{start}} → {{end}}",
     "deleteEntryAt": "{{time}} のエントリを削除",
-    "deleteEntryStep": "エントリを削除（{{step}}/{{total}}）"
+    "deleteEntryStep": "エントリを削除（{{step}}/{{total}}）",
+    "editEntry": "編集",
+    "memberHistory": "メンバー履歴",
+    "noMembers": "まだメンバーが追加されていません。",
+    "noActivity": "{{name}} にはまだ記録された活動がありません。",
+    "selectMember": "メンバーを選択",
+    "totalTime": "合計時間",
+    "sessions": "セッション",
+    "topMood": "最多気分",
+    "topLocation": "最多場所",
+    "moodLocationChanged": "気分と場所が変更されました",
+    "moodChanged": "気分が変更されました",
+    "locationChanged": "場所が変更されました",
+    "noteUpdated": "メモが更新されました",
+    "journalEntry": "ジャーナルエントリ",
+    "frontSwitch": "フロント切替",
+    "statusChange": "ステータス変更",
+    "moodLocationChanged_tier": "気分と場所が変更されました ({{tier}})",
+    "moodChanged_tier": "気分が変更されました ({{tier}})",
+    "locationChanged_tier": "場所が変更されました ({{tier}})",
+    "noteUpdated_tier": "メモが更新されました ({{tier}})",
+    "frontSwitch_tier": "フロント切替 ({{tier}})"
   },
   "journal": {
     "locked": "ジャーナルがロックされています",
@@ -690,7 +755,8 @@
     "templateBody": "エントリーの本文（プリセット）",
     "pinnedLabel": "ピン留め済み",
     "lockedLabel": "ロック中",
-    "pinNamed": "{{title}} をピン留め"
+    "pinNamed": "{{title}} をピン留め",
+    "exportEntry": "エントリをエクスポート"
   },
   "share": {
     "notValidSPExport": "有効なSimply Pluralエクスポートではないようです。",
@@ -802,11 +868,26 @@
     "backupFileSuffix": "バックアップ",
     "errUnexpected": "問題が発生しました。ファイルを確認して、もう一度お試しください。",
     "importProgressCount": "{{done}}/{{total}}",
-    "pkImportToken": "PluralKit インポート（トークン）"
+    "pkImportToken": "PluralKit インポート（トークン）",
+    "exportAs": "{{format}} でエクスポート",
+    "exportTitleLine": "タイトル：{{title}}",
+    "exportDateLine": "日付：{{date}}",
+    "exportAuthorsLine": "著者：{{authors}}",
+    "journalExport": "ジャーナルエクスポート",
+    "exportJournalOnly": "ジャーナルエントリのみをエクスポート。",
+    "perEntryHint": "個別エクスポート：ジャーナルカードの↑アイコンをタップ。",
+    "exportFailed": "エクスポート失敗",
+    "importJournalEntry": "ジャーナルエントリをインポート",
+    "importJournalDesc": ".txt、.md、または.jsonファイルを新しいジャーナルエントリとしてインポート。",
+    "pickFile": "↑ インポートするファイルを選択",
+    "backupLooksLike": "バックアップファイルのようです。「バックアップを復元」を使用してください。",
+    "unsupportedFormat": "サポートされていない形式 \".{{ext}}\"。対応：.txt, .md, .json",
+    "importedAsEntry": "\"{{title}}\" が新しいジャーナルエントリとしてインポートされました。"
   },
   "hub": {
     "supportPS": "Plural Star を支援する",
-    "supportPSBlurb": "Buy Me a Coffee",
+    "supportOriginalDev": "PSの初代開発者を応援",
+    "supportNewDev": "PSの新しい開発者を応援",
     "addHistoryDesc": "遡及的なフロント履歴エントリを手動で追加。",
     "startTime": "開始時刻",
     "endTime": "終了時刻",
@@ -842,11 +923,13 @@
     "discordBlurb": "コミュニティチャットとサポート",
     "modManager": "MOD マネージャー",
     "modManagerBlurb": "SparkleScript の MOD",
-    "overlapEntry": "{{names}}（{{time}}）"
+    "overlapEntry": "{{names}}（{{time}}）",
+    "editEntry": "エントリを編集"
   },
   "editor": {
     "urlPlaceholder": "URL をここに",
-    "textPlaceholder": "テキスト"
+    "textPlaceholder": "テキスト",
+    "linkUrl": "url"
   },
   "markdown": {
     "toolImageLeft": "画像を左、テキストを右",
@@ -864,7 +947,13 @@
     "toolBoldShort": "B",
     "toolItalicShort": "I",
     "toolStrikeShort": "S",
-    "toolH1Short": "H"
+    "toolH1Short": "H",
+    "toolH2": "見出し2",
+    "toolH3": "見出し3",
+    "toolLink": "リンク",
+    "toolImage": "画像",
+    "toolNumbered": "番号付きリスト",
+    "toolDivider": "区切り線"
   },
   "modal": {
     "appFont": "アプリのフォント",
@@ -962,7 +1051,14 @@
     "cropResizeTopRight": "右上の角からサイズ変更（矢印キー）",
     "cropResizeBottomLeft": "左下の角からサイズ変更（矢印キー）",
     "cropResizeBottomRight": "右下の角からサイズ変更（矢印キー）",
-    "fontDefault": "デフォルト"
+    "fontDefault": "デフォルト",
+    "linkPfp": "画像をリンク",
+    "appLockPassword": "アプリロックのパスワード",
+    "appLockPasswordDesc": "アプリ上部のロックアイコンをタップするとロックされます。ロック解除時にこのパスワードの入力を求められます。",
+    "appLockPasswordPlaceholder": "アプリのロックを解除するパスワード",
+    "dateOrder": "日付の順序",
+    "addAppLockPassword": "アプリロックのパスワードを追加",
+    "removeAppLockPassword": "アプリロックのパスワードを削除"
   },
   "notification": {
     "mood": "気分：{{mood}}",
@@ -974,7 +1070,22 @@
     "coConscious": "コーコンシャス：{{names}}",
     "cfShort": "CF：{{names}}",
     "ccShort": "CC：{{names}}",
-    "tierLine": "{{tier}}：{{names}}"
+    "tierLine": "{{tier}}：{{names}}",
+    "chatPingTitle": "◆ {{speaker}} が #{{channel}} であなたにピンしました",
+    "chatPingBody": "{{preview}}",
+    "chatPingBodyEmpty": "タップしてメッセージを表示します。",
+    "frontCheck": "フロントチェック",
+    "frontCheckDesc": "フロントの確認をリマインド。",
+    "statusCheck": "ステータスチェック",
+    "statusCheckDesc": "ステータスの更新をリマインド。",
+    "whatsYourStatus": "今のステータスは？",
+    "frontCheckOff": "オフ",
+    "everyNHours_other": "{{count}} 時間ごと",
+    "whosFronting": "今誰がフロントしていますか？",
+    "noteboard": "メールボックス通知",
+    "noteboardDesc": "フロントのメンバーのメールボックスに未読のメールがあるときに通知する。",
+    "noteboardUnreadTitle_other": "◇ 未読メモ {{count}} 件",
+    "noteboardUnreadLine_other": "{{name}}: 新規メモ {{count}} 件"
   },
   "language": {
     "it": "Italiano",
@@ -1125,7 +1236,17 @@
     "reactionCount": "{{emoji}} のリアクション、{{count}}",
     "replyingToName": "{{name}} に返信中",
     "cancelReply": "返信をキャンセル",
-    "cancelEdit": "編集をキャンセル"
+    "cancelEdit": "編集をキャンセル",
+    "ping": "ピン",
+    "imagePreview": "[画像]",
+    "archiveChannelMsg": "メッセージをエクスポートしてこのチャンネルをアーカイブしますか？",
+    "archiveClose": "アーカイブして閉じる",
+    "archiveFresh": "アーカイブして新しく始める",
+    "archived": "アーカイブ済み",
+    "archivedMsg": "チャンネルがアーカイブされました。エクスポートは {{filename}} に保存されました。",
+    "archivedFreshMsg": "メッセージは {{filename}} にアーカイブされました。チャンネルがクリアされました。",
+    "fileTooLarge": "添付できるのは {{mb}} MB までのファイルです。",
+    "imageFailed": "画像の読み込みに失敗"
   },
   "customFields": {
     "title": "カスタムフィールド",
@@ -1337,5 +1458,25 @@
     "errGuide": "SparkleScript ガイドを開けませんでした。",
     "loadOrder": "MOD は上から順に読み込まれます。新しい順序を適用するには「保存して再読み込み」を使ってください。",
     "saveReload": "保存して再読み込み"
+  },
+  "a11y": {
+    "lockApp": "アプリをロック"
+  },
+  "dateOrder": {
+    "auto": "自動",
+    "dmy": "日 月 年",
+    "mdy": "月 日 年",
+    "ymd": "年 月 日"
+  },
+  "lock": {
+    "locked": "ロック中",
+    "password": "パスワード",
+    "passwordPlaceholder": "パスワードを入力",
+    "subtitle": "続行するにはパスワードを入力してください。",
+    "unlock": "ロック解除",
+    "wrongPassword": "パスワードが正しくありません。"
+  },
+  "mention": {
+    "pickMember": "メンバーをメンション"
   }
 }

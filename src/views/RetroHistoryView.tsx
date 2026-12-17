@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { HistoryEntry, FrontState, FrontTierKey, FRONT_TIER_KEYS, TIER_I18N_KEY, fmtTime, fmtList, allFrontMemberIds, singletStatuses, withMemberSince, closeOpenFrontEntry, localDateTimeValue, isRosterMember, isFacetMember, isCustomFrontMember } from '../utils';
+import { HistoryEntry, FrontState, FrontTierKey, FRONT_TIER_KEYS, TIER_I18N_KEY, fmtTime, fmtList, allFrontMemberIds, singletStatuses, withMemberSince, closeOpenFrontEntry, isOpenFrontEntry, localDateTimeValue, isRosterMember, isFacetMember, isCustomFrontMember } from '../utils';
 import {
   RetroDrafts, RetroTierDraft, retroDraftsFrom, retroHasMembers, retroEntry, retroFront, mergeRetroIntoFront,
   historyEntryKey, findRetroOverlaps, insertHistoryEntry,
@@ -18,6 +18,8 @@ interface Props {
   onDone: () => void;
   singlet?: boolean;
   selfId?: string;
+  editIndex?: number;
+  editEntry?: HistoryEntry;
 }
 
 type Prompt =
@@ -31,7 +33,7 @@ const dateTimeInput = (label: string, value: Date, onChange: (d: Date) => void) 
     style={{ marginBottom: 14 }} />
 );
 
-export default function RetroHistoryView({ onDone, singlet = false, selfId }: Props) {
+export default function RetroHistoryView({ onDone, singlet = false, selfId, editIndex, editEntry }: Props) {
   const members = useAppStore(s => s.members);
   const history = useAppStore(s => s.history);
   const front = useAppStore(s => s.front);
@@ -43,11 +45,14 @@ export default function RetroHistoryView({ onDone, singlet = false, selfId }: Pr
   ], [members, t]);
   const statusPools = useMemo<PickerPool[]>(() => [{ label: t('status.statuses'), members: singletStatuses(members) }], [members, t]);
 
-  const [drafts, setDrafts] = useState<RetroDrafts>(() => retroDraftsFrom(undefined));
+  const isEditing = editIndex !== undefined && editIndex >= 0 && !!editEntry;
+  const replaceIndex = isEditing ? editIndex : undefined;
+  const editingActiveFront = !!(isEditing && editEntry && front && isOpenFrontEntry(editEntry, front.startTime));
+  const [drafts, setDrafts] = useState<RetroDrafts>(() => retroDraftsFrom(editEntry, singlet ? selfId : undefined));
   const [search, setSearch] = useState<Record<FrontTierKey, string>>({ primary: '', coFront: '', coConscious: '' });
-  const [startDate, setStartDate] = useState(() => new Date());
-  const [endDate, setEndDate] = useState(() => new Date());
-  const [isCurrent, setIsCurrent] = useState(false);
+  const [startDate, setStartDate] = useState(() => (editEntry ? new Date(editEntry.startTime) : new Date()));
+  const [endDate, setEndDate] = useState(() => (editEntry?.endTime ? new Date(editEntry.endTime) : new Date()));
+  const [isCurrent, setIsCurrent] = useState(editEntry?.endTime === null);
   const [prompt, setPrompt] = useState<Prompt | null>(null);
   const [saveError, run, clearSaveError] = useSaveGuard();
 
@@ -61,10 +66,10 @@ export default function RetroHistoryView({ onDone, singlet = false, selfId }: Pr
     return Number.isFinite(at) && at > 0 ? Math.min(at, now) : now;
   };
 
-  const commit = async (nextHistory: HistoryEntry[], nextFront?: FrontState) => {
+  const commit = async (nextHistory: HistoryEntry[], nextFront?: FrontState | null) => {
     const ok = await run(() => saveBatch(nextFront
       ? { history: nextHistory, front: withMemberSince(nextFront, useAppStore.getState().front, frontSince()) }
-      : { history: nextHistory }));
+      : nextFront === null ? { history: nextHistory, front: null } : { history: nextHistory }));
     if (ok) {
       setPrompt(null);
       onDone();
@@ -81,22 +86,26 @@ export default function RetroHistoryView({ onDone, singlet = false, selfId }: Pr
       return;
     }
     const entry = retroEntry(drafts, primaryIds, startDate.getTime(), isCurrent ? null : endDate.getTime());
+    if (editingActiveFront) {
+      void commit(insertHistoryEntry(history, entry, { replaceIndex }), isCurrent ? retroFront(drafts, primaryIds, entry.startTime) : null);
+      return;
+    }
     if (isCurrent && front) {
       setPrompt({ kind: 'activeFront', front, entry });
       return;
     }
-    const overlaps = findRetroOverlaps(history, entry.startTime, entry.endTime);
+    const overlaps = findRetroOverlaps(history, entry.startTime, entry.endTime, replaceIndex);
     if (overlaps.length > 0) {
       setPrompt({ kind: 'overlap', overlaps, entry });
       return;
     }
-    void commit(insertHistoryEntry(history, entry), isCurrent ? retroFront(drafts, primaryIds, entry.startTime) : undefined);
+    void commit(insertHistoryEntry(history, entry, { replaceIndex }), isCurrent ? retroFront(drafts, primaryIds, entry.startTime) : undefined);
   };
 
   const overwriteFront = (current: FrontState, entry: HistoryEntry) => {
     const now = Date.now();
     const closed = closeOpenFrontEntry(history, current.startTime, now);
-    void commit(insertHistoryEntry(closed, entry), retroFront(drafts, primaryIds, entry.startTime));
+    void commit(insertHistoryEntry(closed, entry, { replaceIndex }), retroFront(drafts, primaryIds, entry.startTime));
   };
 
   const overlapMessage = (overlaps: HistoryEntry[]) => {
@@ -109,6 +118,7 @@ export default function RetroHistoryView({ onDone, singlet = false, selfId }: Pr
 
   return (
     <div style={{ maxWidth: 640, margin: '0 auto' }}>
+      {isEditing && <h2 style={{ fontSize: 18, fontFamily: 'var(--font-display)', color: 'var(--text)', margin: '0 0 14px' }}>{t('hub.editEntry')}</h2>}
       <label className="field__label">{t('hub.startTime')}</label>
       {dateTimeInput(t('hub.startTime'), startDate, setStartDate)}
 
@@ -143,7 +153,7 @@ export default function RetroHistoryView({ onDone, singlet = false, selfId }: Pr
         {prompt?.kind === 'activeFront' && (
           <>
             <Btn variant="danger" onClick={() => overwriteFront(prompt.front, prompt.entry)}>{t('hub.overwrite')}</Btn>
-            <Btn variant="solid" onClick={() => void commit(insertHistoryEntry(history, prompt.entry), mergeRetroIntoFront(prompt.front, drafts, primaryIds))}>{t('hub.addTo')}</Btn>
+            <Btn variant="solid" onClick={() => void commit(insertHistoryEntry(history, prompt.entry, { replaceIndex }), mergeRetroIntoFront(prompt.front, drafts, primaryIds))}>{t('hub.addTo')}</Btn>
           </>
         )}
       </ChoiceDialog>
@@ -152,8 +162,8 @@ export default function RetroHistoryView({ onDone, singlet = false, selfId }: Pr
         onCancel={() => setPrompt(null)}>
         {prompt?.kind === 'overlap' && (
           <>
-            <Btn variant="solid" onClick={() => void commit(insertHistoryEntry(history, prompt.entry))}>{t('hub.keepBoth')}</Btn>
-            <Btn variant="danger" onClick={() => void commit(insertHistoryEntry(history, prompt.entry, { dropKeys: new Set(prompt.overlaps.map(historyEntryKey)) }))}>{t('hub.replace')}</Btn>
+            <Btn variant="solid" onClick={() => void commit(insertHistoryEntry(history, prompt.entry, { replaceIndex }))}>{t('hub.keepBoth')}</Btn>
+            <Btn variant="danger" onClick={() => void commit(insertHistoryEntry(history, prompt.entry, { replaceIndex, dropKeys: new Set(prompt.overlaps.map(historyEntryKey)) }))}>{t('hub.replace')}</Btn>
           </>
         )}
       </ChoiceDialog>

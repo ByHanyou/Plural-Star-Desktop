@@ -11,8 +11,8 @@ export const clampStyle = {
   overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical',
 } as const;
 
-export function EntryCard({ entry, locked, members, onOpen, onTogglePin }: {
-  entry: JournalEntry; locked: boolean; members: Member[]; onOpen: () => void; onTogglePin: () => void;
+export function EntryCard({ entry, locked, members, onOpen, onTogglePin, onExport }: {
+  entry: JournalEntry; locked: boolean; members: Member[]; onOpen: () => void; onTogglePin: () => void; onExport: () => void;
 }) {
   const { t } = useTranslation();
   return (
@@ -32,6 +32,9 @@ export function EntryCard({ entry, locked, members, onOpen, onTogglePin }: {
           <button type="button" onClick={ev => { ev.stopPropagation(); onTogglePin(); }} aria-label={t('journal.pinNamed', { title: entry.title })} aria-pressed={!!entry.pinned}
             title={entry.pinned ? t('noteboard.unpin') : t('noteboard.pin')}
             style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '0 2px', fontSize: 12, filter: entry.pinned ? 'none' : 'grayscale(1) opacity(0.5)' }}>📌</button>
+          <button type="button" onClick={ev => { ev.stopPropagation(); onExport(); }} aria-label={t('common.exportItem', { name: entry.title || t('common.untitled') })}
+            title={t('journal.exportEntry')}
+            style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '0 2px', fontSize: 14, color: 'var(--dim)' }}>↑</button>
         </span>
       </div>
       {locked ? (

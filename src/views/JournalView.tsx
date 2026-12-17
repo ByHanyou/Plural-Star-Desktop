@@ -5,7 +5,9 @@ import { JournalEntry, JournalTemplate, uid, tagKey, uniqueTags, upsertById } fr
 import { saveData } from '../store/actions';
 import { memberFacetPools } from '../picker/memberPicker';
 import { MemberGroupSelect } from '../components/MemberGroupSelect';
-import { Btn, EmptyState, Modal, SaveErrorDialog, TabBar, clickable } from '../components/ui';
+import { AlertDialog, Btn, ChoiceDialog, EmptyState, Modal, SaveErrorDialog, TabBar, clickable } from '../components/ui';
+import { exportEntry, JOURNAL_EXPORT_FORMATS, JournalExportFormat } from '../export/journalExport';
+import { errorMessage } from '../utils/log';
 import { useAppStore } from '../store/appStore';
 import { useSaveGuard } from '../hooks/useSaveGuard';
 import { EntryCard, clampStyle, previewText } from './journal/EntryCard';
@@ -64,6 +66,9 @@ export default function JournalView() {
   const [globalPwError, setGlobalPwError] = useState(false);
   const [unlockedEntries, setUnlockedEntries] = useState<Set<string>>(new Set());
   const [entryPwFor, setEntryPwFor] = useState<JournalEntry | null>(null);
+  const [unlockThen, setUnlockThen] = useState<'open' | 'export'>('open');
+  const [exportFor, setExportFor] = useState<JournalEntry | null>(null);
+  const [exportError, setExportError] = useState<string | null>(null);
   const [entryPw, setEntryPw] = useState('');
   const [entryPwError, setEntryPwError] = useState(false);
   const [search, setSearch] = useState('');
@@ -97,8 +102,18 @@ export default function JournalView() {
   const isLocked = (e: JournalEntry) => entryLocked(e) && !unlockedEntries.has(e.id);
 
   const openEntry = (e: JournalEntry) => {
-    if (isLocked(e)) { setEntryPw(''); setEntryPwError(false); setEntryPwFor(e); return; }
+    if (isLocked(e)) { setEntryPw(''); setEntryPwError(false); setUnlockThen('open'); setEntryPwFor(e); return; }
     setEditing({ entry: e, isNew: false });
+  };
+
+  const requestExport = (e: JournalEntry) => {
+    if (isLocked(e)) { setEntryPw(''); setEntryPwError(false); setUnlockThen('export'); setEntryPwFor(e); return; }
+    setExportFor(e);
+  };
+
+  const pickExport = (e: JournalEntry, fmt: JournalExportFormat) => {
+    setExportFor(null);
+    exportEntry(e, members, fmt).catch(err => setExportError(errorMessage(err)));
   };
 
   const confirmEntryPw = async () => {
@@ -110,7 +125,8 @@ export default function JournalView() {
     if (!ok) { setEntryPwError(true); return; }
     setUnlockedEntries(prev => new Set([...prev, e.id]));
     setEntryPwFor(null); setEntryPw(''); setEntryPwError(false);
-    setEditing({ entry: e, isNew: false });
+    if (unlockThen === 'export') setExportFor(e);
+    else setEditing({ entry: e, isNew: false });
   };
 
   const unlockJournal = async () => {
@@ -178,7 +194,7 @@ export default function JournalView() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {sorted.map(entry => (
             <EntryCard key={entry.id} entry={entry} locked={isLocked(entry)} members={members} onOpen={() => openEntry(entry)}
-              onTogglePin={() => void saveJournal(upsertById(liveJournal(), { ...entry, pinned: !entry.pinned }))} />
+              onTogglePin={() => void saveJournal(upsertById(liveJournal(), { ...entry, pinned: !entry.pinned }))} onExport={() => requestExport(entry)} />
           ))}
         </div>
 
@@ -253,6 +269,12 @@ export default function JournalView() {
         <PasswordPrompt id={`${jid}-epw`} value={entryPw} onChange={v => { setEntryPw(v); setEntryPwError(false); }} error={entryPwError} onSubmit={confirmEntryPw} />
       </Modal>
 
+      <ChoiceDialog open={!!exportFor} title={t('journal.exportEntry')} message={exportFor?.title || t('common.untitled')} onCancel={() => setExportFor(null)}>
+        {exportFor && JOURNAL_EXPORT_FORMATS.map(fmt => (
+          <Btn key={fmt} variant="primary" aria-label={t('share.exportAs', { format: `.${fmt}` })} onClick={() => pickExport(exportFor, fmt)}>{`.${fmt}`}</Btn>
+        ))}
+      </ChoiceDialog>
+      <AlertDialog open={exportError !== null} title={t('share.exportFailed')} message={exportError || ''} onClose={() => setExportError(null)} />
       <SaveErrorDialog error={saveError} onClose={clearSaveError} />
     </div>
   );

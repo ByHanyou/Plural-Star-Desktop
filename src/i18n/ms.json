@@ -269,6 +269,9 @@
     "codeCopied": "Disalin",
     "expiresIn": "Tamat dalam {{time}}",
     "notFound": "Kod tidak dijumpai — mungkin telah tamat tempoh.",
+    "syncCodeOnFriends": "Itu kod segerak. Ia untuk memautkan peranti anda sendiri di \"Segerakkan peranti anda\". Untuk menambah rakan, gunakan kod rakan mereka.",
+    "friendCodeOnSync": "Itu kod rakan. Ia dimasukkan di \"Tambah rakan\". Untuk memautkan peranti anda sendiri, gunakan kod segerak dari peranti itu.",
+    "codeFromOldApp": "Kod itu datang daripada versi lama Plural Star. Minta rakan anda mengemas kini aplikasi dan menghantar kod baharu kepada anda.",
     "waitingThem": "Menunggu mereka memasukkan kod anda",
     "waitingYou": "Mereka telah memasukkan kod anda — masukkan kod mereka untuk bersambung",
     "needsRefriend": "Mereka tidak lagi berhubung dengan anda. Buang rakan ini dan tukar kod semula.",
@@ -374,7 +377,8 @@
     "notInExport": "Tiada dalam eksport",
     "ok": "OK",
     "errorCode": "Kod ralat: {{code}}",
-    "search": "Cari…"
+    "search": "Cari…",
+    "exportItem": "Eksport {{name}}"
   },
   "errorBoundary": {
     "title": "Ada yang tidak kena",
@@ -549,7 +553,28 @@
     "deleteConfirm1": "Adakah anda pasti mahu memadam entri ini?",
     "deleteConfirm2": "Tindakan ini tidak boleh dibuat asal. Betul-betul padam?",
     "deleteConfirm3": "Pengesahan terakhir: padam entri ini secara kekal?",
-    "allMembers": "Semua ahli"
+    "allMembers": "Semua ahli",
+    "memberHistory": "Sejarah Ahli",
+    "noMembers": "Tiada ahli ditambah lagi.",
+    "noActivity": "Tiada aktiviti direkodkan untuk {{name}} lagi.",
+    "selectMember": "Pilih seorang ahli",
+    "totalTime": "Jumlah Masa",
+    "sessions": "Sesi",
+    "topMood": "Mood Teratas",
+    "topLocation": "Lokasi Teratas",
+    "moodLocationChanged": "Mood & Lokasi Berubah",
+    "moodChanged": "Mood Berubah",
+    "locationChanged": "Lokasi Berubah",
+    "noteUpdated": "Nota Dikemas Kini",
+    "journalEntry": "Entri Jurnal",
+    "frontSwitch": "Pertukaran Front",
+    "statusChange": "Perubahan Status",
+    "editEntry": "Sunting",
+    "moodLocationChanged_tier": "Mood & Lokasi Berubah ({{tier}})",
+    "moodChanged_tier": "Mood Berubah ({{tier}})",
+    "locationChanged_tier": "Lokasi Berubah ({{tier}})",
+    "noteUpdated_tier": "Nota Dikemas Kini ({{tier}})",
+    "frontSwitch_tier": "Pertukaran Front ({{tier}})"
   },
   "journal": {
     "locked": "Jurnal Dikunci",
@@ -584,7 +609,8 @@
     "templateBody": "Isi Entri (praset)",
     "pinnedLabel": "Disemat",
     "lockedLabel": "Dikunci",
-    "pinNamed": "Semat {{title}}"
+    "pinNamed": "Semat {{title}}",
+    "exportEntry": "Eksport Entri"
   },
   "share": {
     "notValidSPExport": "Fail ini tidak kelihatan seperti eksport Simply Plural yang sah.",
@@ -696,11 +722,26 @@
     "journalCount": "{{count}} entri jurnal",
     "membersCountSimple": "{{count}} ahli",
     "restoreDesc": "Muatkan sandaran yang dieksport sebelum ini.",
-    "spMergeDesc": "Gabungkan data sandaran Simply Plural ke dalam sistem semasa anda."
+    "spMergeDesc": "Gabungkan data sandaran Simply Plural ke dalam sistem semasa anda.",
+    "journalExport": "Eksport Jurnal",
+    "exportJournalOnly": "Eksport entri jurnal anda sahaja.",
+    "perEntryHint": "Eksport per entri: ketik ikon ↑ pada mana-mana kad jurnal.",
+    "exportFailed": "Eksport Gagal",
+    "importJournalEntry": "Import Entri Jurnal",
+    "importJournalDesc": "Import fail .txt, .md atau .json sebagai entri jurnal baharu.",
+    "pickFile": "↑ Pilih Fail untuk Diimport",
+    "backupLooksLike": "Itu kelihatan seperti fail sandaran. Gunakan Pulihkan Sandaran sebaliknya.",
+    "unsupportedFormat": "Format tidak disokong \".{{ext}}\". Disokong: .txt, .md, .json",
+    "importedAsEntry": "\"{{title}}\" diimport sebagai entri jurnal baharu.",
+    "exportAs": "Eksport sebagai {{format}}",
+    "exportTitleLine": "Tajuk: {{title}}",
+    "exportDateLine": "Tarikh: {{date}}",
+    "exportAuthorsLine": "Penulis: {{authors}}"
   },
   "hub": {
     "creditsBlurb": "Penyumbang komuniti",
-    "supportPSBlurb": "Buy Me a Coffee",
+    "supportOriginalDev": "Sokong Pembangun Asal PS",
+    "supportNewDev": "Sokong Pembangun Baharu PS",
     "overlapMore": "+{{count}} lagi",
     "addHistoryDesc": "Tambah entri sejarah front retroaktif secara manual.",
     "startTime": "Masa Mula",
@@ -736,11 +777,13 @@
     "dashboard": "← Papan Pemuka",
     "credits": "Kredit",
     "creditIos": "Port iOS Plural Star",
-    "supportPS": "Sokong PS"
+    "supportPS": "Sokong PS",
+    "editEntry": "Sunting Entri"
   },
   "editor": {
     "urlPlaceholder": "URL di sini",
-    "textPlaceholder": "teks"
+    "textPlaceholder": "teks",
+    "linkUrl": "url"
   },
   "markdown": {
     "toolImageLeft": "Imej di kiri, teks di kanan",
@@ -758,7 +801,13 @@
     "toolBoldShort": "B",
     "toolItalicShort": "I",
     "toolStrikeShort": "S",
-    "toolH1Short": "H"
+    "toolH1Short": "H",
+    "toolH2": "Tajuk 2",
+    "toolH3": "Tajuk 3",
+    "toolLink": "Pautan",
+    "toolImage": "Imej",
+    "toolNumbered": "Senarai bernombor",
+    "toolDivider": "Pemisah"
   },
   "modal": {
     "read": "Baca",
@@ -856,7 +905,14 @@
     "cropResizeTopRight": "Ubah saiz dari penjuru kanan atas (kekunci anak panah)",
     "cropResizeBottomLeft": "Ubah saiz dari penjuru kiri bawah (kekunci anak panah)",
     "cropResizeBottomRight": "Ubah saiz dari penjuru kanan bawah (kekunci anak panah)",
-    "fontDefault": "Lalai"
+    "fontDefault": "Lalai",
+    "linkPfp": "Pautkan imej",
+    "appLockPassword": "Kata Laluan Kunci Aplikasi",
+    "appLockPasswordDesc": "Ketik ikon kunci di bahagian atas aplikasi untuk mengunci. Anda akan diminta kata laluan ini untuk membuka kunci.",
+    "appLockPasswordPlaceholder": "Kata laluan untuk membuka kunci aplikasi",
+    "dateOrder": "Susunan tarikh",
+    "addAppLockPassword": "Tambah kata laluan kunci aplikasi",
+    "removeAppLockPassword": "Buang kata laluan kunci aplikasi"
   },
   "notification": {
     "mood": "Mood: {{mood}}",
@@ -868,7 +924,22 @@
     "coConscious": "Ko-Sedar: {{names}}",
     "cfShort": "KF: {{names}}",
     "ccShort": "KS: {{names}}",
-    "tierLine": "{{tier}}: {{names}}"
+    "tierLine": "{{tier}}: {{names}}",
+    "frontCheck": "Semakan Front",
+    "frontCheckDesc": "Ingatkan saya untuk menyemak siapa yang front.",
+    "statusCheck": "Semakan Status",
+    "statusCheckDesc": "Ingatkan saya untuk mengemas kini status saya.",
+    "whatsYourStatus": "Apakah status anda sekarang?",
+    "frontCheckOff": "Mati",
+    "everyNHours_other": "Setiap {{count}} jam",
+    "whosFronting": "Siapa yang front sekarang?",
+    "noteboard": "Pemberitahuan Peti mel",
+    "noteboardDesc": "Maklumkan saya apabila ahli yang sedang front mempunyai mel belum dibaca dalam Peti mel mereka.",
+    "noteboardUnreadTitle_other": "◇ {{count}} nota belum dibaca",
+    "noteboardUnreadLine_other": "{{name}}: {{count}} nota baharu",
+    "chatPingTitle": "◆ {{speaker}} membaling ping kepada anda dalam #{{channel}}",
+    "chatPingBody": "{{preview}}",
+    "chatPingBodyEmpty": "Ketik untuk melihat mesej."
   },
   "language": {
     "en": "English",
@@ -1012,7 +1083,17 @@
     "reactionCount": "Reaksi {{emoji}}, {{count}}",
     "replyingToName": "Membalas kepada {{name}}",
     "cancelReply": "Batalkan balasan",
-    "cancelEdit": "Batalkan suntingan"
+    "cancelEdit": "Batalkan suntingan",
+    "archiveChannelMsg": "Eksport mesej dan arkibkan saluran ini?",
+    "archiveClose": "Arkib & Tutup",
+    "archiveFresh": "Arkib & Mula Baharu",
+    "archived": "Diarkib",
+    "archivedMsg": "Saluran diarkib. Eksport disimpan sebagai {{filename}}.",
+    "archivedFreshMsg": "Mesej diarkib sebagai {{filename}}. Saluran dikosongkan.",
+    "fileTooLarge": "Fail sehingga {{mb}} MB boleh dilampirkan.",
+    "imageFailed": "Imej Gagal",
+    "ping": "Ping",
+    "imagePreview": "[imej]"
   },
   "systemManager": {
     "subsystemsCount": "{{count}} sub-sistem",
@@ -1087,7 +1168,41 @@
     "bucket": "Baldi cat",
     "strokeCount_other": "{{count}} garisan",
     "brushSizeN": "Saiz berus {{size}}",
-    "panHint": "Gunakan kekunci anak panah untuk bergerak di sekitar papan."
+    "panHint": "Gunakan kekunci anak panah untuk bergerak di sekitar papan.",
+    "voPlaceShape": "Letak {{shape}} di sini",
+    "voPlacedShape": "{{shape}} diletakkan",
+    "voPolyPoint": "Tambah bucu di sini",
+    "voPolyFinish": "Selesaikan poligon",
+    "voPolyPointAdded": "Bucu ditambah",
+    "voFill": "Isi pada kursor",
+    "voFillNone": "Tiada kawasan tertutup untuk diisi di sini.",
+    "voFilled": "Diisi.",
+    "voStepValue": "Langkah {{px}} piksel",
+    "voDrawUp": "Lukis ke atas",
+    "voDrawDown": "Lukis ke bawah",
+    "voDrawLeft": "Lukis ke kiri",
+    "voDrawRight": "Lukis ke kanan",
+    "voMoveUp": "Alih ke atas",
+    "voMoveDown": "Alih ke bawah",
+    "voMoveLeft": "Alih ke kiri",
+    "voMoveRight": "Alih ke kanan",
+    "voWhere": "Di mana saya?",
+    "voRecenter": "Tengahkan semula pen",
+    "voCommands": "Senarai arahan",
+    "voUp": "atas",
+    "voDown": "bawah",
+    "voLeft": "kiri",
+    "voRight": "kanan",
+    "voDrew": "Melukis ke {{dir}} {{dist}}",
+    "voMoved": "Beralih ke {{dir}} {{dist}}",
+    "voAt": "pada {{h}}, {{v}}",
+    "voPosRight": "{{n}} kanan",
+    "voPosLeft": "{{n}} kiri",
+    "voPosDown": "{{n}} bawah",
+    "voPosUp": "{{n}} atas",
+    "voEdges": "{{left}} ke tepi kiri, {{right}} ke kanan, {{top}} ke atas, {{bottom}} ke bawah",
+    "voRecentered": "Pen ditengahkan semula di tengah",
+    "voTwoParts": "{{a}}. {{b}}"
   },
   "systemMap": {
     "showColors": "Warna",
@@ -1124,7 +1239,13 @@
     "viewProfile": "Lihat Profil",
     "noneForMember": "Tiada hubungan untuk ahli ini lagi.",
     "zoomIn": "Zum masuk",
-    "zoomOut": "Zum keluar"
+    "zoomOut": "Zum keluar",
+    "resetView": "Set semula paparan",
+    "editRelationship": "Sunting Hubungan",
+    "directional": "Berarah",
+    "inverseName": "Label Songsang",
+    "notePlaceholder": "Nota pilihan…",
+    "depthN_other": "Jarak {{count}} sambungan"
   },
   "relType": {
     "love": "Cinta",
@@ -1337,5 +1458,25 @@
     "errGuide": "Panduan SparkleScript tidak dapat dibuka.",
     "loadOrder": "Mod dimuatkan dari atas ke bawah. Gunakan Simpan & Muat Semula untuk menggunakan susunan baharu.",
     "saveReload": "Simpan & Muat Semula"
+  },
+  "a11y": {
+    "lockApp": "Kunci aplikasi"
+  },
+  "dateOrder": {
+    "auto": "Automatik",
+    "dmy": "Hari Bulan Tahun",
+    "mdy": "Bulan Hari Tahun",
+    "ymd": "Tahun Bulan Hari"
+  },
+  "lock": {
+    "locked": "Dikunci",
+    "password": "Kata laluan",
+    "passwordPlaceholder": "Masukkan kata laluan",
+    "subtitle": "Masukkan kata laluan anda untuk meneruskan.",
+    "unlock": "Buka Kunci",
+    "wrongPassword": "Kata laluan salah."
+  },
+  "mention": {
+    "pickMember": "Sebut seorang ahli"
   }
 }

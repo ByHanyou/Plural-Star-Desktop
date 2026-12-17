@@ -72,6 +72,30 @@ export const recentChatterIds = (latest: ReadonlyMap<string, number>, eligible: 
     .slice(0, limit)
     .map(([id]) => id);
 
+export const MAX_CHAT_FILE_BYTES = 25 * 1024 * 1024;
+
+export const CHAT_IMAGE_EXTS = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'bmp'];
+
+const CHAT_MIME_BY_EXT: Record<string, string> = {
+  jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp',
+  pdf: 'application/pdf', txt: 'text/plain', json: 'application/json', mp4: 'video/mp4', mp3: 'audio/mpeg',
+};
+
+const CHAT_EXT_BY_MIME: Record<string, string> = {};
+for (const ext of Object.keys(CHAT_MIME_BY_EXT)) if (ext !== 'jpeg') CHAT_EXT_BY_MIME[CHAT_MIME_BY_EXT[ext]] = ext;
+
+export const chatFileExt = (name: string): string => (name || 'file').split('.').pop()?.toLowerCase() || '';
+
+export const chatFileMime = (ext: string): string => CHAT_MIME_BY_EXT[ext] || 'application/octet-stream';
+
+export const isChatDataUri = (content: unknown): content is string => typeof content === 'string' && content.startsWith('data:');
+
+export const chatMediaFileName = (msgId: string, dataUri: string): string => {
+  const mime = /^data:([^;,]+)/.exec(dataUri)?.[1] || 'application/octet-stream';
+  const ext = (CHAT_EXT_BY_MIME[mime] || mime.split('/')[1] || 'bin').replace(/[^a-zA-Z0-9]/g, '') || 'bin';
+  return `${msgId}.${ext}`;
+};
+
 export const DEFAULT_CHANNELS: {name: string; key: string}[] = [
   {name: 'General', key: 'chat.defaultGeneral'},
   {name: 'Venting', key: 'chat.defaultVenting'},

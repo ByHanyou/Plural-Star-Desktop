@@ -5,6 +5,7 @@ import { Btn, EditFooter, Field, Section, Modal, ConfirmDialog } from '../../com
 import { MemberSelect } from '../../components/MemberSelect';
 import { memberFacetPools } from '../../picker/memberPicker';
 import { MarkdownText } from '../../components/MarkdownText';
+import { MarkdownField } from '../../components/MarkdownField';
 import { TagEditor } from '../../components/TagEditor';
 import { useAppStore } from '../../store/appStore';
 import { MemberPill } from '../../components/MemberChip';
@@ -74,7 +75,7 @@ export function EntryModal({ entry, isNew, onClose, onSave, onDelete }: {
           </>)}
         </>) : (<>
           <Field label={t('modal.entryTitle')} value={title} onChange={setTitle} placeholder={t('modal.entryTitlePlaceholder')} />
-          <Field label={t('modal.body')} value={body} onChange={setBody} placeholder={t('modal.writeHere')} multiline pictureTools />
+          <MarkdownField label={t('modal.body')} value={body} onChange={setBody} placeholder={t('modal.writeHere')} members={members} />
           <Field label={t('modal.entryPassword')} value={password} onChange={setPassword} placeholder={hasPw ? '••••••••' : t('modal.entryPasswordPlaceholder')} type="password" />
           {hasPw && (
             <Btn variant="danger" aria-label={`${t('common.remove')}: ${t('modal.entryPassword')}`} onClick={() => { setRemovedPw(true); setPassword(''); }}>

@@ -2,7 +2,7 @@ import type React from 'react';
 import { useState } from 'react';
 import { DndContext, closestCenter, DragEndEvent } from '@dnd-kit/core';
 import { SortableContext, rectSortingStrategy, arrayMove } from '@dnd-kit/sortable';
-import { Member, DISCORD_URL, SUPPORT_URL } from '../utils';
+import { Member, DISCORD_URL } from '../utils';
 import { useDndA11y } from '../components/ui';
 import SortableCard, { useSortSensors } from '../components/SortableCard';
 import type { ViewId } from '../app/views';
@@ -92,7 +92,7 @@ export function Dashboard({ isSinglet, selfMember, selfId, statuses, viewTitle, 
     'archive': !isSinglet ? <ArchiveTile onClick={goTo('archive')} /> : null,
     'credits': <CreditsTile onClick={goTo('credits')} />,
     'discord': <DiscordTile onClick={() => window.open(DISCORD_URL, '_blank')} />,
-    'support': <SupportTile onClick={() => window.open(SUPPORT_URL, '_blank')} />,
+    'support': <SupportTile onClick={goTo('support')} />,
     'settings': <SettingsTile onClick={goTo('settings')} />,
     'mod-manager': <ModManagerTile onClick={goTo('mod-manager')} />,
   };
